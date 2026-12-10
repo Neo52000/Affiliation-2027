@@ -9,7 +9,23 @@
   },
   "offre_gratuite": {
     "valeur": true,
-    "limites": "Basique, sans limite de durée, sans télédéclaration Urssaf ni connexion bancaire"
+    "limites": "Basique, sans limite de durée, sans télédéclaration Urssaf ni connexion bancaire",
+    "couverture_pa": {
+      "offre": "Basique",
+      "date_releve": "2026-12-10",
+      "reception": {
+        "etat": "inclus",
+        "source": "https://aide.abby.fr/fr/articles/15276582-abby-est-il-gratuit"
+      },
+      "emission": {
+        "etat": "inclus",
+        "source": "https://aide.abby.fr/fr/articles/15276582-abby-est-il-gratuit"
+      },
+      "e_reporting": {
+        "etat": "inclus",
+        "source": "https://aide.abby.fr/fr/articles/15276582-abby-est-il-gratuit"
+      }
+    }
   },
   "plans": [
     {

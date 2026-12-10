@@ -9,7 +9,28 @@
   },
   "offre_gratuite": {
     "valeur": true,
-    "limites": "Essentiel : facturation, devis et compte professionnel ; fonctions comptables avancées selon abonnement"
+    "limites": "Essentiel : facturation, devis et compte professionnel ; fonctions comptables avancées selon abonnement",
+    "couverture_pa": {
+      "offre": "Essentiel",
+      "date_releve": "2026-12-10",
+      "designation": {
+        "etat": "inclus",
+        "source": "https://wikicompta.indy.fr/fr/articles/16760305-combien-coute-la-facturation-electronique-sur-indy"
+      },
+      "reception": {
+        "etat": "inclus",
+        "source": "https://wikicompta.indy.fr/fr/articles/16760305-combien-coute-la-facturation-electronique-sur-indy"
+      },
+      "emission": {
+        "etat": "inclus",
+        "source": "https://wikicompta.indy.fr/fr/articles/16760305-combien-coute-la-facturation-electronique-sur-indy"
+      },
+      "e_reporting": {
+        "etat": "annonce",
+        "source": "https://wikicompta.indy.fr/fr/articles/16760305-combien-coute-la-facturation-electronique-sur-indy",
+        "precision": "Inclus sans supplément selon Indy, disponibilité annoncée dès 2027."
+      }
+    }
   },
   "plans": [
     {
@@ -67,7 +88,7 @@
   "fonctionnalites": {
     "emission": true,
     "reception": true,
-    "e_reporting": true,
+    "e_reporting": null,
     "compte_pro": true,
     "compta": true,
     "devis": true,
@@ -90,7 +111,8 @@
     "Comptabilité, compte pro et facturation réunis pour les indépendants"
   ],
   "points_faibles": [
-    "Accompagnement par un expert-comptable : option payante, en plus de l'abonnement"
+    "Accompagnement par un expert-comptable : option payante, en plus de l'abonnement",
+    "E-reporting prévu dès 2027 selon le centre d’aide ; vérifier l’activation effective."
   ],
   "offre_minimale": {
     "devis": {
@@ -144,6 +166,11 @@
     {
       "objet": "Tarif Plus et formule Essentiel",
       "url": "https://www.indy.fr/prix/",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Périmètre de l’offre Essentiel",
+      "url": "https://wikicompta.indy.fr/fr/articles/16760305-combien-coute-la-facturation-electronique-sur-indy",
       "date_releve": "2026-12-10"
     }
   ]

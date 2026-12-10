@@ -9,7 +9,29 @@
   },
   "offre_gratuite": {
     "valeur": true,
-    "limites": "Basic : 24 transactions/an, 1 utilisateur, 10 contacts ; sans désignation comme PA ni e-reporting France"
+    "limites": "Basic : 24 transactions/an, 1 utilisateur, 10 contacts ; sans désignation comme PA ni e-reporting France",
+    "couverture_pa": {
+      "offre": "Basic",
+      "date_releve": "2026-12-10",
+      "designation": {
+        "etat": "non_inclus",
+        "source": "https://www.b2brouter.net/fr/facturation-electronique-gratuite/"
+      },
+      "reception": {
+        "etat": "non_inclus",
+        "source": "https://www.b2brouter.net/fr/facturation-electronique-gratuite/",
+        "precision": "Réception possible via le logiciel, mais sans désignation comme PA de réception."
+      },
+      "emission": {
+        "etat": "non_inclus",
+        "source": "https://www.b2brouter.net/fr/facturation-electronique-gratuite/",
+        "precision": "Envoi possible via le logiciel sans service de PA permettant la conformité à la réforme."
+      },
+      "e_reporting": {
+        "etat": "non_inclus",
+        "source": "https://www.b2brouter.net/fr/facturation-electronique-gratuite/"
+      }
+    }
   },
   "plans": [
     {

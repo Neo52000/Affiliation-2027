@@ -1,0 +1,83 @@
+{
+  "nom": "Dext Facturation",
+  "slug": "dext",
+  "url_officielle": "https://dext.com/fr/produits/logiciel-facturation",
+  "est_plateforme_agreee": {
+    "valeur": true,
+    "date_immatriculation": "2025-12-11",
+    "source": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees"
+  },
+  "offre_gratuite": {
+    "valeur": true,
+    "limites": "Réception électronique illimitée, 5 factures de vente par an ; pas de support client humain dans cette formule.",
+    "couverture_pa": {
+      "offre": "Dext Facturation",
+      "date_releve": "2026-12-10",
+      "designation": {
+        "etat": "inclus",
+        "source": "https://help.dext.com/fr/articles/340843-qu-est-ce-que-dext-facturation",
+        "precision": "Connexion à la PA annoncée pour Dext Facturation."
+      },
+      "reception": {
+        "etat": "inclus",
+        "source": "https://help.dext.com/fr/articles/340843-qu-est-ce-que-dext-facturation",
+        "precision": "Sans plafond de réception électronique."
+      },
+      "emission": {
+        "etat": "inclus",
+        "source": "https://help.dext.com/fr/articles/340843-qu-est-ce-que-dext-facturation",
+        "precision": "Cinq factures de vente par an, y compris via la PA."
+      }
+    }
+  },
+  "plans": [],
+  "cible": ["TPE", "PME", "experts-comptables"],
+  "fonctionnalites": {
+    "emission": true,
+    "reception": true,
+    "e_reporting": null,
+    "compte_pro": null,
+    "compta": null,
+    "devis": null,
+    "acomptes": null,
+    "app_mobile": null,
+    "export_comptable": null,
+    "lien_expert_comptable": null
+  },
+  "notes": {
+    "conformite": null,
+    "prix": null,
+    "simplicite": null,
+    "fonctionnalites_metier": null,
+    "support": null,
+    "perennite": null,
+    "finale": null
+  },
+  "points_forts": [
+    "Réception illimitée de factures électroniques, collecte et conservation des documents dans l’offre gratuite.",
+    "Solution orientée collecte et automatisation des documents comptables."
+  ],
+  "points_faibles": [
+    "Cinq factures de vente par an dans la formule gratuite, donc peu adaptée à une activité de vente régulière.",
+    "Assistance automatisée dans l’offre gratuite ; périmètre effectif de l’e-reporting et prix des offres supérieures à confirmer."
+  ],
+  "statut_test": "a_tester",
+  "date_maj": "2026-12-10",
+  "sources": [
+    {
+      "objet": "Immatriculation définitive de DEXT",
+      "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Centre d’aide : périmètre et limites Dext Facturation",
+      "url": "https://help.dext.com/fr/articles/340843-qu-est-ce-que-dext-facturation",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Conditions de service : PA et e-reporting",
+      "url": "https://dext.com/fr/terms-and-conditions",
+      "date_releve": "2026-12-10"
+    }
+  ]
+}

@@ -160,5 +160,14 @@
     "condition": "Rechercher un programme adapté ; aucun partenariat affirmé.",
     "date_releve": null,
     "priorite": "recherche"
+  },
+  {
+    "slug": "dext",
+    "nom": "Dext",
+    "programme": "Non confirmé",
+    "url": null,
+    "condition": "Rechercher le programme adapté aux éditeurs indépendants ; aucun accord ni commission validé.",
+    "date_releve": null,
+    "priorite": "recherche"
   }
 ]

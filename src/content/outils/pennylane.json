@@ -7,10 +7,7 @@
     "date_immatriculation": "2025-12-11",
     "source": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees"
   },
-  "offre_gratuite": {
-    "valeur": true,
-    "limites": "réservée aux micro-entreprises, 1 utilisateur et 1 200 factures par an"
-  },
+  "offre_gratuite": null,
   "plans": [
     {
       "nom": "Starter",
@@ -80,8 +77,8 @@
     "Pensé pour le travail avec l'expert-comptable (plateforme commune dirigeant / cabinet)"
   ],
   "points_faibles": [
-    "Offre gratuite réservée aux micro-entreprises, limitée à 1 utilisateur et à 1 200 factures par an",
-    "Si l'activité sort du régime micro, il faut passer à une offre payante"
+    "Informations contradictoires sur l’offre micro gratuite : une page de l’éditeur la présente encore, une autre annonce son retrait. Disponibilité à confirmer avant inscription.",
+    "L’offre Starter est conditionnée à l’activation du Compte Pro Pennylane."
   ],
   "offre_minimale": {
     "acomptes": {
@@ -150,6 +147,21 @@
     {
       "objet": "Date d’immatriculation au registre DGFiP (PENNYLANE)",
       "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Annonce de retrait de l’offre gratuite",
+      "url": "https://www.pennylane.com/fr/fiches-pratiques/facture-electronique/logiciel-de-facturation-electronique-gratuit",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Offre gratuite encore décrite dans le centre d’aide",
+      "url": "https://help.pennylane.com/fr/articles/272286-se-preparer-a-recevoir-des-factures-electroniques-avec-pennylane",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Offre Free et Starter affichées sur la page tarifaire",
+      "url": "https://www.pennylane.com/fr/tarifs/solo",
       "date_releve": "2026-12-10"
     }
   ]

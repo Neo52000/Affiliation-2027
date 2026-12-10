@@ -9,7 +9,29 @@
   },
   "offre_gratuite": {
     "valeur": true,
-    "limites": "Free, sans rapprochement automatique ni archivage à valeur probante"
+    "limites": "Free, sans rapprochement automatique ni archivage à valeur probante",
+    "couverture_pa": {
+      "offre": "Free",
+      "date_releve": "2026-12-10",
+      "designation": {
+        "etat": "inclus",
+        "source": "https://support.tiime.fr/fr/articles/645525-activer-tiime-comme-plateforme-agreee-en-1-minute"
+      },
+      "reception": {
+        "etat": "inclus",
+        "source": "https://support.tiime.fr/fr/articles/645525-activer-tiime-comme-plateforme-agreee-en-1-minute"
+      },
+      "emission": {
+        "etat": "inclus",
+        "source": "https://www.tiime.fr/faq-facturation-electronique",
+        "precision": "Tiime présente la facturation électronique et les devis en illimité dans Free."
+      },
+      "e_reporting": {
+        "etat": "annonce",
+        "source": "https://www.tiime.fr/faq-facturation-electronique",
+        "precision": "Calcul annoncé à partir des ventes fournies ; confirmer la disponibilité et les flux de paiement."
+      }
+    }
   },
   "plans": [
     {
@@ -142,6 +164,16 @@
     {
       "objet": "Date d’immatriculation au registre DGFiP (TIIME PDP)",
       "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Périmètre de l’offre Free",
+      "url": "https://support.tiime.fr/fr/articles/645525-activer-tiime-comme-plateforme-agreee-en-1-minute",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Périmètre de l’offre Free",
+      "url": "https://www.tiime.fr/faq-facturation-electronique",
       "date_releve": "2026-12-10"
     }
   ]

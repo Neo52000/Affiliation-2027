@@ -9,7 +9,11 @@
   },
   "offre_gratuite": {
     "valeur": true,
-    "limites": "Offre Créateur : 12 premiers mois de création, 1 utilisateur, 150 factures/an ; autres profils payants"
+    "limites": "Les 12 premiers mois de création, 1 utilisateur et 150 factures/an ; autres profils et modules selon offre",
+    "couverture_pa": {
+      "offre": "Créateur / Essentiel",
+      "date_releve": "2026-12-10"
+    }
   },
   "plans": [
     {
@@ -74,6 +78,11 @@
     {
       "objet": "Tarifs, quotas, web/mobile et exports",
       "url": "https://www.kolecto.fr/tarifs?tab=independant",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Conditions du forfait Créateur",
+      "url": "https://www.kolecto.fr/tarifs?tab=createur",
       "date_releve": "2026-12-10"
     }
   ]
