@@ -261,6 +261,7 @@ describe('pilotage privé', () => {
       a.some((x) => x.titre.includes('Axonaut') && x.detail.includes('Trafic non mesuré')),
     ).toBe(true);
     expect(a.some((x) => x.titre.includes('B2Brouter'))).toBe(true);
+    expect(a.some((x) => x.titre === 'Partenaire : Dext')).toBe(false);
   });
 });
 describe('coach', () => {

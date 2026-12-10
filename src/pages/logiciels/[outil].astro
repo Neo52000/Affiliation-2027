@@ -8,6 +8,8 @@ import AffiliateButton from '../../components/AffiliateButton.astro';
 import Statut from '../../components/Statut.astro';
 import StatutPlateforme from '../../components/StatutPlateforme.astro';
 import BandeauTransparence from '../../components/BandeauTransparence.astro';
+import CouvertureGratuite from '../../components/islands/CouvertureGratuite';
+import { lienDepuisFiche } from '../../lib/comparateur';
 import { ORDRE_COMPARATIFS, estComparatifPublie, urlComparatif } from '../../lib/comparatifs';
 import { libelleStatutTest } from '../../lib/statut-test';
 import { formatDateFr } from '../../lib/dates';
@@ -38,6 +40,10 @@ const pointFortDistinctif = d.points_forts.find((p) => !/plateforme agréée/i.t
 
 // Les 5 comparatifs de l'outil, dans l'ordre stable des URL.
 const outilsColl = await getCollection('outils');
+const lienComparaison = lienDepuisFiche(
+  d.slug,
+  outilsColl.map((o) => o.data.slug),
+);
 const comparatifs = (ORDRE_COMPARATIFS as readonly string[])
   .filter((slug) => estComparatifPublie(d.slug, slug))
   .flatMap((slug) => {
@@ -176,6 +182,7 @@ const appJsonLd = {
             {d.offre_gratuite.limites ? ` : ${d.offre_gratuite.limites.replace(/\.$/, '')}.` : '.'}
           </p>
         )}
+        <CouvertureGratuite outil={d} />
         {plansRenseignes.length > 0 && (
           <div class="table-scroll mt-4" role="region" aria-label="Tableau des tarifs" tabindex="0">
             <table class="table-chiffres w-full border-collapse text-sm">
@@ -290,6 +297,11 @@ const appJsonLd = {
         </section>
       )}
 
+      <div class="mt-8">
+        <a class="btn-cta" href={lienComparaison}>
+          Comparer ce logiciel à d'autres
+        </a>
+      </div>
       <section aria-labelledby="sources-outil" class="mt-10">
         <h2 id="sources-outil" class="titre-section">
           Sources

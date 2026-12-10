@@ -79,6 +79,11 @@
       "objet": "Facturation et échanges électroniques dans le produit Odoo",
       "url": "https://www.odoo.com/fr_FR/app/invoicing",
       "date_releve": "2026-12-10"
+    },
+    {
+      "url": "https://www.odoo.com/fr_FR/electronic-invoicing/france",
+      "objet": "Émission et réception annoncées gratuites via la PA France ; conditions Une App Gratuite à confirmer",
+      "date_releve": "2026-12-10"
     }
   ]
 }

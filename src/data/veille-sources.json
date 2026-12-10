@@ -278,5 +278,21 @@
     "nom": "macompta.fr — déploiement PA",
     "url": "https://www.macompta.fr/plateforme-agreee/",
     "date_reference": "2026-12-10"
+  },
+  {
+    "id": "tiime-module-reporting",
+    "slug": "tiime",
+    "categorie": "produit",
+    "nom": "Tiime — disponibilité du module e-reporting",
+    "url": "https://support.tiime.fr/fr/articles/310007-tiime-sera-t-il-pret-pour-assurer-le-e-reporting-demande-dans-le-cadre-de-la-reforme",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "dext-parrainage",
+    "slug": "dext",
+    "categorie": "partenaire",
+    "nom": "Dext — éligibilité du parrainage client",
+    "url": "https://help.dext.com/fr/articles/531120-programme-de-parrainage-dext-entreprise",
+    "date_reference": "2026-12-10"
   }
 ]

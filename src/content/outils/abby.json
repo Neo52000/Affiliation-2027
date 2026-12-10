@@ -24,6 +24,10 @@
       "e_reporting": {
         "etat": "inclus",
         "source": "https://aide.abby.fr/fr/articles/15276582-abby-est-il-gratuit"
+      },
+      "designation": {
+        "etat": "inclus",
+        "source": "https://aide.abby.fr/fr/articles/11823515-comment-activer-abby-comme-plateforme-agreee-de-facturation-electronique"
       }
     }
   },
@@ -179,6 +183,11 @@
     {
       "objet": "Date d’immatriculation au registre DGFiP (ABBY)",
       "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "url": "https://aide.abby.fr/fr/articles/11823515-comment-activer-abby-comme-plateforme-agreee-de-facturation-electronique",
+      "objet": "Désignation gratuite de la PA",
       "date_releve": "2026-12-10"
     }
   ]

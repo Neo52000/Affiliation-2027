@@ -10,7 +10,8 @@ export interface EvenementClient {
     | 'clic_editeur'
     | 'coach_commence'
     | 'coach_termine'
-    | 'kit_telecharge';
+    | 'kit_telecharge'
+    | 'comparaison_lancee';
   outil: string;
   emplacement: string;
 }
@@ -70,4 +71,18 @@ export function syntheseParOutil(
     lignes.set(t.outil, l);
   }
   return [...lignes.values()].sort((a, b) => b.clics - a.clics || a.outil.localeCompare(b.outil));
+}
+
+/** Aggregate real outbound clicks by their existing emplacement, not visitors or purchases. */
+export function syntheseParEmplacement(
+  totaux: readonly TotalMesure[],
+): { emplacement: string; clics: number }[] {
+  const groupes = new Map<string, number>();
+  for (const t of totaux) {
+    if (t.type === 'clic_editeur')
+      groupes.set(t.emplacement, (groupes.get(t.emplacement) ?? 0) + t.n);
+  }
+  return [...groupes]
+    .map(([emplacement, clics]) => ({ emplacement, clics }))
+    .sort((a, b) => b.clics - a.clics || a.emplacement.localeCompare(b.emplacement));
 }
