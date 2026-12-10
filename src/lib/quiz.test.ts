@@ -226,11 +226,11 @@ describe('recommander — recette : inconnues, incompatibilités, égalités', (
     expect(trouverMetier('   ', metiers)).toBeNull();
   });
 
-  it('23. une donnée inconnue est signalée à confirmer, sans exclure ni pénaliser', () => {
+  it('23. compte professionnel indispensable non confirmé : piste', () => {
     // Abby : compte pro non vérifié (null). Elle reste classée, sans bonus, avec le
     // besoin à confirmer ; Qonto (compte pro vérifié) reçoit la raison correspondante.
     const res = resultat({ metierSlug: 'plombier', besoinComptePro: true });
-    const classes = [res.recommande!, ...res.alternatives];
+    const classes = res.aEtudier;
     expect(res.exclus).toEqual([]);
     const abby = classes.find((r) => r.slug === 'abby');
     expect(abby?.aConfirmer).toContain('compte professionnel intégré');
@@ -249,13 +249,20 @@ describe('recommander — recette : inconnues, incompatibilités, égalités', (
     expect(res.exclus).toEqual([
       { slug: 'tiime', nom: 'Tiime', motif: 'ne propose pas les devis (donnée vérifiée)' },
     ]);
-    expect([res.recommande!.slug, ...res.alternatives.map((a) => a.slug)]).not.toContain('tiime');
+    expect([
+      res.recommande?.slug,
+      ...res.alternatives.map((a) => a.slug),
+      ...res.aEtudier.map((a) => a.slug),
+    ]).not.toContain('tiime');
   });
 
-  it('25. une fonction indispensable inconnue n’exclut pas et figure à confirmer', () => {
+  it('25. fonction indispensable inconnue : aucune recommandation confirmée', () => {
     const res = resultat({ metierSlug: 'plombier', indispensables: ['acomptes'] });
     expect(res.exclus).toEqual([]);
-    expect(res.recommande!.aConfirmer).toContain('les factures d’acompte');
+    expect(res.recommande).toBeNull();
+    expect(res.aEtudier.find((r) => r.slug === 'tiime')?.aConfirmer).toContain(
+      'les factures d’acompte',
+    );
   });
 
   it('26. une fonction indispensable vérifiée présente compte parmi les raisons', () => {
@@ -273,20 +280,19 @@ describe('recommander — recette : inconnues, incompatibilités, égalités', (
     expect(res.exAequo.map((r) => r.slug)).toEqual(['abby', 'tiime']);
   });
 
-  it('27 ter. un besoin que la fiche dit absent est signalé, sans exclure ni changer le score', () => {
-    // Plombier : Tiime en tête (fiche métier) ; son compte pro est inconnu (null).
+  it('27 ter. compte pro requis absent exclut ; inconnu reste à étudier', () => {
     const reponses = { metierSlug: 'plombier', besoinComptePro: true };
-    const avant = resultat(reponses).recommande!;
-    expect(avant.slug).toBe('tiime');
-    // Donnée inconnue : à confirmer, jamais présentée comme absente.
-    expect(avant.aConfirmer).toContain('compte professionnel intégré');
-    expect(avant.manques).toEqual([]);
-
+    const avant = resultat(reponses);
+    expect(avant.aEtudier.find((r) => r.slug === 'tiime')?.aConfirmer).toContain(
+      'compte professionnel intégré',
+    );
+    expect(avant.recommande?.slug).not.toBe('tiime');
     const outils = OUTILS.map((o) => (o.slug === 'tiime' ? { ...o, comptePro: false } : o));
-    const apres = resultat(reponses, outils).recommande!;
-    expect(apres.slug).toBe('tiime');
-    expect(apres.manques).toEqual(['compte professionnel intégré']);
-    expect(apres.aConfirmer).not.toContain('compte professionnel intégré');
+    const apres = resultat(reponses, outils);
+    expect(apres.exclus.find((r) => r.slug === 'tiime')?.motif).toContain(
+      'ne propose pas de compte professionnel',
+    );
+    expect(apres.aEtudier.some((r) => r.slug === 'tiime')).toBe(false);
   });
 
   it('27 bis. la mesure n’attribue un quiz terminé à aucun logiciel en cas d’égalité', () => {
@@ -308,12 +314,13 @@ describe('recommander — recette : inconnues, incompatibilités, égalités', (
     expect(res.exclus).toHaveLength(6);
   });
 
-  it('30. statut de plateforme non confirmé : jamais affirmé, signalé à confirmer', () => {
+  it('30. statut de plateforme non confirmé : pas de recommandation', () => {
     const outils = OUTILS.map((o) => (o.slug === 'tiime' ? { ...o, plateformeAgreee: null } : o));
-    const tiime = resultat({ metierSlug: 'plombier' }, outils).recommande!;
-    expect(tiime.slug).toBe('tiime');
-    expect(tiime.justification).not.toContain('est une plateforme agréée');
-    expect(tiime.aConfirmer).toContain('statut de plateforme agréée');
+    const r = resultat({ metierSlug: 'plombier' }, outils);
+    expect(r.recommande?.slug).not.toBe('tiime');
+    expect(r.exclus.find((x) => x.slug === 'tiime')?.motif).toContain(
+      'immatriculation définitive confirmée',
+    );
   });
 
   it('31. parcours de l’audit : plombier micro, < 10 factures, sans compte pro ni cabinet', () => {

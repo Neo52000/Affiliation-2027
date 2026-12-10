@@ -8,7 +8,7 @@
  * 1. Les incompatibilités connues sont écartées avant le classement : une
  *    fonction indispensable vérifiée absente (false) exclut l'outil.
  * 2. Le score ne compte que des faits vérifiés (true) ; une donnée inconnue
- *    (null) ne rapporte rien, n'exclut pas, et devient un point « à confirmer ».
+ *    (null) sur une exigence indispensable devient une piste « à confirmer », non une recommandation.
  * 3. Des ex æquo en tête ne sont pas départagés : le résultat les présente
  *    ensemble, avec les vérifications utiles.
  */
@@ -36,6 +36,8 @@ export interface OutilFacts {
   fonctions?: Partial<Record<FonctionCle, boolean | null>>;
   /** Cible revendiquée par l'éditeur, telle qu'affichée (comparaisons insensibles à la casse) */
   cibles: string[];
+  conditionAcces?: string;
+  fonctionsPA?: { emission: boolean | null; reception: boolean | null; eReporting: boolean | null };
 }
 
 export interface QuizReponses {
@@ -86,7 +88,9 @@ export interface QuizResultat {
   alternatives: Recommandation[];
   /** Outils à égalité en tête (2 ou plus) : aucun n'est mis en avant. Vide sinon. */
   exAequo: Recommandation[];
-  /** Outils écartés par une incompatibilité vérifiée. */
+  /** Pistes dont une fonction indispensable ou l'accès reste à confirmer. */
+  aEtudier: Recommandation[];
+  /** Outils écartés selon les données disponibles. */
   exclus: Exclusion[];
 }
 
@@ -149,14 +153,18 @@ export function recommander(
   const exclus: Exclusion[] = [];
   const compatibles = outils.filter((o) => {
     const absente = indispensables.find((f) => o.fonctions?.[f] === false);
-    if (absente) {
-      exclus.push({
-        slug: o.slug,
-        nom: o.nom,
-        motif: `ne propose pas ${LIBELLES_FONCTIONS[absente]} (donnée vérifiée)`,
-      });
-    }
-    return !absente;
+    const motif =
+      o.plateformeAgreee !== true
+        ? 'ne dispose pas d’une immatriculation définitive confirmée dans nos données'
+        : reponses.besoinComptePro && o.comptePro === false
+          ? 'ne propose pas de compte professionnel intégré (donnée vérifiée)'
+          : o.fonctionsPA && Object.values(o.fonctionsPA).includes(false)
+            ? 'ne couvre pas le périmètre électronique déclaré'
+            : absente
+              ? `ne propose pas ${LIBELLES_FONCTIONS[absente]} (donnée vérifiée)`
+              : null;
+    if (motif) exclus.push({ slug: o.slug, nom: o.nom, motif });
+    return !motif;
   });
 
   const scores = compatibles.map((o) => {
@@ -164,6 +172,10 @@ export function recommander(
     const raisons: string[] = [];
     const aConfirmer: string[] = [];
     const manques: string[] = [];
+    const requisAConfirmer: string[] = [];
+    if (o.conditionAcces) requisAConfirmer.push(o.conditionAcces);
+    if (o.fonctionsPA && Object.values(o.fonctionsPA).some((v) => v !== true))
+      requisAConfirmer.push('périmètre émission, réception et transmission des données');
 
     const rangMetier = recosMetier.indexOf(o.slug);
     if (rangMetier >= 0) {
@@ -174,8 +186,7 @@ export function recommander(
       if (o.comptePro === true) {
         score += 3;
         raisons.push('compte professionnel intégré');
-      } else if (o.comptePro === null) aConfirmer.push('compte professionnel intégré');
-      else manques.push('compte professionnel intégré');
+      } else if (o.comptePro === null) requisAConfirmer.push('compte professionnel intégré');
     }
     if (reponses.expertComptable) {
       if (o.lienExpertComptable === true) {
@@ -188,9 +199,16 @@ export function recommander(
       score += 2;
       raisons.push('cible les micro-entrepreneurs');
     }
-    if (reponses.statut === 'societe' && o.cibles.some((c) => c.toLowerCase().includes('pme'))) {
-      score += 2;
-      raisons.push('cible les PME');
+    if (reponses.statut === 'societe' && o.cibles.some((c) => /\b(?:tpe|pme)\b|sociét/i.test(c))) {
+      score += 6;
+      raisons.push('cible les entreprises et sociétés (TPE/PME)');
+    }
+    if (
+      reponses.statut === 'societe' &&
+      o.cibles.every((c) => /micro|indépendant|freelance/i.test(c))
+    ) {
+      score -= 2;
+      aConfirmer.push('adaptation à une société et à une équipe');
     }
     if (reponses.facturesParMois === 'plus-50') {
       if (o.compta === true) {
@@ -202,11 +220,16 @@ export function recommander(
     for (const f of indispensables) {
       const v = o.fonctions?.[f];
       if (v === true) raisons.push(`${LIBELLES_FONCTIONS[f]} (vérifié)`);
-      else if (v !== false) aConfirmer.push(LIBELLES_FONCTIONS[f]);
+      else if (v !== false) requisAConfirmer.push(LIBELLES_FONCTIONS[f]);
     }
-    if (o.plateformeAgreee !== true) aConfirmer.push('statut de plateforme agréée');
-
-    return { o, score, raisons, aConfirmer, manques };
+    return {
+      o,
+      score,
+      raisons,
+      aConfirmer: [...requisAConfirmer, ...aConfirmer],
+      manques,
+      conditionnel: requisAConfirmer.length > 0,
+    };
   });
 
   // L'ordre alphabétique ne sert qu'à afficher les ex æquo dans un ordre stable :
@@ -223,13 +246,18 @@ export function recommander(
     manques: s.manques,
   });
 
-  const [premier, ...reste] = tries;
-  const exAequo = premier ? tries.filter((s) => s.score === premier.score) : [];
+  const confirmes = tries.filter((s) => !s.conditionnel);
+  const [premier, ...reste] = confirmes;
+  const exAequo = premier ? confirmes.filter((s) => s.score === premier.score) : [];
 
   return {
     recommande: premier ? versReco(premier) : null,
     alternatives: reste.slice(0, 2).map(versReco),
     exAequo: exAequo.length > 1 ? exAequo.map(versReco) : [],
+    aEtudier: tries
+      .filter((s) => s.conditionnel)
+      .slice(0, 5)
+      .map(versReco),
     exclus,
   };
 }

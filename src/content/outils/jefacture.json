@@ -1,0 +1,77 @@
+{
+  "nom": "jefacture.com",
+  "slug": "jefacture",
+  "url_officielle": "https://ecma-solutions.com/produits-entreprise/jefacture",
+  "est_plateforme_agreee": {
+    "valeur": true,
+    "date_immatriculation": "2025-12-18",
+    "source": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees"
+  },
+  "offre_gratuite": null,
+  "plans": [
+    {
+      "nom": "Offre Entreprises (à confirmer)",
+      "montant": null,
+      "devise": "EUR",
+      "base": "HT",
+      "periodicite": "mois",
+      "engagement": null,
+      "date_releve": null,
+      "url_source": "https://ecma-solutions.com/produits-entreprise/jefacture"
+    }
+  ],
+  "cible": ["TPE", "PME", "entreprises suivies par un expert-comptable"],
+  "fonctionnalites": {
+    "emission": true,
+    "reception": true,
+    "e_reporting": true,
+    "compte_pro": null,
+    "compta": null,
+    "devis": null,
+    "acomptes": null,
+    "app_mobile": null,
+    "export_comptable": null,
+    "lien_expert_comptable": true
+  },
+  "notes": {
+    "conformite": null,
+    "prix": null,
+    "simplicite": null,
+    "fonctionnalites_metier": null,
+    "support": null,
+    "perennite": null,
+    "finale": null
+  },
+  "points_forts": [
+    "Plateforme ECMA pour entreprises et cabinets",
+    "Facturation et transmission orientées collaboration avec le cabinet"
+  ],
+  "points_faibles": [
+    "Certaines fonctions nécessitent le rattachement au compte du cabinet",
+    "Consulter l’éditeur ou le cabinet pour le prix et les options"
+  ],
+  "statut_test": "a_tester",
+  "date_maj": "2026-12-10",
+  "sources": [
+    {
+      "objet": "Immatriculation définitive DGFiP : jefacture.com",
+      "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Offre Entreprises",
+      "url": "https://ecma-solutions.com/produits-entreprise/jefacture",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Offre expert-comptable",
+      "url": "https://ecma-solutions.com/produits-expert-comptable/jefacture",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Fiche produit",
+      "url": "https://ecma-solutions.com/server-api/public/ressources-ecma/content/fiche-produit-jefacture-com-entreprises",
+      "date_releve": "2026-12-10"
+    }
+  ]
+}

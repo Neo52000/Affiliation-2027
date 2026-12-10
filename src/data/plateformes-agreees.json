@@ -1,14 +1,28 @@
 {
   "provenance": {
     "source_officielle": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
-    "copie_consultee": "https://www.data.gouv.fr/datasets/plateformes-agreees-pa-ex-pdp-pour-la-facturation-electronique-registre-dgfip-relu-le-7-septembre-2026",
-    "date_registre": "2026-09-07",
-    "date_releve": "2026-10-04",
-    "avertissement": "Copie tierce (FactureMatch) du registre DGFiP relu le 07/09/2026. À re-vérifier sur la liste officielle impots.gouv.fr avant toute mise en ligne publique (TODO.md #8-10)."
+    "copie_consultee": "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/listes_plateformes_agreees/liste_pa_attente_rapport_audit.xlsx",
+    "date_registre": "2026-12-10",
+    "date_releve": "2026-12-10",
+    "avertissement": "Deux listes officielles DGFiP. Les dossiers en attente ne sont pas définitivement immatriculés."
   },
   "plateformes": [
     {
-      "nom": "A-Cube",
+      "nom": "@iPaidThat - PA des Banques Populaires et Caisses d'Épargne",
+      "statut": "immatriculation_definitive",
+      "date_immatriculation": "2026-01-06",
+      "localisation": "Saint-Grégoire",
+      "site": "https://ipaidthat.io/fr"
+    },
+    {
+      "nom": "@GP",
+      "statut": "immatriculation_definitive",
+      "date_immatriculation": "2025-12-11",
+      "localisation": "Montélier",
+      "site": "https://www.atgp.net/"
+    },
+    {
+      "nom": "A-CUBE",
       "statut": "immatriculation_definitive",
       "date_immatriculation": "2026-07-21",
       "localisation": "Italie",
@@ -78,13 +92,6 @@
       "site": "https://www.arubaonesuite.fr/"
     },
     {
-      "nom": "ATGP",
-      "statut": "immatriculation_definitive",
-      "date_immatriculation": "2025-12-11",
-      "localisation": "Montélier",
-      "site": "https://www.atgp.net/"
-    },
-    {
       "nom": "AVALARA",
       "statut": "immatriculation_definitive",
       "date_immatriculation": "2025-12-18",
@@ -120,6 +127,13 @@
       "site": "https://www.azopio.com/fr/"
     },
     {
+      "nom": "Basikon",
+      "statut": "immatriculation_definitive",
+      "date_immatriculation": "2026-11-09",
+      "localisation": "Garches",
+      "site": "https://www.basikon.com/fr"
+    },
+    {
       "nom": "B2BRouter",
       "statut": "immatriculation_definitive",
       "date_immatriculation": "2025-12-12",
@@ -146,6 +160,13 @@
       "date_immatriculation": "2026-01-15",
       "localisation": "Aix-en-Provence",
       "site": "https://bcsolutions.fr/"
+    },
+    {
+      "nom": "BE FRESH S.à r.l.",
+      "statut": "immatriculation_definitive",
+      "date_immatriculation": "2026-10-12",
+      "localisation": "Luxembourg",
+      "site": "https://befresh.lu/"
     },
     {
       "nom": "BILLIT",
@@ -197,7 +218,7 @@
       "site": "https://www.cegid.com/fr"
     },
     {
-      "nom": "CHAINTRUST by Visma",
+      "nom": "CHAINTRUST BY VISMA",
       "statut": "immatriculation_definitive",
       "date_immatriculation": "2025-12-18",
       "localisation": "Paris",
@@ -274,13 +295,6 @@
       "site": "https://docoon.immo/"
     },
     {
-      "nom": "DOCPROCESS",
-      "statut": "immatriculation_definitive",
-      "date_immatriculation": "2025-12-15",
-      "localisation": "Meylan",
-      "site": "https://doc-process.com/fr"
-    },
-    {
       "nom": "DOCUWARE",
       "statut": "immatriculation_definitive",
       "date_immatriculation": "2025-12-22",
@@ -351,7 +365,7 @@
       "site": "https://www.group-edt.fr/"
     },
     {
-      "nom": "EEZI powered by VAT IT",
+      "nom": "Eezi-powered by VAT IT",
       "statut": "immatriculation_definitive",
       "date_immatriculation": "2026-01-13",
       "localisation": "SaintGermain-en-Laye",
@@ -407,11 +421,25 @@
       "site": "https://www.e-i.com/fr"
     },
     {
+      "nom": "EY Expertises & Transactions",
+      "statut": "immatriculation_definitive",
+      "date_immatriculation": "2026-11-19",
+      "localisation": "Courbevoie",
+      "site": "https://www.ey.com/fr_fr"
+    },
+    {
       "nom": "FACNOTE PDP",
       "statut": "immatriculation_definitive",
       "date_immatriculation": "2026-01-15",
       "localisation": "MARSEILLE",
       "site": "https://www.facnote.com/"
+    },
+    {
+      "nom": "FACTUREAPP",
+      "statut": "immatriculation_definitive",
+      "date_immatriculation": "2026-10-09",
+      "localisation": "Lyon",
+      "site": "https://www.factureapp.com/"
     },
     {
       "nom": "FIDUCIAL CLOUD",
@@ -449,18 +477,18 @@
       "site": "https://www.fulll.fr/"
     },
     {
-      "nom": "GENERIX Group",
-      "statut": "immatriculation_definitive",
-      "date_immatriculation": "2025-12-11",
-      "localisation": "Paris La Défense",
-      "site": "https://www.generixgroup.com/fr"
-    },
-    {
       "nom": "GEP",
       "statut": "immatriculation_definitive",
       "date_immatriculation": "2026-06-17",
       "localisation": "Espoo (Finlande)",
       "site": "https://www.gep.com/software/e-invoicing"
+    },
+    {
+      "nom": "GENERIX Group",
+      "statut": "immatriculation_definitive",
+      "date_immatriculation": "2025-12-11",
+      "localisation": "Paris La Défense",
+      "site": "https://www.generixgroup.com/fr"
     },
     {
       "nom": "GESTAV",
@@ -512,13 +540,6 @@
       "site": "https://www.iga-assurance.fr/"
     },
     {
-      "nom": "In.Te.S.A. spa",
-      "statut": "immatriculation_definitive",
-      "date_immatriculation": "2026-08-06",
-      "localisation": "Italie",
-      "site": "https://www.intesa.it/"
-    },
-    {
       "nom": "INDICOM",
       "statut": "immatriculation_definitive",
       "date_immatriculation": "2026-01-13",
@@ -533,11 +554,32 @@
       "site": "https://www.indy.fr/"
     },
     {
+      "nom": "Inexchange ApS",
+      "statut": "immatriculation_definitive",
+      "date_immatriculation": "2026-03-03",
+      "localisation": "Danemark",
+      "site": "https://mysupply.dk/en"
+    },
+    {
       "nom": "INFOLOGIC",
       "statut": "immatriculation_definitive",
       "date_immatriculation": "2026-01-28",
       "localisation": "Bourg-lès-Valence",
       "site": "https://www.infologic-copilote.fr/"
+    },
+    {
+      "nom": "Insiders Technologies GmbH",
+      "statut": "immatriculation_definitive",
+      "date_immatriculation": "2026-11-02",
+      "localisation": "Allemagne",
+      "site": "https://insiders-technologies.com/en/"
+    },
+    {
+      "nom": "In.Te.S.A. spa",
+      "statut": "immatriculation_definitive",
+      "date_immatriculation": "2026-08-06",
+      "localisation": "Italie",
+      "site": "https://www.intesa.it/"
     },
     {
       "nom": "INVOPOP",
@@ -554,13 +596,6 @@
       "site": "https://www.iopole.com"
     },
     {
-      "nom": "iPaidThat",
-      "statut": "immatriculation_definitive",
-      "date_immatriculation": "2026-01-06",
-      "localisation": "Saint-Grégoire",
-      "site": "https://ipaidthat.io/fr"
-    },
-    {
       "nom": "ITESOFT",
       "statut": "immatriculation_definitive",
       "date_immatriculation": "2026-01-15",
@@ -573,6 +608,13 @@
       "date_immatriculation": "2025-12-18",
       "localisation": "Paris",
       "site": "https://www.ecma-solutions.com"
+    },
+    {
+      "nom": "KALANDA",
+      "statut": "immatriculation_definitive",
+      "date_immatriculation": "2026-10-09",
+      "localisation": "La Ciotat",
+      "site": "https://www.kalanda.net/"
     },
     {
       "nom": "KLEKOON",
@@ -596,18 +638,18 @@
       "site": "https://www.kolecto.fr"
     },
     {
+      "nom": "Konica Minolta Business Solutions France",
+      "statut": "immatriculation_definitive",
+      "date_immatriculation": "2026-11-03",
+      "localisation": "Carrières-sur-Seine",
+      "site": "https://www.konicaminolta.fr/fr-fr"
+    },
+    {
       "nom": "LE VILLAGE CONNECTE",
       "statut": "immatriculation_definitive",
       "date_immatriculation": "2026-01-08",
       "localisation": "Fauguerolles",
       "site": "https://village-connecte.fr/"
-    },
-    {
-      "nom": "Legalinvoice by Tinexta Infocert",
-      "statut": "immatriculation_definitive",
-      "date_immatriculation": "2026-04-13",
-      "localisation": "Italie",
-      "site": "https://www.infocert.it/"
     },
     {
       "nom": "LOGILEC",
@@ -652,6 +694,13 @@
       "site": "https://www.medius.com/fr"
     },
     {
+      "nom": "MY-EDDY",
+      "statut": "immatriculation_definitive",
+      "date_immatriculation": "2026-10-12",
+      "localisation": "Rillieux-la-Pape",
+      "site": "https://dailyapps.fr/"
+    },
+    {
       "nom": "MY FITECO",
       "statut": "immatriculation_definitive",
       "date_immatriculation": "2026-05-12",
@@ -671,13 +720,6 @@
       "date_immatriculation": "2026-01-15",
       "localisation": "Rennes",
       "site": "https://www.kinexo.fr/"
-    },
-    {
-      "nom": "MySupply Aps",
-      "statut": "immatriculation_definitive",
-      "date_immatriculation": "2026-03-03",
-      "localisation": "Danemark",
-      "site": "https://mysupply.dk/en"
     },
     {
       "nom": "N2F PDP",
@@ -724,7 +766,7 @@
     {
       "nom": "OPEN BEE",
       "statut": "immatriculation_definitive",
-      "date_immatriculation": "2026-01-13",
+      "date_immatriculation": "2026-01-12",
       "localisation": "Epagny Metz-Tessy",
       "site": "https://www.openbee.com"
     },
@@ -771,6 +813,13 @@
       "site": "https://www.pitneybowes.com/fr"
     },
     {
+      "nom": "PONSOT CONSEIL GESTION",
+      "statut": "immatriculation_definitive",
+      "date_immatriculation": "2026-11-02",
+      "localisation": "Aix-en-Provence",
+      "site": "https://www.ponsotconseilgestion.com/"
+    },
+    {
       "nom": "QONTO",
       "statut": "immatriculation_definitive",
       "date_immatriculation": "2025-12-18",
@@ -783,6 +832,13 @@
       "date_immatriculation": "2025-12-22",
       "localisation": "Saint-Étienne",
       "site": "https://www.qweeby.fr/"
+    },
+    {
+      "nom": "RATIOO",
+      "statut": "immatriculation_definitive",
+      "date_immatriculation": "2026-10-09",
+      "localisation": "Cappelle-en-Pévèle",
+      "site": "https://ratioo.fr"
     },
     {
       "nom": "SAGE",
@@ -841,7 +897,7 @@
       "site": "https://www.seres.fr"
     },
     {
-      "nom": "Shine",
+      "nom": "Shine Solutions ApS",
       "statut": "immatriculation_definitive",
       "date_immatriculation": "2026-05-21",
       "localisation": "Danemark",
@@ -904,6 +960,13 @@
       "site": "https://www.superpdp.tech/"
     },
     {
+      "nom": "SWILE",
+      "statut": "immatriculation_definitive",
+      "date_immatriculation": "2026-11-02",
+      "localisation": "Montpellier",
+      "site": "https://www.swile.co/"
+    },
+    {
       "nom": "SYMTRAX",
       "statut": "immatriculation_definitive",
       "date_immatriculation": "2025-12-18",
@@ -960,7 +1023,7 @@
       "site": "https://tradeshift.com/fr"
     },
     {
-      "nom": "Transalis Limited",
+      "nom": "TRANSALIS LIMITED",
       "statut": "immatriculation_definitive",
       "date_immatriculation": "2026-01-19",
       "localisation": "Chypre",
@@ -1023,7 +1086,7 @@
       "site": "https://www.weproc.com/fr/"
     },
     {
-      "nom": "WiseTech GLOBAL",
+      "nom": "WISETECH",
       "statut": "immatriculation_definitive",
       "date_immatriculation": "2026-01-15",
       "localisation": "Australie",
@@ -1051,18 +1114,11 @@
       "site": "https://com.ytems.app/"
     },
     {
-      "nom": "Basikon",
-      "statut": "dossier_en_attente",
-      "date_immatriculation": null,
-      "localisation": "Garches",
-      "site": "https://www.basikon.com/fr"
-    },
-    {
-      "nom": "BE FRESH S.à r.l.",
-      "statut": "dossier_en_attente",
-      "date_immatriculation": null,
-      "localisation": "Luxembourg",
-      "site": "https://befresh.lu/"
+      "nom": "ZEFYR",
+      "statut": "immatriculation_definitive",
+      "date_immatriculation": "2026-11-02",
+      "localisation": "Paris",
+      "site": "https://www.zefyr.net/"
     },
     {
       "nom": "CENSE",
@@ -1079,60 +1135,11 @@
       "site": "https://eaglessoft.com/"
     },
     {
-      "nom": "EY Expertises & Transactions",
+      "nom": "Sage Holding France",
       "statut": "dossier_en_attente",
       "date_immatriculation": null,
-      "localisation": "Courbevoie",
-      "site": "https://www.ey.com/fr_fr"
-    },
-    {
-      "nom": "FACTUREAPP",
-      "statut": "dossier_en_attente",
-      "date_immatriculation": null,
-      "localisation": "Lyon",
-      "site": "https://www.factureapp.com/"
-    },
-    {
-      "nom": "Insiders Technologies GmbH",
-      "statut": "dossier_en_attente",
-      "date_immatriculation": null,
-      "localisation": "Allemagne",
-      "site": "https://insiders-technologies.com/en/"
-    },
-    {
-      "nom": "KALANDA",
-      "statut": "dossier_en_attente",
-      "date_immatriculation": null,
-      "localisation": "La Ciotat",
-      "site": "https://www.kalanda.net/"
-    },
-    {
-      "nom": "MY-EDDY",
-      "statut": "dossier_en_attente",
-      "date_immatriculation": null,
-      "localisation": "Rillieux-la-Pape",
-      "site": "https://dailyapps.fr/"
-    },
-    {
-      "nom": "NUMERIA",
-      "statut": "dossier_en_attente",
-      "date_immatriculation": null,
-      "localisation": "Eragny",
-      "site": "https://www.numeria.fr/"
-    },
-    {
-      "nom": "RATIOO",
-      "statut": "dossier_en_attente",
-      "date_immatriculation": null,
-      "localisation": "Cappelle-en-Pévèle",
-      "site": "https://ratioo.fr"
-    },
-    {
-      "nom": "SWILE",
-      "statut": "dossier_en_attente",
-      "date_immatriculation": null,
-      "localisation": "Montpellier",
-      "site": "https://www.swile.co/"
+      "localisation": "Puteaux",
+      "site": "https://www.sage.com/fr-fr/"
     },
     {
       "nom": "Taxilla Europe BV",
@@ -1142,25 +1149,11 @@
       "site": "https://www.taxilla.com/"
     },
     {
-      "nom": "WAKASTELLAR",
-      "statut": "dossier_en_attente",
-      "date_immatriculation": null,
-      "localisation": "La Chevrolière",
-      "site": "https://www.wakastellar.com/"
-    },
-    {
       "nom": "YUMAN",
       "statut": "dossier_en_attente",
       "date_immatriculation": null,
       "localisation": "Belgique",
       "site": "https://www.yuman.io/"
-    },
-    {
-      "nom": "ZEFYR",
-      "statut": "dossier_en_attente",
-      "date_immatriculation": null,
-      "localisation": "Paris",
-      "site": "https://www.zefyr.net/"
     }
   ]
 }

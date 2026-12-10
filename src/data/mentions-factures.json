@@ -131,7 +131,7 @@
       "id": "indemnite-recouvrement-40e",
       "libelle": "Indemnité forfaitaire pour frais de recouvrement de 40 €",
       "regle": "La facture mentionne le montant de l'indemnité forfaitaire pour frais de recouvrement (40 €) due au créancier en cas de retard de paiement, exigible uniquement auprès d'un client professionnel.",
-      "condition": null,
+      "condition": "Facture adressée à un client professionnel ; indemnité non applicable aux consommateurs.",
       "url_source": "https://entreprendre.service-public.gouv.fr/vosdroits/F31808"
     },
     {

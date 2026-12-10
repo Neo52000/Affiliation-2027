@@ -8,7 +8,7 @@ import AffiliateButton from '../../components/AffiliateButton.astro';
 import Statut from '../../components/Statut.astro';
 import StatutPlateforme from '../../components/StatutPlateforme.astro';
 import BandeauTransparence from '../../components/BandeauTransparence.astro';
-import { ORDRE_COMPARATIFS, urlComparatif } from '../../lib/comparatifs';
+import { ORDRE_COMPARATIFS, estComparatifPublie, urlComparatif } from '../../lib/comparatifs';
 import { libelleStatutTest } from '../../lib/statut-test';
 import { formatDateFr } from '../../lib/dates';
 import { de } from '../../lib/typographie';
@@ -39,7 +39,7 @@ const pointFortDistinctif = d.points_forts.find((p) => !/plateforme agréée/i.t
 // Les 5 comparatifs de l'outil, dans l'ordre stable des URL.
 const outilsColl = await getCollection('outils');
 const comparatifs = (ORDRE_COMPARATIFS as readonly string[])
-  .filter((slug) => slug !== d.slug)
+  .filter((slug) => estComparatifPublie(d.slug, slug))
   .flatMap((slug) => {
     const autre = outilsColl.find((o) => o.data.slug === slug);
     return autre ? [{ url: urlComparatif(d.slug, slug), nom: autre.data.nom }] : [];
@@ -79,7 +79,7 @@ const appJsonLd = {
 >
   <script type="application/ld+json" is:inline set:html={jsonLdSur(appJsonLd)} />
   <BandeauTransparence outils={[d.slug]} />
-  <Breadcrumb items={[{ label: 'Logiciels' }, { label: d.nom }]} />
+  <Breadcrumb items={[{ label: 'Logiciels', href: '/logiciels' }, { label: d.nom }]} />
 
   <div class="layout-article mt-4">
     <article>

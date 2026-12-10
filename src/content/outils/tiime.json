@@ -4,7 +4,7 @@
   "url_officielle": "https://www.tiime.fr/",
   "est_plateforme_agreee": {
     "valeur": true,
-    "date_immatriculation": null,
+    "date_immatriculation": "2025-12-18",
     "source": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees"
   },
   "offre_gratuite": {
@@ -92,7 +92,7 @@
     }
   },
   "statut_test": "a_tester",
-  "date_maj": "2026-10-23",
+  "date_maj": "2026-12-10",
   "sources": [
     {
       "objet": "Présence au registre DGFiP des plateformes agréées (« TIIME PDP »)",
@@ -138,6 +138,11 @@
       "objet": "Fonctionnalités selon l'éditeur, extrait indexé (page non consultée directement)",
       "url": "https://blog.tiime.fr/lessentiel-du-compte-pro-tiime",
       "date_releve": "2026-10-23"
+    },
+    {
+      "objet": "Date d’immatriculation au registre DGFiP (TIIME PDP)",
+      "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "date_releve": "2026-12-10"
     }
   ]
 }

@@ -1,0 +1,81 @@
+{
+  "nom": "Dougs Facturation",
+  "slug": "dougs",
+  "url_officielle": "https://www.dougs.fr/logiciel-facturation-gratuit/",
+  "est_plateforme_agreee": {
+    "valeur": true,
+    "date_immatriculation": "2025-12-12",
+    "source": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees"
+  },
+  "offre_gratuite": {
+    "valeur": true,
+    "limites": "Facturation électronique gratuite ; accompagnement comptable distinct et payant"
+  },
+  "plans": [],
+  "cible": ["TPE", "PME", "indépendants", "micro-entrepreneurs"],
+  "fonctionnalites": {
+    "emission": true,
+    "reception": true,
+    "e_reporting": true,
+    "compte_pro": null,
+    "compta": null,
+    "devis": true,
+    "acomptes": null,
+    "app_mobile": true,
+    "export_comptable": null,
+    "lien_expert_comptable": null
+  },
+  "notes": {
+    "conformite": null,
+    "prix": null,
+    "simplicite": null,
+    "fonctionnalites_metier": null,
+    "support": null,
+    "perennite": null,
+    "finale": null
+  },
+  "points_forts": [
+    "Devis personnalisés, conversion en facture, suivi des règlements et rapprochement",
+    "Application web et mobile, émission et réception Factur-X et transmission des données"
+  ],
+  "points_faibles": [
+    "La facturation gratuite ne comprend pas automatiquement l’expertise comptable",
+    "Confirmer les stocks, acomptes et exports selon vos besoins"
+  ],
+  "statut_test": "a_tester",
+  "date_maj": "2026-12-10",
+  "sources": [
+    {
+      "objet": "Immatriculation définitive DGFiP : Dougs Facturation gratuite",
+      "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Offre gratuite, application et fonctions",
+      "url": "https://www.dougs.fr/logiciel-facturation-gratuit/",
+      "date_releve": "2026-12-10"
+    }
+  ],
+  "offre_minimale": {
+    "devis": {
+      "offre": "gratuite",
+      "source": "https://www.dougs.fr/logiciel-facturation-gratuit/"
+    },
+    "app_mobile": {
+      "offre": "gratuite",
+      "source": "https://www.dougs.fr/logiciel-facturation-gratuit/"
+    },
+    "emission": {
+      "offre": "gratuite",
+      "source": "https://www.dougs.fr/logiciel-facturation-gratuit/"
+    },
+    "reception": {
+      "offre": "gratuite",
+      "source": "https://www.dougs.fr/logiciel-facturation-gratuit/"
+    },
+    "e_reporting": {
+      "offre": "gratuite",
+      "source": "https://www.dougs.fr/logiciel-facturation-gratuit/"
+    }
+  }
+}

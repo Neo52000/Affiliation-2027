@@ -1,0 +1,234 @@
+[
+  {
+    "id": "abby-tarifs",
+    "slug": "abby",
+    "categorie": "tarifs",
+    "nom": "Abby — offre et tarifs",
+    "url": "https://abby.fr/tarifs",
+    "date_reference": "2026-10-23"
+  },
+  {
+    "id": "abby-programme",
+    "slug": "abby",
+    "categorie": "partenaires",
+    "nom": "Abby — programme",
+    "url": "https://lp.abby.fr/partenaires/affiliation",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "axonaut-tarifs",
+    "slug": "axonaut",
+    "categorie": "tarifs",
+    "nom": "Axonaut — offre et tarifs",
+    "url": "https://axonaut.com/content/prix",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "axonaut-programme",
+    "slug": "axonaut",
+    "categorie": "partenaires",
+    "nom": "Axonaut — programme",
+    "url": "https://axonaut.com/affiliation/conditions",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "b2brouter-tarifs",
+    "slug": "b2brouter",
+    "categorie": "tarifs",
+    "nom": "B2Brouter — offre et tarifs",
+    "url": "https://www.b2brouter.net/fr/facturation-electronique-gratuite/",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "b2brouter-programme",
+    "slug": "b2brouter",
+    "categorie": "partenaires",
+    "nom": "B2Brouter — programme",
+    "url": "https://www.b2brouter.net/fr/programme-affiliates/",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "cegid-tarifs",
+    "slug": "cegid",
+    "categorie": "tarifs",
+    "nom": "Cegid / EBP — offre et tarifs",
+    "url": "https://www.cegid.com/fr/facture-electronique-obligatoire/pdp/",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "dougs-tarifs",
+    "slug": "dougs",
+    "categorie": "tarifs",
+    "nom": "Dougs Facturation — offre et tarifs",
+    "url": "https://www.dougs.fr/logiciel-facturation-gratuit/",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "indy-tarifs",
+    "slug": "indy",
+    "categorie": "tarifs",
+    "nom": "Indy — offre et tarifs",
+    "url": "https://www.indy.fr/prix/",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "indy-programme",
+    "slug": "indy",
+    "categorie": "partenaires",
+    "nom": "Indy — programme",
+    "url": "https://www.indy.fr/affiliation/",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "jefacture-tarifs",
+    "slug": "jefacture",
+    "categorie": "tarifs",
+    "nom": "jefacture.com — offre et tarifs",
+    "url": "https://ecma-solutions.com/produits-entreprise/jefacture",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "kolecto-tarifs",
+    "slug": "kolecto",
+    "categorie": "tarifs",
+    "nom": "Kolecto — offre et tarifs",
+    "url": "https://www.kolecto.fr/tarifs?tab=independant",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "macompta-tarifs",
+    "slug": "macompta",
+    "categorie": "tarifs",
+    "nom": "macompta.fr — offre et tarifs",
+    "url": "https://www.macompta.fr/tarifs/",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "macompta-programme",
+    "slug": "macompta",
+    "categorie": "partenaires",
+    "nom": "macompta.fr — programme",
+    "url": "https://www.macompta.fr/expert-comptable/contact/",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "odoo-tarifs",
+    "slug": "odoo",
+    "categorie": "tarifs",
+    "nom": "Odoo — offre et tarifs",
+    "url": "https://www.odoo.com/fr_FR/pricing?noredirect=1",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "odoo-programme",
+    "slug": "odoo",
+    "categorie": "partenaires",
+    "nom": "Odoo — programme",
+    "url": "https://www.odoo.com/fr_FR/affiliate",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "pennylane-tarifs",
+    "slug": "pennylane",
+    "categorie": "tarifs",
+    "nom": "Pennylane — offre et tarifs",
+    "url": "https://www.pennylane.com/fr/tarifs",
+    "date_reference": "2026-10-23"
+  },
+  {
+    "id": "pennylane-programme",
+    "slug": "pennylane",
+    "categorie": "partenaires",
+    "nom": "Pennylane — programme",
+    "url": "https://www.pennylane.com/fr/partenaires",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "qonto-tarifs",
+    "slug": "qonto",
+    "categorie": "tarifs",
+    "nom": "Qonto — offre et tarifs",
+    "url": "https://qonto.com/fr/pricing",
+    "date_reference": "2026-10-23"
+  },
+  {
+    "id": "qonto-programme",
+    "slug": "qonto",
+    "categorie": "partenaires",
+    "nom": "Qonto — programme",
+    "url": "https://qonto.com/fr/affiliate",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "sage-tarifs",
+    "slug": "sage",
+    "categorie": "tarifs",
+    "nom": "Sage Active — offre et tarifs",
+    "url": "https://www.sage.com/fr-fr/produits/sage-active/",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "sellsy-tarifs",
+    "slug": "sellsy",
+    "categorie": "tarifs",
+    "nom": "Sellsy — offre et tarifs",
+    "url": "https://go.sellsy.com/offres",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "sellsy-programme",
+    "slug": "sellsy",
+    "categorie": "partenaires",
+    "nom": "Sellsy — programme",
+    "url": "https://go.sellsy.com/partenaires",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "shine-tarifs",
+    "slug": "shine",
+    "categorie": "tarifs",
+    "nom": "Shine — offre et tarifs",
+    "url": "https://www.shine.fr/tarifs/",
+    "date_reference": "2026-10-23"
+  },
+  {
+    "id": "shine-programme",
+    "slug": "shine",
+    "categorie": "partenaires",
+    "nom": "Shine — programme",
+    "url": "https://affilae.com/fr/cas-clients/shine/",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "super-pdp-tarifs",
+    "slug": "super-pdp",
+    "categorie": "tarifs",
+    "nom": "Super PDP — offre et tarifs",
+    "url": "https://www.superpdp.tech/tarifs/",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "tiime-tarifs",
+    "slug": "tiime",
+    "categorie": "tarifs",
+    "nom": "Tiime — offre et tarifs",
+    "url": "https://www.tiime.fr/tarifs",
+    "date_reference": "2026-10-23"
+  },
+  {
+    "id": "tiime-programme",
+    "slug": "tiime",
+    "categorie": "partenaires",
+    "nom": "Tiime — programme",
+    "url": "https://www.tiime.fr/affiliation",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "vosfactures-tarifs",
+    "slug": "vosfactures",
+    "categorie": "tarifs",
+    "nom": "VosFactures — offre et tarifs",
+    "url": "https://vosfactures.fr/tarifs",
+    "date_reference": "2026-12-10"
+  }
+]

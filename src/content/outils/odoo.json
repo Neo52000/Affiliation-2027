@@ -1,0 +1,75 @@
+{
+  "nom": "Odoo",
+  "slug": "odoo",
+  "url_officielle": "https://www.odoo.com/fr_FR",
+  "est_plateforme_agreee": {
+    "valeur": true,
+    "date_immatriculation": "2026-04-15",
+    "source": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees"
+  },
+  "offre_gratuite": {
+    "valeur": true,
+    "limites": "Odoo Online : une application gratuite et ses dépendances ; périmètre de la PA à vérifier selon configuration"
+  },
+  "plans": [
+    {
+      "nom": "Standard et Personnalisé (tarif en EUR à confirmer)",
+      "montant": null,
+      "devise": "EUR",
+      "base": "HT",
+      "periodicite": "mois",
+      "engagement": null,
+      "date_releve": null,
+      "url_source": "https://www.odoo.com/fr_FR/pricing?noredirect=1"
+    }
+  ],
+  "cible": ["TPE", "PME", "entreprises de commerce", "services"],
+  "fonctionnalites": {
+    "emission": true,
+    "reception": true,
+    "e_reporting": true,
+    "compte_pro": null,
+    "compta": true,
+    "devis": true,
+    "acomptes": null,
+    "app_mobile": null,
+    "export_comptable": null,
+    "lien_expert_comptable": null
+  },
+  "notes": {
+    "conformite": null,
+    "prix": null,
+    "simplicite": null,
+    "fonctionnalites_metier": null,
+    "support": null,
+    "perennite": null,
+    "finale": null
+  },
+  "points_forts": [
+    "ERP modulaire : ventes, comptabilité, commerce en ligne, inventaire et CRM",
+    "Réception Factur-X, UBL et CII ; émission UBL dans la localisation France"
+  ],
+  "points_faibles": [
+    "Activer le module français et valider la version",
+    "Coût par utilisateur et intégration selon les applications souscrites"
+  ],
+  "statut_test": "a_tester",
+  "date_maj": "2026-12-10",
+  "sources": [
+    {
+      "objet": "Immatriculation définitive DGFiP : ODOO",
+      "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Offres et fonctionnalités",
+      "url": "https://www.odoo.com/fr_FR/pricing?noredirect=1",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Documentation 19.0 France et e-reporting",
+      "url": "https://www.odoo.com/documentation/19.0/fr/applications/finance/fiscal_localizations/france.html",
+      "date_releve": "2026-12-10"
+    }
+  ]
+}

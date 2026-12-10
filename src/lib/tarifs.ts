@@ -83,6 +83,6 @@ export function enteteLogiciel(nom: string, avecTarifs: boolean, avecLimites: bo
   return {
     titre: `${nom} : ${objet}`,
     h1: `${nom} : ${question}`,
-    description: `${nom} pour la facturation électronique : ${contenu.slice(0, -1).join(', ')} et ${contenu.at(-1)}. Données sourcées et alternatives.`,
+    description: `${nom} pour la facturation électronique : ${contenu.slice(0, -1).join(', ')} et ${contenu.at(-1)}. Sources et alternatives.`,
   };
 }

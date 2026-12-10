@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Coach from '../../components/islands/Coach.tsx';
+import { faitsQuiz } from '../../lib/quiz-outils';
+import { prixEntreeDouzeMois } from '../../lib/tarifs';
+import { pageTitle } from '../../lib/seo';
+import { SITE } from '../../config';
+const outils = (await getCollection('outils')).map((o) => o.data);
+const fmt = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
+const offres = outils.map((o) => {
+  const p = prixEntreeDouzeMois(o.plans);
+  return {
+    nom: o.nom,
+    slug: o.slug,
+    gratuit: o.offre_gratuite?.valeur
+      ? (o.offre_gratuite.limites ?? 'Périmètre à confirmer')
+      : null,
+    abonnement: p ? `${fmt.format(p.montant)} ${p.base}/an (${p.nom})` : null,
+  };
+});
+---
+
+<Base
+  title={pageTitle('Efacture Coach : diagnostic et budget', SITE.name)}
+  description="Diagnostic gratuit de préparation à la facturation électronique : checklist de migration, solutions adaptées, budget et plan à télécharger."
+>
+  <Breadcrumb items={[{ label: 'Outils' }, { label: 'Efacture Coach' }]} />
+  <p class="surtitre mt-4">Efacture Coach · Gratuit</p>
+  <h1 class="titre-page mt-3">Votre plan de transition vers la facturation électronique</h1>
+  <p class="chapo mt-5">
+    Évaluez votre préparation, comparez les solutions et adaptez votre budget. Un diagnostic guidé
+    par des règles vérifiables, pas un certificat de conformité.
+  </p>
+  <p class="prose-measure text-sm text-ink-soft mt-4">
+    Vos réponses restent dans votre navigateur ; seuls les compteurs anonymes d’utilisation sont
+    mesurés. Faites confirmer vos obligations exactes par votre conseil habituel.
+  </p>
+  <div class="mt-4 flex flex-wrap gap-4">
+    <a href="/outils/echeance">Mes échéances</a>
+    <a href="/plateformes-agreees">Registre officiel</a>
+    <a href="/telechargement/checklist-migration-2027.csv" download>
+      Checklist CSV à compléter
+    </a>
+  </div>
+  <div class="mt-8 max-w-3xl">
+    <Coach client:load outils={outils.map(faitsQuiz)} offres={offres} />
+  </div>
+  <noscript>
+    <p class="mt-6">
+      Le diagnostic personnalisé nécessite JavaScript. La checklist CSV reste accessible sans
+      JavaScript.
+    </p>
+  </noscript>
+</Base>

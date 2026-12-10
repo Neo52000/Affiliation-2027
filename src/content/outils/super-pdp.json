@@ -1,0 +1,59 @@
+{
+  "nom": "Super PDP",
+  "slug": "super-pdp",
+  "url_officielle": "https://www.superpdp.tech/",
+  "est_plateforme_agreee": {
+    "valeur": true,
+    "date_immatriculation": "2025-12-22",
+    "source": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees"
+  },
+  "offre_gratuite": {
+    "valeur": true,
+    "limites": "Compte web sans abonnement jusqu’à 1 000 factures/mois ; vérification KYC/KYB 2 € HT ; API payante à la consommation"
+  },
+  "plans": [],
+  "cible": ["indépendants", "TPE", "PME", "éditeurs de logiciels", "entreprises équipées d’un ERP"],
+  "fonctionnalites": {
+    "emission": true,
+    "reception": true,
+    "e_reporting": true,
+    "compte_pro": null,
+    "compta": null,
+    "devis": null,
+    "acomptes": null,
+    "app_mobile": null,
+    "export_comptable": null,
+    "lien_expert_comptable": null
+  },
+  "notes": {
+    "conformite": null,
+    "prix": null,
+    "simplicite": null,
+    "fonctionnalites_metier": null,
+    "support": null,
+    "perennite": null,
+    "finale": null
+  },
+  "points_forts": [
+    "PA spécialisée transport des factures via compte web ou API",
+    "Tarification API par document selon volume"
+  ],
+  "points_faibles": [
+    "Devis, comptabilité et gestion commerciale non confirmés",
+    "Vérifier dépassements et frais de vérification"
+  ],
+  "statut_test": "a_tester",
+  "date_maj": "2026-12-10",
+  "sources": [
+    {
+      "objet": "Immatriculation définitive DGFiP : SUPER PDP",
+      "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Tarifs compte/API et vérification",
+      "url": "https://www.superpdp.tech/tarifs/",
+      "date_releve": "2026-12-10"
+    }
+  ]
+}

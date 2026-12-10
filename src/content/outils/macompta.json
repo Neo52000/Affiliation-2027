@@ -1,0 +1,82 @@
+{
+  "nom": "macompta.fr",
+  "slug": "macompta",
+  "url_officielle": "https://www.macompta.fr/",
+  "est_plateforme_agreee": {
+    "valeur": true,
+    "date_immatriculation": "2026-01-15",
+    "source": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees"
+  },
+  "offre_gratuite": {
+    "valeur": true,
+    "limites": "PA gratuite jusqu’à 20 factures/mois ; 250 avec abonnement Comptabilité ou Facturation actif"
+  },
+  "plans": [
+    {
+      "nom": "Facturation (équivalent annuel)",
+      "montant": 92.88,
+      "devise": "EUR",
+      "base": "HT",
+      "periodicite": "an",
+      "engagement": "À partir de 7,74 € HT/mois en paiement annuel",
+      "date_releve": "2026-12-10",
+      "url_source": "https://www.macompta.fr/tarifs/"
+    }
+  ],
+  "cible": [
+    "TPE",
+    "PME",
+    "sociétés",
+    "entreprises individuelles",
+    "micro-entrepreneurs",
+    "associations"
+  ],
+  "fonctionnalites": {
+    "emission": true,
+    "reception": true,
+    "e_reporting": true,
+    "compte_pro": null,
+    "compta": true,
+    "devis": true,
+    "acomptes": null,
+    "app_mobile": null,
+    "export_comptable": null,
+    "lien_expert_comptable": null
+  },
+  "notes": {
+    "conformite": null,
+    "prix": null,
+    "simplicite": null,
+    "fonctionnalites_metier": null,
+    "support": null,
+    "perennite": null,
+    "finale": null
+  },
+  "points_forts": [
+    "Modules distincts de facturation, comptabilité, paie et fiscalité",
+    "Devis et factures au sein du logiciel de facturation avec PA intégrée"
+  ],
+  "points_faibles": [
+    "Le module de facturation et le module comptable sont distincts",
+    "Vérifier quotas, dépassements et accès cabinet"
+  ],
+  "statut_test": "a_tester",
+  "date_maj": "2026-12-10",
+  "sources": [
+    {
+      "objet": "Immatriculation définitive DGFiP : MACOMPTA.FR",
+      "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Tarifs et quotas PA",
+      "url": "https://www.macompta.fr/tarifs/",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Devis et facturation",
+      "url": "https://www.macompta.fr/logiciel-devis-facturation",
+      "date_releve": "2026-12-10"
+    }
+  ]
+}

@@ -15,6 +15,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { join } from 'node:path';
 import ts from 'typescript';
 import { SITE } from '../src/config.ts';
+import { toutesLesPaires } from '../src/lib/comparatifs.ts';
 import { formatDateFr } from '../src/lib/dates.ts';
 import { situerEcheances } from '../src/lib/echeance.ts';
 import { ATTRIBUTS_SVG_PICTO, TRACES, type NomPicto } from '../src/lib/pictos.ts';
@@ -156,7 +157,7 @@ const outils = fichiers('src/content/outils', /\.json$/).map((f) =>
   outilSchema.parse(lireJson('src', 'content', 'outils', f)),
 );
 const noms = outils.map((o) => o.nom).sort((a, b) => a.localeCompare(b, 'fr'));
-const nbComparatifs = (outils.length * (outils.length - 1)) / 2;
+const nbComparatifs = toutesLesPaires().length;
 const dossierComparatifs = join(ROOT, 'dist', 'comparatif');
 if (existsSync(dossierComparatifs)) {
   const construits = readdirSync(dossierComparatifs).filter((f) => f.endsWith('.html')).length;

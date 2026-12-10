@@ -22,3 +22,7 @@ playwright-report/
 test-results/
 scripts/guide-pdf/fonts/
 scripts/guide-pdf/*.png
+
+# Python
+__pycache__/
+*.pyc

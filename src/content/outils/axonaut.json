@@ -1,0 +1,90 @@
+{
+  "nom": "Axonaut",
+  "slug": "axonaut",
+  "url_officielle": "https://axonaut.com/",
+  "est_plateforme_agreee": {
+    "valeur": true,
+    "date_immatriculation": "2026-01-08",
+    "source": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees"
+  },
+  "offre_gratuite": {
+    "valeur": false,
+    "limites": "Essai de 15 jours, pas une offre permanente"
+  },
+  "plans": [
+    {
+      "nom": "Abonnement 1 utilisateur (mensuel)",
+      "montant": 97,
+      "devise": "EUR",
+      "base": "HT",
+      "periodicite": "mois",
+      "engagement": "Prix par utilisateur, paiement mensuel",
+      "date_releve": "2026-12-10",
+      "url_source": "https://axonaut.com/content/prix"
+    },
+    {
+      "nom": "Abonnement 1 utilisateur (annuel)",
+      "montant": 931.2,
+      "devise": "EUR",
+      "base": "HT",
+      "periodicite": "an",
+      "engagement": "Paiement annuel, remise annoncée de 20 %",
+      "date_releve": "2026-12-10",
+      "url_source": "https://axonaut.com/content/prix"
+    }
+  ],
+  "cible": ["TPE", "PME", "artisans", "entreprises de services"],
+  "fonctionnalites": {
+    "emission": true,
+    "reception": true,
+    "e_reporting": true,
+    "compte_pro": true,
+    "compta": null,
+    "devis": true,
+    "acomptes": true,
+    "app_mobile": null,
+    "export_comptable": true,
+    "lien_expert_comptable": true
+  },
+  "notes": {
+    "conformite": null,
+    "prix": null,
+    "simplicite": null,
+    "fonctionnalites_metier": null,
+    "support": null,
+    "perennite": null,
+    "finale": null
+  },
+  "points_forts": [
+    "Gestion commerciale, CRM, devis, acomptes, trésorerie, stocks et pré-comptabilité réunis",
+    "Compte professionnel et accès comptable annoncés par l’éditeur"
+  ],
+  "points_faibles": [
+    "Prix par utilisateur ; offre PME de 10 salariés et plus sur devis",
+    "Pré-comptabilité distincte d’une prestation d’expertise comptable : vérifier exports et clôture"
+  ],
+  "statut_test": "a_tester",
+  "date_maj": "2026-12-10",
+  "sources": [
+    {
+      "objet": "Immatriculation définitive DGFiP : AXONAUT",
+      "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Tarifs et engagement",
+      "url": "https://axonaut.com/content/prix",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Facturation, acomptes et gestion",
+      "url": "https://axonaut.com/content/logiciel-facture-electronique",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Programme partenaire",
+      "url": "https://axonaut.com/affiliation/conditions",
+      "date_releve": "2026-12-10"
+    }
+  ]
+}

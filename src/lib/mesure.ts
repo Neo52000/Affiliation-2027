@@ -11,7 +11,14 @@
  */
 import donnees from '../data/affiliation.json';
 
-export const TYPES_MESURE = ['quiz_commence', 'quiz_termine', 'clic_editeur'] as const;
+export const TYPES_MESURE = [
+  'quiz_commence',
+  'quiz_termine',
+  'clic_editeur',
+  'coach_commence',
+  'coach_termine',
+  'kit_telecharge',
+] as const;
 export type TypeMesure = (typeof TYPES_MESURE)[number];
 
 /**
@@ -42,7 +49,11 @@ export function validerEvenement(corps: unknown, outils = OUTILS_MESURE): Evenem
   if (typeof type !== 'string' || !(TYPES_MESURE as readonly string[]).includes(type)) return null;
   const sansOutilPermis = type !== 'clic_editeur' && outil === SANS_OUTIL;
   if (typeof outil !== 'string' || !(outils.has(outil) || sansOutilPermis)) return null;
-  if (type === 'quiz_commence' && outil !== SANS_OUTIL) return null;
+  if (
+    ['quiz_commence', 'coach_commence', 'coach_termine', 'kit_telecharge'].includes(type) &&
+    outil !== SANS_OUTIL
+  )
+    return null;
   if (
     typeof emplacement !== 'string' ||
     emplacement.length > EMPLACEMENT_MAX ||

@@ -29,12 +29,22 @@ const lignes: Ligne[] = [
   { label: 'Comptabilité intégrée', type: 'statut', valeur: (o) => o.fonctionnalites.compta },
   { label: 'Compte professionnel', type: 'statut', valeur: (o) => o.fonctionnalites.compte_pro },
   {
+    label: 'Offre gratuite et conditions',
+    type: 'texte',
+    valeur: (o) =>
+      o.offre_gratuite?.valeur
+        ? (o.offre_gratuite.limites ?? 'Oui, périmètre à confirmer')
+        : o.offre_gratuite?.valeur === false
+          ? 'Pas d’abonnement gratuit permanent'
+          : 'À confirmer',
+  },
+  {
     // Coût annuel de l'offre relevée la moins chère : jamais estimé (src/lib/tarifs.ts).
-    label: 'Prix d’entrée sur 12 mois',
+    label: 'Abonnement payant relevé sur 12 mois',
     type: 'texte',
     valeur: (o) => {
       const p = prixEntreeDouzeMois(o.plans);
-      if (!p) return 'Non relevé';
+      if (!p) return 'Pas de tarif d’abonnement relevé';
       const montant = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(
         p.montant,
       );

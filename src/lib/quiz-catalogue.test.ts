@@ -1,0 +1,51 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, it, expect } from 'vitest';
+import { outilSchema } from './schemas';
+import { faitsQuiz } from './quiz-outils';
+import { recommander } from './quiz';
+import metier from '../content/metiers/libraire-papetier.json';
+const dir = new URL('../content/outils/', import.meta.url).pathname;
+const outils = readdirSync(dir)
+  .filter((f) => f.endsWith('.json'))
+  .map((f) => faitsQuiz(outilSchema.parse(JSON.parse(readFileSync(join(dir, f), 'utf8')))));
+describe('catalogue étendu', () => {
+  it('une société à fort volume et export indispensable ne reçoit pas Abby par simple héritage', () => {
+    const r = recommander(
+      {
+        metierSlug: metier.slug,
+        statut: 'societe',
+        facturesParMois: 'plus-50',
+        besoinComptePro: false,
+        expertComptable: true,
+        indispensables: ['export_comptable'],
+      },
+      outils,
+      { [metier.slug]: metier.outils_recommandes.map((o) => o.slug) },
+    );
+    expect(r.recommande).not.toBeNull();
+    expect(r.recommande?.slug).not.toBe('abby');
+    expect(r.exAequo.every((o) => o.slug !== 'abby')).toBe(true);
+    expect(r.recommande?.raisons).toContain('l’export comptable (vérifié)');
+  });
+  it('inscription Cegid conditionnelle', () => {
+    expect(outils.find((o) => o.slug === 'axonaut')?.comptePro).toBe(true);
+    const r = recommander(
+      {
+        metierSlug: null,
+        statut: 'societe',
+        facturesParMois: 'plus-50',
+        besoinComptePro: false,
+        expertComptable: false,
+      },
+      outils,
+      {},
+    );
+    expect(r.aEtudier.some((o) => o.slug === 'cegid')).toBe(true);
+    expect([
+      r.recommande?.slug,
+      ...r.alternatives.map((x) => x.slug),
+      ...r.exAequo.map((x) => x.slug),
+    ]).not.toContain('cegid');
+  });
+});

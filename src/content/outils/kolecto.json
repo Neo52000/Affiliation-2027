@@ -1,0 +1,80 @@
+{
+  "nom": "Kolecto",
+  "slug": "kolecto",
+  "url_officielle": "https://www.kolecto.fr/",
+  "est_plateforme_agreee": {
+    "valeur": true,
+    "date_immatriculation": "2026-04-22",
+    "source": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees"
+  },
+  "offre_gratuite": {
+    "valeur": true,
+    "limites": "Offre Créateur : 12 premiers mois de création, 1 utilisateur, 150 factures/an ; autres profils payants"
+  },
+  "plans": [
+    {
+      "nom": "Essentiel indépendant/artisan",
+      "montant": 12,
+      "devise": "EUR",
+      "base": "HT",
+      "periodicite": "mois",
+      "engagement": "Sans engagement ; 1 utilisateur, 150 factures/an",
+      "date_releve": "2026-12-10",
+      "url_source": "https://www.kolecto.fr/tarifs?tab=independant"
+    },
+    {
+      "nom": "Essentiel TPE (4 à 9 salariés)",
+      "montant": 39,
+      "devise": "EUR",
+      "base": "HT",
+      "periodicite": "mois",
+      "engagement": "Hors modules complémentaires",
+      "date_releve": "2026-12-10",
+      "url_source": "https://www.kolecto.fr/tarifs?tab=independant"
+    }
+  ],
+  "cible": ["indépendants", "artisans", "TPE", "PME"],
+  "fonctionnalites": {
+    "emission": true,
+    "reception": true,
+    "e_reporting": true,
+    "compte_pro": null,
+    "compta": null,
+    "devis": null,
+    "acomptes": null,
+    "app_mobile": true,
+    "export_comptable": true,
+    "lien_expert_comptable": true
+  },
+  "notes": {
+    "conformite": null,
+    "prix": null,
+    "simplicite": null,
+    "fonctionnalites_metier": null,
+    "support": null,
+    "perennite": null,
+    "finale": null
+  },
+  "points_forts": [
+    "Achats, ventes, compte bancaire connecté, export de documents et collaboration comptable",
+    "Web et mobile ; deux entrées DGFiP Kolecto PA et Kolecto PDP, date de Kolecto PA"
+  ],
+  "points_faibles": [
+    "Prix selon salariés et volume annuel ; options payantes",
+    "Vérifier le périmètre des devis et de la signature"
+  ],
+  "statut_test": "a_tester",
+  "date_maj": "2026-12-10",
+  "sources": [
+    {
+      "objet": "Immatriculation définitive DGFiP : KOLECTO PA",
+      "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Tarifs, quotas, web/mobile et exports",
+      "url": "https://www.kolecto.fr/tarifs?tab=independant",
+      "date_releve": "2026-12-10"
+    }
+  ]
+}

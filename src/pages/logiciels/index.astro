@@ -1,0 +1,139 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Statut from '../../components/Statut.astro';
+import { prixEntreeDouzeMois } from '../../lib/tarifs';
+import { formatDateFr } from '../../lib/dates';
+import { libelleStatutTest } from '../../lib/statut-test';
+import { pageTitle } from '../../lib/seo';
+import { SITE } from '../../config';
+const outils = (await getCollection('outils'))
+  .map((o) => o.data)
+  .sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+const fmt = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
+---
+
+<Base
+  title={pageTitle('Logiciels de facturation : catalogue', SITE.name)}
+  description="Trouvez une plateforme agréée et un logiciel de facturation adapté : filtres par cible, gratuité et fonctionnalités, tarifs sourcés."
+>
+  <Breadcrumb items={[{ label: 'Logiciels' }]} />
+  <p class="surtitre mt-4">Catalogue indépendant</p>
+  <h1 class="titre-page mt-3">Comparer les logiciels de facturation électronique</h1>
+  <p class="chapo mt-5">
+    {outils.length} solutions documentées, par ordre alphabétique. Tarifs indicatifs, fonctions
+    inconnues signalées ; aucune note avant un test réel.
+  </p>
+  <div class="mt-6 flex flex-wrap gap-3">
+    <a class="btn-cta" href="/outils/coach">
+      Mon diagnostic de transition
+    </a>
+    <a class="lien-fleche" href="/comparatif">
+      Comparatifs deux à deux
+    </a>
+    <a class="lien-fleche" href="/plateformes-agreees">
+      Registre complet DGFiP
+    </a>
+  </div>
+  <section class="js-seul mt-8 grid gap-4 sm:grid-cols-3" aria-label="Filtrer les logiciels">
+    <label>
+      Nom ou public cible
+      <input
+        class="champ mt-1 w-full"
+        id="catalogue-recherche"
+        type="search"
+        placeholder="Axonaut, TPE, artisan…"
+      />
+    </label>
+    <label>
+      Offre gratuite
+      <select class="champ mt-1 w-full" id="catalogue-gratuit">
+        <option value="">Toutes</option>
+        <option value="true">Gratuité avec conditions</option>
+      </select>
+    </label>
+    <label>
+      Fonction confirmée
+      <select class="champ mt-1 w-full" id="catalogue-fonction">
+        <option value="">Toutes</option>
+        <option value="compte">Compte professionnel</option>
+        <option value="compta">Comptabilité</option>
+        <option value="devis">Devis</option>
+        <option value="expert">Accès comptable</option>
+      </select>
+    </label>
+  </section>
+  <p class="mt-3 text-sm text-ink-soft" id="catalogue-compte" aria-live="polite"></p>
+  <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {outils.map((o) => {
+      const p = prixEntreeDouzeMois(o.plans);
+      return (
+        <article
+          class="rounded-lg border border-border p-4"
+          data-catalogue
+          data-recherche={`${o.nom} ${o.cible.join(' ')} ${o.points_forts.join(' ')}`.toLowerCase()}
+          data-gratuit={String(o.offre_gratuite?.valeur === true)}
+          data-fonctions={[
+            o.fonctionnalites.compte_pro === true ? 'compte' : '',
+            o.fonctionnalites.compta === true ? 'compta' : '',
+            o.fonctionnalites.devis === true ? 'devis' : '',
+            o.fonctionnalites.lien_expert_comptable === true ? 'expert' : '',
+          ].join(' ')}
+        >
+          <h2 class="text-xl font-bold">
+            <a href={`/logiciels/${o.slug}`}>{o.nom}</a>
+          </h2>
+          <p class="mt-2 text-sm">
+            <Statut valeur={o.est_plateforme_agreee.valeur} /> · {libelleStatutTest(o.statut_test)}
+          </p>
+          <p class="mt-2 text-sm">{o.cible.join(' · ')}</p>
+          {o.offre_gratuite?.valeur && (
+            <p class="mt-3 text-sm">
+              <strong>Offre gratuite :</strong>{' '}
+              {o.offre_gratuite.limites ?? 'Périmètre à confirmer'}
+            </p>
+          )}
+          {p && (
+            <p class="mt-2 text-sm">
+              <strong>Abonnement relevé :</strong> {fmt.format(p.montant)} {p.base} / an ({p.nom}).
+            </p>
+          )}
+          <p class="mt-3 text-xs text-ink-soft">Fiche actualisée le {formatDateFr(o.date_maj)}</p>
+          <a class="lien-fleche mt-4 inline-block" href={`/logiciels/${o.slug}`}>
+            Consulter les fonctions et sources
+          </a>
+        </article>
+      );
+    })}
+  </div>
+</Base>
+<script>
+  const recherche = document.querySelector<HTMLInputElement>('#catalogue-recherche');
+  const gratuit = document.querySelector<HTMLSelectElement>('#catalogue-gratuit');
+  const fonction = document.querySelector<HTMLSelectElement>('#catalogue-fonction');
+  const cartes = Array.from(document.querySelectorAll<HTMLElement>('[data-catalogue]'));
+  const compte = document.querySelector('#catalogue-compte');
+  const normaliser = (s: string) =>
+    s
+      .trim()
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/\p{Diacritic}/gu, '');
+  const filtrer = () => {
+    const q = normaliser(recherche?.value ?? '');
+    let n = 0;
+    for (const c of cartes) {
+      const ok =
+        normaliser(c.dataset['recherche'] ?? '').includes(q) &&
+        (!gratuit?.value || c.dataset['gratuit'] === gratuit.value) &&
+        (!fonction?.value || c.dataset['fonctions']?.split(' ').includes(fonction.value));
+      c.hidden = !ok;
+      if (ok) n++;
+    }
+    if (compte) compte.textContent = `${n} solution(s) sur ${cartes.length}`;
+  };
+  recherche?.addEventListener('input', filtrer);
+  gratuit?.addEventListener('change', filtrer);
+  fonction?.addEventListener('change', filtrer);
+</script>

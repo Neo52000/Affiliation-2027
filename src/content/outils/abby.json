@@ -4,7 +4,7 @@
   "url_officielle": "https://abby.fr/",
   "est_plateforme_agreee": {
     "valeur": true,
-    "date_immatriculation": null,
+    "date_immatriculation": "2026-01-29",
     "source": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees"
   },
   "offre_gratuite": {
@@ -118,7 +118,7 @@
     }
   },
   "statut_test": "a_tester",
-  "date_maj": "2026-10-23",
+  "date_maj": "2026-12-10",
   "sources": [
     {
       "objet": "Présence au registre DGFiP des plateformes agréées (entrée ABBY)",
@@ -159,6 +159,11 @@
       "objet": "Fonctionnalités selon l'éditeur, extrait indexé (page non consultée directement)",
       "url": "https://abby.fr/",
       "date_releve": "2026-10-23"
+    },
+    {
+      "objet": "Date d’immatriculation au registre DGFiP (ABBY)",
+      "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "date_releve": "2026-12-10"
     }
   ]
 }
