@@ -89,10 +89,12 @@ export default function Comparateur({ outils }: { outils: FaitsComparateur[] }) 
           <legend class="font-bold text-lg">Votre sélection (2 à 4 solutions)</legend>
           <div class="mt-4 grid gap-3 sm:grid-cols-2">
             {Array.from({ length: 4 }, (_, i) => (
-              <label class="block text-sm" key={i}>
-                Logiciel {i + 1}
-                {i >= 2 ? ' (facultatif)' : ''}
+              <div key={i}>
+                <label for={`choix-comparateur-${i}`} class="block text-sm">
+                  {`Logiciel ${i + 1}${i >= 2 ? ' (facultatif)' : ''}`}
+                </label>
                 <select
+                  id={`choix-comparateur-${i}`}
                   class="champ mt-1 w-full"
                   value={saisie[i] ?? ''}
                   required={i < 2}
@@ -109,7 +111,7 @@ export default function Comparateur({ outils }: { outils: FaitsComparateur[] }) 
                     </option>
                   ))}
                 </select>
-              </label>
+              </div>
             ))}
           </div>
         </fieldset>
