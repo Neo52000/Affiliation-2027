@@ -182,3 +182,27 @@ describe('mesure du comparateur sans données personnelles', () => {
     ).toBeNull();
   });
 });
+
+describe('mesure des nouveaux parcours', () => {
+  it('n’accepte que des boutons éditoriaux connus ou le code fixe flux', () => {
+    expect(
+      validerEvenement({ type: 'clic_parcours', outil: 'aucun', emplacement: 'guide-caisse-flux' }),
+    ).toEqual({ type: 'clic_parcours', outil: 'aucun', emplacement: 'guide-caisse-flux' });
+    expect(
+      validerEvenement({
+        type: 'clic_parcours',
+        outil: 'aucun',
+        emplacement: 'une-adresse-personnelle',
+      }),
+    ).toBeNull();
+    expect(
+      validerEvenement({ type: 'clic_parcours', outil: 'abby', emplacement: 'guide-caisse-flux' }),
+    ).toBeNull();
+    expect(
+      validerEvenement({ type: 'flux_analyse', outil: 'aucun', emplacement: 'flux' }),
+    ).not.toBeNull();
+    expect(
+      validerEvenement({ type: 'flux_analyse', outil: 'aucun', emplacement: 'client-fr' }),
+    ).toBeNull();
+  });
+});

@@ -282,3 +282,45 @@ describe('coach', () => {
     expect(planMigration(e).filter((x) => x.termine)).toHaveLength(1);
   });
 });
+
+describe('veille de documents officiels PDF', () => {
+  const pdfSource: SourceVeille = {
+    id: 'dgfip-test',
+    slug: 'dgfip',
+    categorie: 'reglementation',
+    nom: 'Fiche officielle',
+    url: 'https://www.impots.gouv.fr/fiche.pdf',
+    date_reference: '2026-12-10',
+  };
+  it('compare des empreintes binaires et détecte la mise à jour', async () => {
+    const now = new Date('2026-12-10T12:00:00Z');
+    const doc = (texte: string) => async () =>
+      new Response('%PDF-1.7\n' + texte.repeat(50), {
+        headers: { 'content-type': 'application/pdf' },
+      });
+    const a = await controlerSource(pdfSource, undefined, now, doc('A'));
+    expect(a.etat).toBe('premier_controle');
+    expect(a.empreinteReference).toMatch(/^[a-f0-9]{64}$/);
+    const b = await controlerSource(pdfSource, a, now, doc('A'));
+    expect(b.etat).toBe('stable');
+    const c = await controlerSource(pdfSource, a, now, doc('B'));
+    expect(c.etat).toBe('modifie');
+  });
+  it('une page HTML ou un document excessif ne crée pas une fausse référence', async () => {
+    const now = new Date('2026-12-10T12:00:00Z');
+    const a = await controlerSource(
+      pdfSource,
+      undefined,
+      now,
+      async () => new Response('<html>Erreur temporaire de récupération du document</html>'),
+    );
+    expect(a.etat).toBe('indisponible');
+    const b = await controlerSource(
+      pdfSource,
+      undefined,
+      now,
+      async () => new Response('%PDF-1.7\n' + 'x'.repeat(4_500_001)),
+    );
+    expect(b.etat).toBe('indisponible');
+  });
+});

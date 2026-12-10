@@ -2,6 +2,7 @@
 import { QUIZ_FORMAT, majuscule } from '../../lib/quiz-libelles';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import ParcoursAction from '../../components/ParcoursAction.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import ListeFamilles from '../../components/ListeFamilles.astro';
 import MetierPicker from '../../components/islands/MetierPicker.tsx';
@@ -115,6 +116,13 @@ if (!reception) throw new Error('echeances.json : échéance de réception manqu
         ))}
       </section>
 
+      {(famille === 'commerce' || famille === 'restauration') && (
+        <p class="prose-measure mt-4">
+          <ParcoursAction
+            id={famille === 'commerce' ? 'famille-commerce-caisse' : 'famille-restauration-caisse'}
+          />
+        </p>
+      )}
       <MetierPicker client:idle metiers={choixMetiers} />
 
       {points.length > 0 && pointsFamilles && (

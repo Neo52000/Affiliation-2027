@@ -1,0 +1,86 @@
+---
+title: 'E-reporting caisse : commerce et restauration en 2027'
+description: 'Préparez le lien entre votre caisse et une plateforme agréée : ventes aux particuliers, factures B2B, données journalières, paiements et tests.'
+date_maj: '2026-12-10'
+sources:
+  - titre: 'DGFiP, fiche 7 : transmission des données de transaction'
+    url: 'https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/fiche-7_tpe_transmission-des-donnees-de-transaction.pdf'
+  - titre: 'DGFiP, fiche 8 : transmission des données de paiement, octobre 2026'
+    url: 'https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/fiche-8_tpe_transmission-des-donnees-de-paiement.pdf'
+  - titre: 'DGFiP, fiche pratique vente de biens'
+    url: 'https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/fiches_reforme/fiche-1_f_v.pdf'
+  - titre: 'DGFiP, clients professionnels et particuliers'
+    url: 'https://www.impots.gouv.fr/professionnel/questions/mes-clients-sont-la-fois-des-entreprises-et-des-particuliers-par-quel'
+  - titre: 'DGFiP, FAQ approfondie, septembre 2026'
+    url: 'https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/faq---fe_japprofondis-la-facturation-electronique.pdf'
+---
+
+import ParcoursAction from '../../components/ParcoursAction.astro';
+
+Tenir une caisse et vendre à des particuliers ne vous dispense pas de la réforme. Pour un commerçant assujetti à la TVA, même en franchise en base, le travail consiste souvent à **relier trois flux séparés** : recevoir les factures de fournisseurs, émettre celles destinées aux entreprises concernées et transmettre des données sur les ventes aux non-assujettis.
+
+Une caisse en place n'implique pas automatiquement qu'il faille en changer. Demandez d'abord comment son éditeur prépare le raccordement à une plateforme agréée (PA), puis vérifiez quels services sont inclus dans votre contrat.
+
+<ParcoursAction id="guide-caisse-flux" primaire />
+
+## Ce que change la réforme pour une caisse
+
+| Situation                                                      | Traitement                                                                                                           |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Achat auprès d'un fournisseur professionnel français           | Réception sur une PA depuis le 1er septembre 2026 lorsque l'opération relève de la réforme.                          |
+| Vente à un particulier                                         | Données de transaction à transmettre pour les TPE et PME à partir du 1er septembre 2027, selon le régime applicable. |
+| Vente facturée à une entreprise assujettie établie en France   | Facture électronique à l'échéance d'émission, pour les opérations concernées.                                        |
+| Encaissement d'une opération relevant du reporting de paiement | Transmission distincte de celle de la transaction, selon les règles d'exigibilité.                                   |
+
+La [fiche 7 de l'administration](https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/fiche-7_tpe_transmission-des-donnees-de-transaction.pdf) précise que les données B2C sont agrégées à la journée, sans information personnelle sur l'acheteur. Il ne s'agit pas de transformer chacun de vos tickets de caisse en facture électronique B2B.
+
+Les échéances de transmission dépendent du régime de TVA. Les données journalières ne signifient pas que toutes les entreprises doivent envoyer un fichier chaque soir.
+
+## Exemple de clôture de caisse
+
+Exemple fictif, en supposant une activité déjà correctement paramétrée pour la TVA. Ces taux servent de variables de démonstration, pas de conseil fiscal sur un produit.
+
+| Flux de la journée                                               | Base HT |  TVA |   TTC |
+| ---------------------------------------------------------------- | ------: | ---: | ----: |
+| Ventes B2C, catégorie biens, taux de 20 %                        |   100 € | 20 € | 120 € |
+| Ventes B2C, catégorie biens, taux de 5,5 %                       |   200 € | 11 € | 211 € |
+| Facture B2B domestique au taux de 20 % (hors B2C, flux distinct) |    50 € | 10 € |  60 € |
+| Total de contrôle                                                |   350 € | 41 € | 391 € |
+
+Votre fichier de contrôle B2C contient dans cet exemple 300 € HT et 31 € de TVA, ventilés par taux. Les 50 € HT de la facture B2B ne doivent pas être ajoutés à ce total comme une seconde vente B2C. La facture électronique traite déjà son propre flux.
+
+Les données réglementaires comprennent d'autres champs selon la situation (date, catégories, identification du fournisseur, période, notamment). Ce tableau est un rapprochement de contrôle, pas un fichier réglementaire prêt à transmettre. Une annulation, un avoir ou une ventilation de caisse atypique demande un contrôle avec votre éditeur.
+
+## La caisse et les données de paiement
+
+Le reporting de paiement n'est pas l'envoi de tous les paiements par carte. La [fiche 8 de la DGFiP actualisée en octobre 2026](https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/fiche-8_tpe_transmission-des-donnees-de-paiement.pdf) vise notamment les opérations pour lesquelles la TVA est exigible à l'encaissement, comme certaines prestations et certains acomptes. Les débits et l'autoliquidation constituent des exceptions ; la franchise en base a également des règles propres.
+
+Dans un commerce mixte, les ventes de biens, prestations, commandes avec acompte et factures professionnelles peuvent donc avoir des traitements différents. Faites confirmer ces cas par votre cabinet : le simple mode de règlement ne détermine pas le flux.
+
+## Sept questions à poser avant de changer de caisse
+
+| Question                                                       | Preuve à demander                                                             |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Votre version de caisse exporte-t-elle les données attendues ? | Nom et version, description de l'export ou documentation.                     |
+| Quelle plateforme agréée recevra mes données ?                 | Nom dans le registre officiel et modalités de connexion.                      |
+| Peut-on isoler B2B et B2C ?                                    | Test d'une vente facturée à une entreprise puis d'une vente à un particulier. |
+| Les taux et catégories sont-ils ventilés ?                     | Exemple de clôture et fichier de contrôle.                                    |
+| Comment corrige-t-on une erreur ou un remboursement ?          | Procédure de correction et statut de transmission.                            |
+| La transmission du paiement est-elle prévue selon mes flux ?   | Exemple de prestation et d'acompte, calendrier de disponibilité.              |
+| Combien coûte le raccordement complet ?                        | Prix écrit du module, du volume, de l'assistance et de l'abonnement PA.       |
+
+Demandez une démonstration sur des données fictives et une confirmation écrite avant toute résiliation de votre solution actuelle. Un simple label commercial « compatible 2027 » ne démontre pas la prise en charge de tous ces cas.
+
+<ParcoursAction id="guide-caisse-comparateur" primaire />
+
+Notre comparateur distingue les fonctionnalités déclarées et le périmètre de l'offre gratuite. Pour une connexion de caisse, vérifiez en plus le modèle et la version auprès des éditeurs : nous ne déclarons pas une intégration non testée.
+
+## Préparer la transition sans précipitation
+
+1. Assurez-vous de la réception de vos factures fournisseurs.
+2. Listez les flux de votre caisse, de votre logiciel de facturation et de votre comptabilité.
+3. Vérifiez les sept points avec l'éditeur et le cabinet comptable.
+4. Testez la remontée sur plusieurs catégories de vente, puis un avoir.
+5. Documentez le traitement des factures professionnelles et préparez le calendrier de mise en service.
+
+Pour retrouver des exemples propres à votre activité, consultez les fiches [commerce](/metiers/commerce) et [restauration](/metiers/restauration). Le [guide du budget](/guides/prix-facturation-electronique) permet de chiffrer une éventuelle migration plutôt que de ne regarder que l'abonnement.

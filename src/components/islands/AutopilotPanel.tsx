@@ -8,9 +8,11 @@ import {
 import {
   syntheseParOutil,
   syntheseParEmplacement,
+  syntheseParcours,
   syntheseQuiz,
   type TotalMesure,
 } from '../../lib/mesure-client';
+import { bilanAcquisitionCsv } from '../../lib/bilan-acquisition';
 interface Props {
   jeton: string;
   mesure: TotalMesure[] | 'indisponible' | null;
@@ -73,6 +75,19 @@ export default function AutopilotPanel({ jeton, mesure, actifs }: Props) {
     stats = Array.isArray(mesure) ? syntheseParOutil(mesure) : [],
     quiz = Array.isArray(mesure) ? syntheseQuiz(mesure) : null,
     actions = etat ? opportunites(etat, stats, actifs) : [];
+  const parcours = Array.isArray(mesure) ? syntheseParcours(mesure) : [];
+  const exporterBilan = () => {
+    if (!Array.isArray(mesure)) return;
+    const date = new Date().toISOString().slice(0, 10);
+    const url = URL.createObjectURL(
+      new Blob([bilanAcquisitionCsv(mesure, date)], { type: 'text/csv;charset=utf-8' }),
+    );
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'efactureguide-bilan-actions-' + date + '.csv';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
   const count = (t: string) =>
     Array.isArray(mesure) ? mesure.filter((x) => x.type === t).reduce((n, x) => n + x.n, 0) : null;
   const r = etat?.revenus.filter((r) => r.mois === mois) ?? [],
@@ -460,6 +475,8 @@ export default function AutopilotPanel({ jeton, mesure, actifs }: Props) {
                   </li>
                   <li>Plans téléchargés : {count('kit_telecharge')}.</li>
                   <li>Comparaisons personnalisées lancées : {count('comparaison_lancee')}.</li>
+                  <li>Analyses de flux lancées : {count('flux_analyse')}.</li>
+                  <li>Actions éditoriales : {count('clic_parcours')} clic(s).</li>
                 </ul>
               ) : (
                 <p class="text-sm">Mesure indisponible.</p>
@@ -482,6 +499,55 @@ export default function AutopilotPanel({ jeton, mesure, actifs }: Props) {
                     Événements agrégés, pas des visiteurs uniques, des ventes ou un taux de
                     conversion.
                   </p>
+                </div>
+              )}
+              {Array.isArray(mesure) && (
+                <div class="mt-4">
+                  <h4 class="font-bold">Traffic Engine : actions éditoriales</h4>
+                  {parcours.length ? (
+                    <div
+                      class="table-scroll mt-3"
+                      role="region"
+                      aria-label="Actions éditoriales"
+                      tabindex={0}
+                    >
+                      <table class="w-full text-sm table-chiffres">
+                        <thead>
+                          <tr>
+                            <th scope="col" class="p-2">
+                              Origine du bouton
+                            </th>
+                            <th scope="col" class="p-2">
+                              Action
+                            </th>
+                            <th scope="col" class="p-2 nombre">
+                              Clics
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {parcours.map((p) => (
+                            <tr key={p.id}>
+                              <td class="p-2">{p.origine}</td>
+                              <td class="p-2">{p.action}</td>
+                              <td class="p-2 nombre">{p.clics}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : (
+                    <p class="text-sm mt-2">
+                      Aucune action éditoriale enregistrée dans cette fenêtre.
+                    </p>
+                  )}
+                  <p class="text-xs text-ink-soft mt-3">
+                    Le code du bouton ne représente ni une source de trafic externe, ni un
+                    historique de visites. Le bilan ne revendique pas de conversions ni de revenus.
+                  </p>
+                  <button class="btn-ghost mt-3" type="button" onClick={exporterBilan}>
+                    Télécharger le bilan des actions (CSV)
+                  </button>
                 </div>
               )}
               <p class="mt-4 text-sm">

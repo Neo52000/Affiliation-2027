@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import ParcoursAction from '../components/ParcoursAction.astro';
+import { getCollection } from 'astro:content';
+import { donneesPubliques } from '../lib/donnees-publiques';
+import { formatDateFr } from '../lib/dates';
+import registre from '../data/plateformes-agreees.json';
+import { SITE } from '../config';
+const d = donneesPubliques(
+  (await getCollection('outils')).map((o) => o.data),
+  {
+    date_registre: registre.provenance.date_registre,
+    source_officielle: registre.provenance.source_officielle,
+  },
+  SITE.url,
+);
+const gratuits = d.logiciels.filter((o) => o.offre_gratuite === true).length;
+---
+
+<Base
+  title="Données de facturation électronique : CSV et JSON"
+  description="Téléchargez les données sourcées du catalogue de plateformes agréées : offres gratuites, limites, preuves par flux et abonnements relevés en CSV et JSON."
+  updatedAt={new Date(d.date_catalogue ?? d.registre.date_registre)}
+>
+  <Breadcrumb items={[{ label: 'Ressources et données' }]} />
+  <p class="surtitre mt-4">Ressource documentaire · Téléchargement sans inscription</p>
+  <h1 class="titre-page mt-3">Les données de notre comparatif de facturation électronique</h1>
+  <p class="chapo mt-5">
+    Pour préparer un dossier, vérifier une proposition ou enrichir votre propre grille de
+    comparaison, retrouvez les observations de notre catalogue dans deux formats réutilisables.
+  </p>
+  <div class="mt-6 grid gap-3 sm:grid-cols-3">
+    <div class="rounded-lg border border-border p-4">
+      <p class="text-sm text-ink-soft">Logiciels documentés</p>
+      <p class="text-3xl font-bold">{d.logiciels.length}</p>
+    </div>
+    <div class="rounded-lg border border-border p-4">
+      <p class="text-sm text-ink-soft">Offres à gratuité annoncée ou conditionnelle</p>
+      <p class="text-3xl font-bold">{gratuits}</p>
+    </div>
+    <div class="rounded-lg border border-border p-4">
+      <p class="text-sm text-ink-soft">Relevé du registre DGFiP</p>
+      <p class="text-xl font-bold">{formatDateFr(d.registre.date_registre)}</p>
+    </div>
+  </div>
+  <section class="mt-8" aria-labelledby="telechargements-donnees">
+    <h2 id="telechargements-donnees" class="titre-section">
+      Télécharger les données
+    </h2>
+    <p class="mt-3 prose-measure">
+      Les fichiers sont reconstruits à chaque publication à partir des mêmes fiches que nos
+      comparatifs. Les informations manquantes restent vides dans le CSV et nulles dans le JSON.
+    </p>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+      <article class="rounded-lg border border-border p-5">
+        <h3 class="font-bold text-lg">CSV pour tableur</h3>
+        <p class="text-sm mt-2 text-ink-soft">
+          Une ligne par logiciel, délimiteur point-virgule, encodage UTF-8. Les cellules contiennent
+          les sources et dates de relevé.
+        </p>
+        <div class="mt-4">
+          <ParcoursAction id="ressources-csv" primaire telecharger />
+        </div>
+      </article>
+      <article class="rounded-lg border border-border p-5">
+        <h3 class="font-bold text-lg">JSON structuré</h3>
+        <p class="text-sm mt-2 text-ink-soft">
+          Version du schéma, périmètre, interprétation des états et preuves par flux. Conçu pour la
+          réutilisation technique et les assistants.
+        </p>
+        <div class="mt-4">
+          <ParcoursAction id="ressources-json" primaire telecharger />
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="mt-10 prose-measure" aria-labelledby="donnees-methode">
+    <h2 id="donnees-methode" class="titre-section">
+      Comment interpréter ces observations
+    </h2>
+    <ul class="mt-3 list-disc pl-5 space-y-2">
+      <li>
+        La liste des fiches ne représente pas tout le marché. L'immatriculation officielle est
+        distincte de l'offre commerciale.
+      </li>
+      <li>
+        Une fonction gratuite est indiquée seulement si une source éditeur l'étaye au niveau de la
+        formule. Les états annoncé, partiel, non inclus et inconnu restent distincts.
+      </li>
+      <li>
+        Le montant d'abonnement sur douze mois est un relevé hors options, non un devis
+        personnalisé. Conservez sa base HT ou TTC.
+      </li>
+      <li>
+        Le statut du test indique si un essai réel a été effectué. Il n'y a pas d'avis client
+        inventé ni de classement rémunéré.
+      </li>
+    </ul>
+    <p class="mt-4">
+      Pour citer nos observations, indiquez Efactureguide, cette page et la date des fiches
+      utilisées. Relisez les sources éditeurs avant de publier un tarif. Le{' '}
+      <a href={d.registre.source_officielle} rel="noopener">
+        registre de référence de la DGFiP
+      </a>{' '}
+      reste la source officielle pour l'immatriculation.
+    </p>
+    <p class="mt-4">
+      <a href="/methode">Notre méthode de relevé</a> ·{' '}
+      <a href="/transparence">Indépendance et financement</a>
+    </p>
+  </section>
+  <section class="mt-10" aria-labelledby="utiliser-donnees">
+    <h2 id="utiliser-donnees" class="titre-section">
+      Passer de la donnée au choix d'un outil
+    </h2>
+    <ul class="liste-filets mt-3">
+      <li>
+        <a href="/guides/logiciel-facturation-electronique-gratuit">
+          Comparatif des offres gratuites
+        </a>
+      </li>
+      <li>
+        <a href="/outils/comparateur">Comparer deux à quatre logiciels</a>
+      </li>
+      <li>
+        <a href="/plateformes-agreees">Consulter le registre des plateformes agréées</a>
+      </li>
+      <li>
+        <a href="/outils/flux">Simuler les flux de facturation</a>
+      </li>
+    </ul>
+  </section>
+</Base>

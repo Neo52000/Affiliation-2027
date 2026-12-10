@@ -1,0 +1,19 @@
+---
+import { donneesParcours, type IdParcours } from '../lib/parcours';
+interface Props {
+  id: IdParcours;
+  primaire?: boolean;
+  telecharger?: boolean;
+}
+const { id, primaire = false, telecharger = false } = Astro.props;
+const d = donneesParcours(id);
+---
+
+<a
+  class={primaire ? 'btn-cta' : 'lien-fleche'}
+  href={d.href}
+  data-parcours={id}
+  download={telecharger ? true : undefined}
+>
+  {d.libelle}
+</a>

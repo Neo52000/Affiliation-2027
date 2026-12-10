@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import ExempleFacture from '../../components/ExempleFacture.astro';
 import OutilsMetier from '../../components/OutilsMetier.astro';
+import ParcoursAction from '../../components/ParcoursAction.astro';
 import ScenariosMetier from '../../components/ScenariosMetier.astro';
 import ScenarioMetier from '../../components/ScenarioMetier.astro';
 import BandeauTransparence from '../../components/BandeauTransparence.astro';
@@ -183,6 +184,13 @@ const faqJsonLd = {
         )}
       </section>
 
+      {(d.famille === 'commerce' || d.famille === 'restauration') && (
+        <p class="prose-measure mt-4">
+          <ParcoursAction
+            id={d.famille === 'commerce' ? 'metier-commerce-caisse' : 'metier-restauration-caisse'}
+          />
+        </p>
+      )}
       <section aria-labelledby="exemple" class="mt-10">
         <h2 id="exemple" class="titre-section">
           Exemple de facture conforme

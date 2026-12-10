@@ -1,15 +1,13 @@
 /**
- * Mesure d'audience sans cookie ni donnée personnelle (TODO.md #35) : trois
- * événements agrégés, « quiz commencé », « quiz terminé » et « clic vers un
- * éditeur », reçus par
- * la fonction Netlify /api/mesure et rangés dans Netlify Blobs. Chaque
- * événement est une clé vide `AAAA-MM-JJ/type/outil/emplacement/id` : ni IP, ni
- * navigateur, ni page d'origine, ni identifiant de visiteur ; l'id aléatoire
- * n'existe que pour ne jamais écraser un événement concurrent. La lecture des
- * totaux (GET) exige le jeton GitHub du back office, avec droit d'écriture sur
- * le dépôt.
+ * Mesure applicative agrégée des actions, sans cookie ni identifiant de visiteur.
+ * La clé vide AAAA-MM-JJ/type/outil/emplacement/id ne contient ni IP, ni navigateur,
+ * ni référent externe, ni saisie d'un visiteur. Les nouveaux emplacements de
+ * parcours sont exclusivement des codes de boutons éditoriaux autorisés.
+ * L'identifiant aléatoire évite seulement une collision de clés concurrentes,
+ * jamais un rapprochement de visites. La lecture exige l'autorisation GitHub.
  */
 import donnees from '../data/affiliation.json';
+import { estParcours } from './parcours';
 
 export const TYPES_MESURE = [
   'quiz_commence',
@@ -19,6 +17,8 @@ export const TYPES_MESURE = [
   'coach_termine',
   'kit_telecharge',
   'comparaison_lancee',
+  'flux_analyse',
+  'clic_parcours',
 ] as const;
 export type TypeMesure = (typeof TYPES_MESURE)[number];
 
@@ -57,6 +57,8 @@ export function validerEvenement(corps: unknown, outils = OUTILS_MESURE): Evenem
       'coach_termine',
       'kit_telecharge',
       'comparaison_lancee',
+      'flux_analyse',
+      'clic_parcours',
     ].includes(type) &&
     outil !== SANS_OUTIL
   )
@@ -68,6 +70,9 @@ export function validerEvenement(corps: unknown, outils = OUTILS_MESURE): Evenem
   ) {
     return null;
   }
+  // New acquisition events use fixed pages/buttons, never arbitrary referral URLs.
+  if (type === 'clic_parcours' && !estParcours(emplacement)) return null;
+  if (type === 'flux_analyse' && emplacement !== 'flux') return null;
   return { type: type as TypeMesure, outil, emplacement };
 }
 

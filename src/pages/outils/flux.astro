@@ -1,0 +1,161 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import FluxSimulateur from '../../components/islands/FluxSimulateur';
+import { SOURCES_FLUX } from '../../lib/flux';
+import { formatDateFr } from '../../lib/dates';
+import donnees from '../../data/echeances.json';
+const date = (id: string) => {
+  const e = donnees.echeances.find((x) => x.id === id);
+  if (!e) throw new Error('Echéance absente : ' + id);
+  return e.date;
+};
+const reception = date('reception-toutes-entreprises');
+const emission = date('emission-pme-tpe-micro');
+const reporting = date('e-reporting-pme-tpe-micro');
+---
+
+<Base
+  title="Simulateur : e-invoicing ou e-reporting en 2027 ?"
+  description="Identifiez les flux applicables à une vente : réception, facturation électronique, e-reporting de transaction et de paiement. Repères pour TPE et PME."
+  updatedAt={new Date('2026-12-10')}
+>
+  <Breadcrumb items={[{ label: 'Outils' }, { label: 'Simulateur de flux' }]} />
+  <p class="surtitre mt-4">Outil · TPE, PME et micro-entreprises</p>
+  <h1 class="titre-page mt-3">E-invoicing ou e-reporting : quel flux pour votre vente ?</h1>
+  <p class="chapo mt-5">
+    Une entreprise peut être concernée par plusieurs flux. Vérifiez séparément la réception des
+    factures fournisseurs, l'émission et les transmissions liées aux transactions et aux paiements.
+  </p>
+  <p class="mt-4 text-sm text-ink-soft">
+    Sources DGFiP relues le 10 décembre 2026. Pour les TPE et PME établies en France : réception
+    depuis le {formatDateFr(reception)} ; émission et reporting selon les opérations à partir du{' '}
+    {formatDateFr(emission)}. L'outil ne détermine pas votre assujettissement ni la territorialité
+    de la TVA. Les ventes au secteur public et leurs obligations propres (Chorus Pro) restent hors
+    de son périmètre. Aucun numéro d'entreprise ou montant de facture n'est demandé.
+  </p>
+  <div class="mt-8">
+    <FluxSimulateur client:load reception={reception} emission={emission} reporting={reporting} />
+  </div>
+  <noscript>
+    <p class="mt-4">
+      Le calcul nécessite JavaScript. Utilisez les repères ci-dessous ou le{' '}
+      <a href="/guides/e-invoicing-e-reporting-difference">guide des deux dispositifs</a>.
+    </p>
+  </noscript>
+  <section class="mt-10" aria-labelledby="cas-flux">
+    <h2 id="cas-flux" class="titre-section">
+      Des cas types pour se repérer
+    </h2>
+    <p class="mt-3 prose-measure">
+      Pour une vente non exonérée et une structure assujettie établie en France, dans le périmètre
+      de la réforme :
+    </p>
+    <div class="table-scroll mt-4" tabindex="0" role="region" aria-label="Exemples de flux">
+      <table class="w-full min-w-[35rem] text-sm table-chiffres">
+        <thead>
+          <tr>
+            <th scope="col" class="p-2 text-left">
+              Client / opération
+            </th>
+            <th scope="col" class="p-2 text-left">
+              Flux principal de vente
+            </th>
+            <th scope="col" class="p-2 text-left">
+              Paiement
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th class="p-2 font-normal" scope="row">
+              Professionnel assujetti, France
+            </th>
+            <td class="p-2">Facture électronique</td>
+            <td class="p-2">Selon exigibilité et exceptions</td>
+          </tr>
+          <tr>
+            <th class="p-2 font-normal" scope="row">
+              Particulier en France
+            </th>
+            <td class="p-2">Données de transaction</td>
+            <td class="p-2">Selon exigibilité et exceptions</td>
+          </tr>
+          <tr>
+            <th class="p-2 font-normal" scope="row">
+              Professionnel étranger
+            </th>
+            <td class="p-2">E-reporting selon champ légal</td>
+            <td class="p-2">Vérifier territorialité et autoliquidation</td>
+          </tr>
+          <tr>
+            <th class="p-2 font-normal" scope="row">
+              Opération exonérée et dispensée (art. 261 à 261 E)
+            </th>
+            <td class="p-2">Pas de volet émission/reporting pour cette opération</td>
+            <td class="p-2">Pas de reporting pour cette opération</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-3 prose-measure text-sm">
+      La réception reste distincte du type de vente. Les achats internationaux, le secteur public et
+      les cas complexes ne sont pas arbitrés par ce simulateur.
+    </p>
+  </section>
+  <section class="mt-10" aria-labelledby="flux-guides">
+    <h2 class="titre-section" id="flux-guides">
+      Approfondir selon votre activité
+    </h2>
+    <ul class="liste-filets mt-3">
+      <li>
+        <a href="/guides/e-reporting-caisse-commerce">
+          Commerce et restauration : raccordement de la caisse
+        </a>
+      </li>
+      <li>
+        <a href="/guides/facturation-electronique-association">
+          Association : déterminer le périmètre fiscal
+        </a>
+      </li>
+      <li>
+        <a href="/guides/facturation-electronique-sci">SCI : réception, loyers et TVA</a>
+      </li>
+      <li>
+        <a href="/outils/echeance">Retrouver les échéances selon votre catégorie d'entreprise</a>
+      </li>
+    </ul>
+  </section>
+  <section class="mt-10" aria-labelledby="flux-sources">
+    <h2 class="titre-section" id="flux-sources">
+      Sources administratives
+    </h2>
+    <ul class="list-disc pl-5 mt-3 text-sm space-y-2">
+      <li>
+        <a href={SOURCES_FLUX.clients} rel="noopener">
+          Quels dispositifs selon la qualité du client ?
+        </a>
+      </li>
+      <li>
+        <a href={SOURCES_FLUX.transactions} rel="noopener">
+          Fiche 7 : transmission des données de transaction
+        </a>
+      </li>
+      <li>
+        <a href={SOURCES_FLUX.paiements} rel="noopener">
+          Fiche 8 : transmission des données de paiement
+        </a>
+      </li>
+      <li>
+        <a href={SOURCES_FLUX.faq} rel="noopener">
+          FAQ approfondie de la DGFiP
+        </a>
+      </li>
+      <li>
+        <a href={SOURCES_FLUX.associations} rel="noopener">
+          Les exonérations et la réception : fiche associations
+        </a>
+      </li>
+    </ul>
+  </section>
+</Base>

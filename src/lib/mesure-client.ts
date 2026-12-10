@@ -3,6 +3,7 @@
  * sendBeacon, sans cookie ni identifiant, et silencieux en cas d'échec.
  * Aucun envoi sans sendBeacon (navigateur ancien) : la page n'en dépend pas.
  */
+import { estParcours, donneesParcours, type IdParcours } from './parcours';
 export interface EvenementClient {
   type:
     | 'quiz_commence'
@@ -11,7 +12,9 @@ export interface EvenementClient {
     | 'coach_commence'
     | 'coach_termine'
     | 'kit_telecharge'
-    | 'comparaison_lancee';
+    | 'comparaison_lancee'
+    | 'flux_analyse'
+    | 'clic_parcours';
   outil: string;
   emplacement: string;
 }
@@ -29,9 +32,14 @@ export function envoyerMesure(e: EvenementClient): void {
 /** Clic sur un bouton éditeur (`data-outil` + `data-emplacement`), où qu'il soit dans la page. */
 export function suivreClics(racine: Document = document): void {
   racine.addEventListener('click', (ev) => {
-    const cible = ev.target instanceof Element ? ev.target.closest('a[data-outil]') : null;
+    const cible =
+      ev.target instanceof Element ? ev.target.closest('a[data-outil], a[data-parcours]') : null;
     if (!(cible instanceof HTMLAnchorElement)) return;
-    const { outil, emplacement } = cible.dataset;
+    const { outil, emplacement, parcours } = cible.dataset;
+    if (estParcours(parcours)) {
+      envoyerMesure({ type: 'clic_parcours', outil: 'aucun', emplacement: parcours });
+      return;
+    }
     if (outil && emplacement) envoyerMesure({ type: 'clic_editeur', outil, emplacement });
   });
 }
@@ -85,4 +93,16 @@ export function syntheseParEmplacement(
   return [...groupes]
     .map(([emplacement, clics]) => ({ emplacement, clics }))
     .sort((a, b) => b.clics - a.clics || a.emplacement.localeCompare(b.emplacement));
+}
+
+/** Counts of fixed internal actions, not sessions or a multi-step attribution. */
+export function syntheseParcours(totaux: readonly TotalMesure[]) {
+  const groupes = new Map<IdParcours, number>();
+  for (const t of totaux) {
+    if (t.type !== 'clic_parcours' || !estParcours(t.emplacement)) continue;
+    groupes.set(t.emplacement, (groupes.get(t.emplacement) ?? 0) + t.n);
+  }
+  return [...groupes]
+    .map(([id, clics]) => ({ id, clics, ...donneesParcours(id) }))
+    .sort((a, b) => b.clics - a.clics || a.id.localeCompare(b.id));
 }

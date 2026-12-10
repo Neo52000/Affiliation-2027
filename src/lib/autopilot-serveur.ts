@@ -37,11 +37,36 @@ async function texte(r: Response, max = MAX) {
     await reader.cancel().catch(() => {});
   }
 }
+/** A PDF is a byte document, not HTML. Reject non-PDF responses and bound the
+ * download. A different hash is a review signal, not a legal interpretation. */
+async function empreintePdf(r: Response, max = 4_500_000): Promise<string> {
+  const reader = r.body?.getReader();
+  if (!reader) throw new Error('corps PDF vide');
+  const hash = createHash('sha256');
+  let n = 0;
+  const prefix: number[] = [];
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      n += value.byteLength;
+      if (n > max) throw new Error('PDF trop volumineux');
+      for (let i = 0; i < value.length && prefix.length < 5; i++) prefix.push(value[i]!);
+      hash.update(value);
+    }
+    if (n < 40 || String.fromCharCode(...prefix) !== '%PDF-')
+      throw new Error('document PDF invalide');
+    return hash.digest('hex');
+  } finally {
+    await reader.cancel().catch(() => {});
+  }
+}
 async function lirePublic(url: string, f: Fetch) {
   let cible = new URL(url);
   if (cible.protocol !== 'https:' || cible.username || cible.password)
     throw new Error('source refusée');
   const domaine = cible.hostname.replace(/^www\./, '');
+  const pdf = cible.pathname.toLowerCase().endsWith('.pdf');
   const signal = timeout();
   for (let i = 0; i < 3; i++) {
     const r = await f(cible, {
@@ -49,7 +74,7 @@ async function lirePublic(url: string, f: Fetch) {
       signal,
       headers: {
         'user-agent': 'Efactureguide-Veille/1.0',
-        accept: 'text/html,application/xhtml+xml',
+        accept: pdf ? 'application/pdf' : 'text/html,application/xhtml+xml',
       },
     });
     if (r.status >= 300 && r.status < 400) {
@@ -68,9 +93,11 @@ async function lirePublic(url: string, f: Fetch) {
     }
     if (!r.ok) {
       await r.body?.cancel();
-      return { code: r.status, texte: '' };
+      return { code: r.status, texte: '', empreinteDocument: null };
     }
-    return { code: r.status, texte: await texte(r) };
+    return pdf
+      ? { code: r.status, texte: '', empreinteDocument: await empreintePdf(r) }
+      : { code: r.status, texte: await texte(r), empreinteDocument: null };
   }
   throw new Error('redirections multiples');
 }
@@ -108,8 +135,8 @@ export async function controlerSource(
   };
   try {
     const r = await lirePublic(s.url, f);
-    if (!r.texte) return { ...base, etat: 'indisponible', code: r.code };
-    const sha = empreinte(r.texte),
+    if (!r.texte && !r.empreinteDocument) return { ...base, etat: 'indisponible', code: r.code };
+    const sha = r.empreinteDocument ?? empreinte(r.texte),
       ref = base.empreinteReference ?? sha;
     return {
       ...base,
