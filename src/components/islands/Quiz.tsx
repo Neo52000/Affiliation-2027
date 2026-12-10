@@ -369,7 +369,7 @@ export default function Quiz({ metiers, outils, recosParMetier }: Props) {
                       {r.nom}
                     </a>
                     <p class="text-sm mt-1">
-                      À confirmer : {typographier(r.aConfirmer.join(' ; '))}.
+                      À confirmer&nbsp;: {typographier(r.aConfirmer.join(' ; '))}.
                     </p>
                   </li>
                 ))}

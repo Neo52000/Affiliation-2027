@@ -105,9 +105,11 @@ test.describe('espaces insécables conservés après hydratation', () => {
 
   test('quiz, sans métier puis avec', async ({ page }) => {
     await hydrater(page, '/outils/quiz');
+    await page.getByLabel('2. Votre statut').selectOption('micro');
     await page.getByRole('button', { name: 'Voir ma recommandation' }).click();
     expect(await texteDesIlots(page)).not.toMatch(espaceFautive);
     await hydrater(page, '/outils/quiz?metier=plombier');
+    await page.getByLabel('2. Votre statut').selectOption('micro');
     await page.getByRole('button', { name: 'Voir ma recommandation' }).click();
     expect(await texteDesIlots(page)).not.toMatch(espaceFautive);
   });
