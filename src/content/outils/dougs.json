@@ -12,12 +12,7 @@
     "limites": "Facturation électronique gratuite ; accompagnement comptable distinct et payant"
   },
   "plans": [],
-  "cible": [
-    "TPE",
-    "PME",
-    "indépendants",
-    "micro-entrepreneurs"
-  ],
+  "cible": ["TPE", "PME", "indépendants", "micro-entrepreneurs"],
   "fonctionnalites": {
     "emission": true,
     "reception": true,

@@ -53,11 +53,7 @@
       "url_source": "https://www.pennylane.com/fr/tarifs"
     }
   ],
-  "cible": [
-    "TPE",
-    "PME",
-    "experts-comptables"
-  ],
+  "cible": ["TPE", "PME", "experts-comptables"],
   "fonctionnalites": {
     "emission": true,
     "reception": true,

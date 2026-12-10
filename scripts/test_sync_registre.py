@@ -1,0 +1,17 @@
+import importlib.util,io,pathlib,unittest,zipfile
+spec=importlib.util.spec_from_file_location("sync_registre",pathlib.Path(__file__).with_name("sync-registre.py"))
+sync=importlib.util.module_from_spec(spec);spec.loader.exec_module(sync)
+def workbook(url="https://editeur.example/",date="46030",header="Nom commercial"):
+    xml=f'''<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row r="1"><c r="A1" t="inlineStr"><is><t>{header}</t></is></c><c r="E1" t="inlineStr"><is><t>Site internet</t></is></c><c r="G1" t="inlineStr"><is><t>Date d'immatriculation</t></is></c></row><row r="2"/><row r="3"><c r="A3" t="inlineStr"><is><t>Éditeur</t></is></c><c r="D3" t="inlineStr"><is><t>Paris</t></is></c><c r="E3" t="inlineStr"><is><t>{url}</t></is></c><c r="F3" t="inlineStr"><is><t>private@example.org</t></is></c><c r="G3" t="n"><v>{date}</v></c></row></sheetData></worksheet>'''
+    buf=io.BytesIO()
+    with zipfile.ZipFile(buf,"w") as z:z.writestr("xl/worksheets/sheet1.xml",xml)
+    return buf.getvalue()
+class TestRegistre(unittest.TestCase):
+    def test_definitive(self):
+        r=sync.parse_sheet(workbook(),True)[0]
+        self.assertEqual(r["date_immatriculation"],"2026-01-08");self.assertNotIn("private@example.org",str(r))
+    def test_pending(self):
+        self.assertIsNone(sync.parse_sheet(workbook(),False)[0]["date_immatriculation"])
+    def test_invalid(self):
+        for raw in [workbook(url="javascript:alert(1)"),workbook(header="Inattendu"),workbook(date="invalid")]:
+            with self.assertRaises(ValueError):sync.parse_sheet(raw,True)

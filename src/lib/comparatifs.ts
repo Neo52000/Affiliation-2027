@@ -6,14 +6,48 @@
  * qu'aucun lien ne mène à une paire inexistante.
  */
 export const HISTORIQUES = ['tiime', 'qonto', 'pennylane', 'abby', 'indy', 'shine'] as const;
-export const ORDRE_COMPARATIFS = [...HISTORIQUES, 'axonaut', 'dougs', 'sellsy', 'odoo', 'macompta', 'kolecto', 'super-pdp', 'b2brouter', 'vosfactures', 'sage', 'cegid', 'jefacture'] as const;
+export const ORDRE_COMPARATIFS = [
+  ...HISTORIQUES,
+  'axonaut',
+  'dougs',
+  'sellsy',
+  'odoo',
+  'macompta',
+  'kolecto',
+  'super-pdp',
+  'b2brouter',
+  'vosfactures',
+  'sage',
+  'cegid',
+  'jefacture',
+] as const;
 // Comparaisons éditoriales utiles et ciblées, sans génération de pages combinatoire.
-const CHOIX: [string,string][] = [
- ['axonaut','pennylane'],['axonaut','sellsy'],['axonaut','odoo'],['axonaut','qonto'],['axonaut','tiime'],
- ['dougs','indy'],['dougs','tiime'],['dougs','abby'],['sellsy','odoo'],['sellsy','pennylane'],
- ['macompta','indy'],['macompta','dougs'],['macompta','sage'],['kolecto','pennylane'],['kolecto','tiime'],
- ['super-pdp','b2brouter'],['super-pdp','macompta'],['b2brouter','vosfactures'],['vosfactures','abby'],['vosfactures','dougs'],
- ['sage','cegid'],['sage','odoo'],['cegid','pennylane'],['jefacture','pennylane'],['jefacture','kolecto']
+const CHOIX: [string, string][] = [
+  ['axonaut', 'pennylane'],
+  ['axonaut', 'sellsy'],
+  ['axonaut', 'odoo'],
+  ['axonaut', 'qonto'],
+  ['axonaut', 'tiime'],
+  ['dougs', 'indy'],
+  ['dougs', 'tiime'],
+  ['dougs', 'abby'],
+  ['sellsy', 'odoo'],
+  ['sellsy', 'pennylane'],
+  ['macompta', 'indy'],
+  ['macompta', 'dougs'],
+  ['macompta', 'sage'],
+  ['kolecto', 'pennylane'],
+  ['kolecto', 'tiime'],
+  ['super-pdp', 'b2brouter'],
+  ['super-pdp', 'macompta'],
+  ['b2brouter', 'vosfactures'],
+  ['vosfactures', 'abby'],
+  ['vosfactures', 'dougs'],
+  ['sage', 'cegid'],
+  ['sage', 'odoo'],
+  ['cegid', 'pennylane'],
+  ['jefacture', 'pennylane'],
+  ['jefacture', 'kolecto'],
 ];
 
 const rang = (slug: string): number => {
@@ -35,11 +69,16 @@ export function urlComparatif(a: string, b: string): string {
 }
 
 /** Conserve les 15 URL historiques et ajoute les comparatifs choisis. */
-export function toutesLesPaires(): [string,string][] {
-  return [...HISTORIQUES.flatMap((a,i)=>HISTORIQUES.slice(i+1).map((b):[string,string]=>[a,b])),...CHOIX.map(([a,b])=>paireOrdonnee(a,b))];
+export function toutesLesPaires(): [string, string][] {
+  return [
+    ...HISTORIQUES.flatMap((a, i) => HISTORIQUES.slice(i + 1).map((b): [string, string] => [a, b])),
+    ...CHOIX.map(([a, b]) => paireOrdonnee(a, b)),
+  ];
 }
-export function estComparatifPublie(a:string,b:string):boolean {
-  return a!==b && toutesLesPaires().some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
+export function estComparatifPublie(a: string, b: string): boolean {
+  return (
+    a !== b && toutesLesPaires().some(([x, y]) => (x === a && y === b) || (x === b && y === a))
+  );
 }
 
 /**

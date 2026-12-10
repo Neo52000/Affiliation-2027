@@ -100,7 +100,7 @@ export default function VerificateurFacture({ mentions }: Props) {
         <section class="mt-8">
           {resultat.complet ? (
             <h2 ref={titreResultat} tabIndex={-1} class="titre-section">
-              Aucune mention obligatoire manquante
+              Aucune mention du socle commun manquante
             </h2>
           ) : (
             <>
@@ -116,6 +116,10 @@ export default function VerificateurFacture({ mentions }: Props) {
               <ul class="liste-filets mt-2">{resultat.aVerifier.map(manquante)}</ul>
             </>
           )}
+          <p class="mt-4 text-sm text-ink-soft">
+            Ce contrôle déclaratif ne certifie pas la conformité de votre facture. Vérifiez les
+            mentions conditionnelles et les règles propres à votre activité.
+          </p>
         </section>
       )}
     </div>

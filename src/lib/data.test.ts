@@ -38,12 +38,14 @@ describe('src/data/echeances.json', () => {
 describe('src/data/plateformes-agreees.json', () => {
   const data = plateformesAgreeesSchema.parse(readJson('src/data/plateformes-agreees.json'));
 
-  it('contient le registre complet (165 entrées : 149 définitives + 16 en attente)', () => {
-    expect(data.plateformes).toHaveLength(165);
-    expect(data.plateformes.filter((p) => p.statut === 'immatriculation_definitive')).toHaveLength(
-      149,
+  it('contient les deux listes DGFiP sans doublon ni date définitive manquante', () => {
+    const d = data.plateformes.filter((p) => p.statut === 'immatriculation_definitive');
+    expect(d.length).toBeGreaterThanOrEqual(100);
+    expect(d.every((p) => p.date_immatriculation !== null)).toBe(true);
+    expect(new Set(data.plateformes.map((p) => p.nom.toLowerCase())).size).toBe(
+      data.plateformes.length,
     );
-    expect(data.plateformes.filter((p) => p.statut === 'dossier_en_attente')).toHaveLength(16);
+    expect(new URL(data.provenance.source_officielle).hostname).toBe('www.impots.gouv.fr');
   });
 
   it('une entrée en attente ne porte jamais de date d’immatriculation', () => {
@@ -66,15 +68,12 @@ describe('src/data/plateformes-agreees.json', () => {
 describe('src/data/affiliation.json', () => {
   const data = affiliationSchema.parse(readJson('src/data/affiliation.json'));
 
-  it('couvre les 6 outils du lancement', () => {
-    expect(Object.keys(data.liens).sort()).toEqual([
-      'abby',
-      'indy',
-      'pennylane',
-      'qonto',
-      'shine',
-      'tiime',
-    ]);
+  it('couvre toutes les fiches outil', () => {
+    const slugs = readdirSync(join(ROOT, 'src/content/outils'))
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => f.slice(0, -5))
+      .sort();
+    expect(Object.keys(data.liens).sort()).toEqual(slugs);
   });
 });
 
@@ -135,13 +134,25 @@ describe('src/content/outils + src/content/tests', () => {
     .filter((f) => f.endsWith('.json'))
     .map((f) => ({ file: f, data: outilSchema.parse(readJson(`src/content/outils/${f}`)) }));
 
-  it('les 6 fiches outil valident le schéma et portent le slug de leur fichier', () => {
-    expect(outils).toHaveLength(6);
+  it('les fiches outil valident le schéma et portent le slug de leur fichier', () => {
+    expect(outils.length).toBeGreaterThanOrEqual(18);
     for (const { file, data } of outils) {
       expect(`${data.slug}.json`).toBe(file);
     }
   });
 
+  it('les immatriculations des fiches correspondent au registre', () => {
+    const reg = plateformesAgreeesSchema.parse(readJson('src/data/plateformes-agreees.json'));
+    const mapping = readJson('src/data/registre-outils.json') as Record<string, string>;
+    for (const { data } of outils) {
+      if (!data.est_plateforme_agreee.valeur) continue;
+      const p = reg.plateformes.find((p) => p.nom === mapping[data.slug]);
+      expect(p?.statut, data.slug).toBe('immatriculation_definitive');
+      expect(data.est_plateforme_agreee.date_immatriculation, data.slug).toBe(
+        p?.date_immatriculation,
+      );
+    }
+  });
   it('aucune note tant que statut_test = a_tester (règle /methode)', () => {
     for (const { data } of outils) {
       if (data.statut_test === 'a_tester') {

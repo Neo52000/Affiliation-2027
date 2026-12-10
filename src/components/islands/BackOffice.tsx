@@ -1,3 +1,4 @@
+import AutopilotPanel from './AutopilotPanel';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import {
   appliquerLien,
@@ -194,6 +195,7 @@ function Champ(p: {
 
 export default function BackOffice({ depot, previsualisation, outils, familles }: Props) {
   const [client, setClient] = useState<ClientGitHub | null>(null);
+  const jetonAutopilot = useRef<string | null>(null);
   const [jetonSaisi, setJetonSaisi] = useState('');
   const [expiration, setExpiration] = useState<Date | null>(null);
   const [reglesManquantes, setReglesManquantes] = useState<string[]>([]);
@@ -284,6 +286,7 @@ export default function BackOffice({ depot, previsualisation, outils, familles }
       const acces = await c.verifierAcces();
       await charger(c);
       setExpiration(acces.expiration);
+      jetonAutopilot.current = jeton;
       setClient(c);
       setAnnonce('Connecté. Données chargées depuis la branche principale.');
       void chargerMesure(jeton);
@@ -308,6 +311,7 @@ export default function BackOffice({ depot, previsualisation, outils, familles }
   };
 
   const seDeconnecter = (motif = 'Déconnecté. Le jeton a été effacé de la mémoire.') => {
+    jetonAutopilot.current = null;
     setClient(null);
     setDepart(null);
     setBrouillon(null);
@@ -880,6 +884,15 @@ export default function BackOffice({ depot, previsualisation, outils, familles }
         </p>
       )}
 
+      {jetonAutopilot.current && (
+        <AutopilotPanel
+          jeton={jetonAutopilot.current}
+          mesure={mesure}
+          actifs={Object.entries(depart.affiliation.liens)
+            .filter(([, l]) => l.actif && l.url)
+            .map(([slug]) => slug)}
+        />
+      )}
       <section aria-labelledby="mesure-titre" class="mt-6">
         <h3 id="mesure-titre" class="titre-section text-xl font-bold">
           Mesure sur 30 jours

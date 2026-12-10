@@ -30,12 +30,7 @@
       "url_source": "https://www.sage.com/fr-fr/produits/sage-active/"
     }
   ],
-  "cible": [
-    "TPE",
-    "PME",
-    "artisans",
-    "commerçants"
-  ],
+  "cible": ["TPE", "PME", "artisans", "commerçants"],
   "fonctionnalites": {
     "emission": true,
     "reception": true,

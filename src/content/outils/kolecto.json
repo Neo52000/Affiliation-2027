@@ -33,12 +33,7 @@
       "url_source": "https://www.kolecto.fr/tarifs?tab=independant"
     }
   ],
-  "cible": [
-    "indépendants",
-    "artisans",
-    "TPE",
-    "PME"
-  ],
+  "cible": ["indépendants", "artisans", "TPE", "PME"],
   "fonctionnalites": {
     "emission": true,
     "reception": true,

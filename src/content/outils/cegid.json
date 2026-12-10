@@ -20,11 +20,7 @@
       "url_source": "https://www.cegid.com/fr/landing-page-marketo/cegid-pdp-preinscription/"
     }
   ],
-  "cible": [
-    "TPE",
-    "PME",
-    "clients Cegid et EBP"
-  ],
+  "cible": ["TPE", "PME", "clients Cegid et EBP"],
   "fonctionnalites": {
     "emission": true,
     "reception": true,

@@ -8,7 +8,11 @@ import registre from '../data/plateformes-agreees.json';
 import registreOutils from '../data/registre-outils.json';
 import { getCollection } from 'astro:content';
 const fiches = await getCollection('outils');
-const ficheParNom = new Map(Object.entries(registreOutils).flatMap(([slug,nom])=>fiches.some(o=>o.data.slug===slug)?[[nom,slug] as const]:[]));
+const ficheParNom = new Map(
+  Object.entries(registreOutils).flatMap(([slug, nom]) =>
+    fiches.some((o) => o.data.slug === slug) ? [[nom, slug] as const] : [],
+  ),
+);
 
 const { provenance, plateformes } = registre;
 const definitives = plateformes.filter((p) => p.statut === 'immatriculation_definitive');
@@ -31,8 +35,11 @@ const chapo = `Le registre de la DGFiP compte ${definitives.length} plateforme${
     <p class="prose-measure mt-4 text-sm text-ink-soft">
       <strong>Provenance :</strong> les deux listes officielles de la DGFiP, état du
       {formatDateFr(provenance.date_registre)}, relevées le {formatDateFr(provenance.date_releve)}.{' '}
-      <a href={provenance.source_officielle} rel="noopener">Consulter la publication officielle et les classeurs sources</a>.
-      Une fiche détaillée est disponible pour {fiches.length} solutions documentées ; l’annuaire ne constitue pas une recommandation.
+      <a href={provenance.source_officielle} rel="noopener">
+        Consulter la publication officielle et les classeurs sources
+      </a>
+      . Une fiche détaillée est disponible pour {fiches.length} solutions documentées ; l’annuaire
+      ne constitue pas une recommandation.
     </p>
 
     <div class="js-seul mt-8 max-w-md">
@@ -78,8 +85,13 @@ const chapo = `Le registre de la DGFiP compte ${definitives.length} plateforme${
           {plateformes.map((p) => (
             <tr data-recherche={`${p.nom} ${p.localisation}`.toLowerCase()}>
               <td class="py-2 pr-3">
-                <a href={ficheParNom.has(p.nom)?`/logiciels/${ficheParNom.get(p.nom)}`:p.site} rel={ficheParNom.has(p.nom)?undefined:'noopener'}>{p.nom}</a>
-                {ficheParNom.has(p.nom)&&<span class="ml-2 pill">Fiche détaillée</span>}
+                <a
+                  href={ficheParNom.has(p.nom) ? `/logiciels/${ficheParNom.get(p.nom)}` : p.site}
+                  rel={ficheParNom.has(p.nom) ? undefined : 'noopener'}
+                >
+                  {p.nom}
+                </a>
+                {ficheParNom.has(p.nom) && <span class="ml-2 pill">Fiche détaillée</span>}
               </td>
               <td class="py-2 pr-3">
                 {p.statut === 'immatriculation_definitive' ? (

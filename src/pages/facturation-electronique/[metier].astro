@@ -59,12 +59,15 @@ if (!reception || !emissionTpe || !emissionGe) {
 // Comparaisons deux à deux des outils recommandés : les 15 pages /comparatif/
 // existaient sans qu'aucun lien du site n'y mène.
 const paires = recommandes.flatMap((a, i) =>
-  recommandes.slice(i + 1).filter(b=>estComparatifPublie(a.outil.data.slug,b.outil.data.slug)).map((b) => {
-    const [sx] = paireOrdonnee(a.outil.data.slug, b.outil.data.slug);
-    const [x, y] =
-      sx === a.outil.data.slug ? [a.outil.data, b.outil.data] : [b.outil.data, a.outil.data];
-    return { url: urlComparatif(x.slug, y.slug), label: `${x.nom} ou ${y.nom}` };
-  }),
+  recommandes
+    .slice(i + 1)
+    .filter((b) => estComparatifPublie(a.outil.data.slug, b.outil.data.slug))
+    .map((b) => {
+      const [sx] = paireOrdonnee(a.outil.data.slug, b.outil.data.slug);
+      const [x, y] =
+        sx === a.outil.data.slug ? [a.outil.data, b.outil.data] : [b.outil.data, a.outil.data];
+      return { url: urlComparatif(x.slug, y.slug), label: `${x.nom} ou ${y.nom}` };
+    }),
 );
 const familleLabel = FAMILLE_LABELS[d.famille];
 

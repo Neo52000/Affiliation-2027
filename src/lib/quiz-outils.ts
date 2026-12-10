@@ -21,6 +21,14 @@ export function faitsQuiz(d: Outil): OutilFacts & { urlOfficielle: string; libel
       export_comptable: d.fonctionnalites.export_comptable,
     },
     cibles: d.cible,
+    ...(d.slug === 'cegid'
+      ? { conditionAcces: 'être déjà client Cegid ou EBP et disposer de la version adaptée' }
+      : {}),
+    fonctionsPA: {
+      emission: d.fonctionnalites.emission,
+      reception: d.fonctionnalites.reception,
+      eReporting: d.fonctionnalites.e_reporting,
+    },
     urlOfficielle: d.url_officielle,
     libelleTest: libelleStatutTest(d.statut_test),
   };

@@ -27,7 +27,7 @@ interface Props {
 
 export default function Quiz({ metiers, outils, recosParMetier }: Props) {
   const [metierSaisi, setMetierSaisi] = useState('');
-  const [statut, setStatut] = useState<QuizReponses['statut']>('micro');
+  const [statut, setStatut] = useState<QuizReponses['statut'] | ''>('');
   const [volume, setVolume] = useState<QuizReponses['facturesParMois']>('moins-10');
   const [comptePro, setComptePro] = useState(false);
   const [expert, setExpert] = useState(false);
@@ -65,6 +65,7 @@ export default function Quiz({ metiers, outils, recosParMetier }: Props) {
 
   const calculer = (e: Event) => {
     e.preventDefault();
+    if (!statut) return;
     // Envoi direct avec les valeurs par défaut : le quiz compte aussi comme commencé.
     signalerDebut();
     const metierSlug = trouverMetier(metierSaisi, metiers);
@@ -117,7 +118,7 @@ export default function Quiz({ metiers, outils, recosParMetier }: Props) {
       ? `${resultat.exAequo.length} logiciels à égalité : ${resultat.exAequo.map((r) => r.nom).join(', ')}.`
       : resultat.recommande
         ? `Recommandation : ${resultat.recommande.nom}.`
-        : 'Aucun logiciel compatible avec vos fonctions indispensables.';
+        : 'Aucune recommandation entièrement confirmée pour vos exigences.';
 
   const Bouton = ({ slug, nom }: { slug: string; nom: string }) => {
     const outil = outils.find((o) => o.slug === slug);
@@ -175,10 +176,14 @@ export default function Quiz({ metiers, outils, recosParMetier }: Props) {
             id="quiz-statut"
             class="champ mt-1"
             value={statut}
+            required
             onChange={(e) =>
               setStatut((e.target as HTMLSelectElement).value as QuizReponses['statut'])
             }
           >
+            <option value="" disabled>
+              Choisir mon statut
+            </option>
             <option value="micro">Micro-entreprise</option>
             <option value="ei">Entreprise individuelle</option>
             <option value="societe">Société (SASU, SARL, EURL…)</option>
@@ -240,8 +245,8 @@ export default function Quiz({ metiers, outils, recosParMetier }: Props) {
         <fieldset>
           <legend class="font-bold">6. Fonctions indispensables (facultatif)</legend>
           <p class="text-sm text-ink-soft">
-            Un logiciel dont l'absence est vérifiée est écarté&nbsp;; une donnée encore inconnue
-            n'écarte personne.
+            Une absence vérifiée écarte le logiciel. Une fonction indispensable inconnue donne une
+            piste à vérifier, pas une recommandation.
           </p>
           {(Object.keys(LIBELLES_FONCTIONS) as FonctionCle[]).map((f) => (
             <label class="choix mr-3 inline-block" key={f}>
@@ -345,14 +350,31 @@ export default function Quiz({ metiers, outils, recosParMetier }: Props) {
           ) : (
             <>
               <h2 ref={titreResultat} tabIndex={-1} class="titre-section">
-                Aucun logiciel compatible
+                Aucune recommandation confirmée
               </h2>
               <p class="mt-2">
                 {typographier(
-                  'Aucun des logiciels comparés ne propose toutes les fonctions que vous jugez indispensables. Retirez-en une pour voir les plus proches.',
+                  'Les données disponibles ne confirment pas toutes vos exigences pour un même logiciel. Vérifiez les pistes ou affinez vos critères.',
                 )}
               </p>
             </>
+          )}
+          {resultat.aEtudier.length > 0 && (
+            <section class="mt-8" aria-label="Solutions à confirmer">
+              <h3 class="font-bold">Pistes à vérifier auprès des éditeurs</h3>
+              <ul class="liste-filets mt-2">
+                {resultat.aEtudier.map((r) => (
+                  <li key={r.slug}>
+                    <a href={`/logiciels/${r.slug}`} class="font-semibold">
+                      {r.nom}
+                    </a>
+                    <p class="text-sm mt-1">
+                      À confirmer : {typographier(r.aConfirmer.join(' ; '))}.
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
           )}
           {resultat.exclus.length > 0 && (
             <p class="mt-6 text-sm text-ink-soft">
@@ -361,6 +383,10 @@ export default function Quiz({ metiers, outils, recosParMetier }: Props) {
               )}
             </p>
           )}
+          <p class="mt-6">
+            <a href="/outils/coach">Construire mon plan de transition et mon budget</a> ·{' '}
+            <a href="/logiciels">Comparer toutes les solutions</a>
+          </p>
         </section>
       )}
     </div>

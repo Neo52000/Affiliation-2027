@@ -33,12 +33,7 @@
       "url_source": "https://vosfactures.fr/tarifs"
     }
   ],
-  "cible": [
-    "indépendants",
-    "micro-entrepreneurs",
-    "TPE",
-    "PME"
-  ],
+  "cible": ["indépendants", "micro-entrepreneurs", "TPE", "PME"],
   "fonctionnalites": {
     "emission": true,
     "reception": true,

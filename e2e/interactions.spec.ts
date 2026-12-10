@@ -65,6 +65,7 @@ test('hub : un choix fait avant l’hydratation est repris par le sélecteur', a
 test('quiz prérempli depuis ?metier=, slug inconnu ignoré', async ({ page }) => {
   await page.goto('/outils/quiz?metier=plombier');
   await expect(page.getByLabel('1. Votre métier')).toHaveValue('Plombier');
+  await page.getByLabel('2. Votre statut').selectOption('micro');
   await page.getByRole('button', { name: 'Voir ma recommandation' }).click();
   await expect(page.getByRole('heading', { name: 'Notre recommandation' })).toBeFocused();
 
@@ -132,4 +133,27 @@ test.describe('espaces insécables conservés après hydratation', () => {
     await page.getByRole('radio', { name: 'Plombier' }).check();
     expect(await texteDesIlots(page)).not.toMatch(espaceFautive);
   });
+});
+
+test('catalogue : filtre Axonaut et accès au duel', async ({ page }) => {
+  await page.goto('/logiciels');
+  await page.getByLabel('Nom ou public cible').fill('Axonaut');
+  await expect(page.locator('[data-catalogue]:visible')).toHaveCount(1);
+  await page.getByRole('heading', { name: 'Axonaut', exact: true }).getByRole('link').click();
+  await expect(page).toHaveURL(/\/logiciels\/axonaut/);
+  await page.getByRole('link', { name: 'Axonaut ou Pennylane' }).click();
+  await expect(page).toHaveURL(/\/comparatif\/pennylane-vs-axonaut/);
+});
+test('coach : budget, diagnostic et téléchargement', async ({ page }) => {
+  await page.goto('/outils/coach');
+  await page.waitForFunction(() => document.querySelectorAll('astro-island[ssr]').length === 0);
+  await page.getByLabel('Choisir et désigner une plateforme agréée', { exact: true }).check();
+  await page.getByLabel('Abonnement mensuel HT par licence (€)').fill('97');
+  await page.getByLabel('Licences (ou 1 si forfait global)').fill('2');
+  await expect(page.getByText(/2\s?328,00/)).toBeVisible();
+  await page.getByRole('button', { name: 'Générer mon diagnostic' }).click();
+  await expect(page.getByRole('heading', { name: 'Mon plan de transition' })).toBeVisible();
+  const dl = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Télécharger mon plan personnalisé' }).click();
+  expect((await dl).suggestedFilename()).toBe('mon-plan-migration-2027.txt');
 });

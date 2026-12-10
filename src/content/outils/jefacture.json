@@ -20,11 +20,7 @@
       "url_source": "https://ecma-solutions.com/produits-entreprise/jefacture"
     }
   ],
-  "cible": [
-    "TPE",
-    "PME",
-    "entreprises suivies par un expert-comptable"
-  ],
+  "cible": ["TPE", "PME", "entreprises suivies par un expert-comptable"],
   "fonctionnalites": {
     "emission": true,
     "reception": true,

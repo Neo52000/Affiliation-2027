@@ -1,0 +1,164 @@
+[
+  {
+    "slug": "abby",
+    "nom": "Abby",
+    "programme": "Programme éditeur / Affilae",
+    "url": "https://lp.abby.fr/partenaires/affiliation",
+    "condition": "Vérifier acceptation et conditions.",
+    "date_releve": "2026-12-10",
+    "priorite": "reseau"
+  },
+  {
+    "slug": "axonaut",
+    "nom": "Axonaut",
+    "programme": "Programme direct",
+    "url": "https://axonaut.com/affiliation/conditions",
+    "condition": "Compte partenaire gratuit annoncé ; conditions du 1er décembre 2026. Attribution et validation requises.",
+    "date_releve": "2026-12-10",
+    "priorite": "direct"
+  },
+  {
+    "slug": "b2brouter",
+    "nom": "B2Brouter",
+    "programme": "Programme direct",
+    "url": "https://www.b2brouter.net/fr/programme-affiliates/",
+    "condition": "Candidature examinée par l’éditeur.",
+    "date_releve": "2026-12-10",
+    "priorite": "direct"
+  },
+  {
+    "slug": "cegid",
+    "nom": "Cegid / EBP",
+    "programme": "Non confirmé",
+    "url": null,
+    "condition": "Rechercher un programme adapté ; aucun partenariat affirmé.",
+    "date_releve": null,
+    "priorite": "recherche"
+  },
+  {
+    "slug": "dougs",
+    "nom": "Dougs Facturation",
+    "programme": "Non confirmé",
+    "url": null,
+    "condition": "Rechercher un programme adapté ; aucun partenariat affirmé.",
+    "date_releve": null,
+    "priorite": "recherche"
+  },
+  {
+    "slug": "indy",
+    "nom": "Indy",
+    "programme": "Programme éditeur / Affilae",
+    "url": "https://www.indy.fr/affiliation/",
+    "condition": "Vérifier accès et attribution.",
+    "date_releve": "2026-12-10",
+    "priorite": "reseau"
+  },
+  {
+    "slug": "jefacture",
+    "nom": "jefacture.com",
+    "programme": "Non confirmé",
+    "url": null,
+    "condition": "Rechercher un programme adapté ; aucun partenariat affirmé.",
+    "date_releve": null,
+    "priorite": "recherche"
+  },
+  {
+    "slug": "kolecto",
+    "nom": "Kolecto",
+    "programme": "Non confirmé",
+    "url": null,
+    "condition": "Rechercher un programme adapté ; aucun partenariat affirmé.",
+    "date_releve": null,
+    "priorite": "recherche"
+  },
+  {
+    "slug": "macompta",
+    "nom": "macompta.fr",
+    "programme": "Piste commerciale",
+    "url": "https://www.macompta.fr/expert-comptable/contact/",
+    "condition": "Contact cabinet/partenariat ; aucune commission confirmée.",
+    "date_releve": "2026-12-10",
+    "priorite": "reseau"
+  },
+  {
+    "slug": "odoo",
+    "nom": "Odoo",
+    "programme": "Affiliation directe",
+    "url": "https://www.odoo.com/fr_FR/affiliate",
+    "condition": "Programme distinct de l’intégration potentiellement payante.",
+    "date_releve": "2026-12-10",
+    "priorite": "direct"
+  },
+  {
+    "slug": "pennylane",
+    "nom": "Pennylane",
+    "programme": "Contact éditeur / Affilae",
+    "url": "https://www.pennylane.com/fr/partenaires",
+    "condition": "Programme affiliés pour blogs et sites ; accord requis.",
+    "date_releve": "2026-12-10",
+    "priorite": "direct"
+  },
+  {
+    "slug": "qonto",
+    "nom": "Qonto",
+    "programme": "Programme éditeur",
+    "url": "https://qonto.com/fr/affiliate",
+    "condition": "Vérifier critères et rémunération applicables.",
+    "date_releve": "2026-12-10",
+    "priorite": "reseau"
+  },
+  {
+    "slug": "sage",
+    "nom": "Sage Active",
+    "programme": "Non confirmé",
+    "url": null,
+    "condition": "Rechercher un programme adapté ; aucun partenariat affirmé.",
+    "date_releve": null,
+    "priorite": "recherche"
+  },
+  {
+    "slug": "sellsy",
+    "nom": "Sellsy",
+    "programme": "Ambassadeur direct",
+    "url": "https://go.sellsy.com/partenaires",
+    "condition": "Mise en relation distincte du partenariat revendeur ou intégrateur.",
+    "date_releve": "2026-12-10",
+    "priorite": "direct"
+  },
+  {
+    "slug": "shine",
+    "nom": "Shine",
+    "programme": "Piste réseau à vérifier",
+    "url": "https://affilae.com/fr/cas-clients/shine/",
+    "condition": "Cas client, pas une preuve d’ouverture actuelle du programme.",
+    "date_releve": "2026-12-10",
+    "priorite": "reseau"
+  },
+  {
+    "slug": "super-pdp",
+    "nom": "Super PDP",
+    "programme": "Non confirmé",
+    "url": null,
+    "condition": "Rechercher un programme adapté ; aucun partenariat affirmé.",
+    "date_releve": null,
+    "priorite": "recherche"
+  },
+  {
+    "slug": "tiime",
+    "nom": "Tiime",
+    "programme": "Affilae",
+    "url": "https://www.tiime.fr/affiliation",
+    "condition": "Programme annoncé via Affilae ; accès à demander.",
+    "date_releve": "2026-12-10",
+    "priorite": "reseau"
+  },
+  {
+    "slug": "vosfactures",
+    "nom": "VosFactures",
+    "programme": "Non confirmé",
+    "url": null,
+    "condition": "Rechercher un programme adapté ; aucun partenariat affirmé.",
+    "date_releve": null,
+    "priorite": "recherche"
+  }
+]

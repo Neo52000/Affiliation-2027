@@ -4,7 +4,13 @@
  * Aucun envoi sans sendBeacon (navigateur ancien) : la page n'en dépend pas.
  */
 export interface EvenementClient {
-  type: 'quiz_commence' | 'quiz_termine' | 'clic_editeur';
+  type:
+    | 'quiz_commence'
+    | 'quiz_termine'
+    | 'clic_editeur'
+    | 'coach_commence'
+    | 'coach_termine'
+    | 'kit_telecharge';
   outil: string;
   emplacement: string;
 }
@@ -57,7 +63,7 @@ export function syntheseParOutil(
 ): { outil: string; quiz: number; clics: number }[] {
   const lignes = new Map<string, { outil: string; quiz: number; clics: number }>();
   for (const t of totaux) {
-    if (t.type === 'quiz_commence' || t.outil === 'aucun') continue;
+    if ((t.type !== 'quiz_termine' && t.type !== 'clic_editeur') || t.outil === 'aucun') continue;
     const l = lignes.get(t.outil) ?? { outil: t.outil, quiz: 0, clics: 0 };
     if (t.type === 'quiz_termine') l.quiz += t.n;
     else l.clics += t.n;

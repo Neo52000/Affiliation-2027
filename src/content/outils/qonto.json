@@ -43,10 +43,7 @@
       "url_source": "https://qonto.com/fr/pricing"
     }
   ],
-  "cible": [
-    "PME",
-    "indépendants"
-  ],
+  "cible": ["PME", "indépendants"],
   "fonctionnalites": {
     "emission": true,
     "reception": true,

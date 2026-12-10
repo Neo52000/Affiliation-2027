@@ -78,7 +78,9 @@ const phraseAgrement =
   updatedAt={new Date(dateMaj)}
 >
   <BandeauTransparence outils={[a.slug, b.slug]} />
-  <Breadcrumb items={[{ label: 'Comparatifs', href: '/comparatif' }, { label: `${a.nom} ou ${b.nom}` }]} />
+  <Breadcrumb
+    items={[{ label: 'Comparatifs', href: '/comparatif' }, { label: `${a.nom} ou ${b.nom}` }]}
+  />
 
   <article class="mt-4">
     <p class="surtitre">Comparatif</p>

@@ -12,13 +12,7 @@
     "limites": "Compte web sans abonnement jusqu’à 1 000 factures/mois ; vérification KYC/KYB 2 € HT ; API payante à la consommation"
   },
   "plans": [],
-  "cible": [
-    "indépendants",
-    "TPE",
-    "PME",
-    "éditeurs de logiciels",
-    "entreprises équipées d’un ERP"
-  ],
+  "cible": ["indépendants", "TPE", "PME", "éditeurs de logiciels", "entreprises équipées d’un ERP"],
   "fonctionnalites": {
     "emission": true,
     "reception": true,

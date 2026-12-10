@@ -20,11 +20,7 @@
       "url_source": "https://go.sellsy.com/offres"
     }
   ],
-  "cible": [
-    "TPE",
-    "PME",
-    "équipes commerciales"
-  ],
+  "cible": ["TPE", "PME", "équipes commerciales"],
   "fonctionnalites": {
     "emission": true,
     "reception": true,

@@ -1,0 +1,80 @@
+name: Autopilot — registre DGFiP
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+# Import officiel et uniquement les immatriculations, pas de changement tarifaire ou contractuel.
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+concurrency:
+  group: registre-dgfip
+  cancel-in-progress: false
+jobs:
+  registre:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Contrôler les deux listes officielles
+        run: python scripts/sync-registre.py --write --report "$RUNNER_TEMP/registre.json"
+      - name: Conserver le constat
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: constat-registre-dgfip
+          path: ${{ runner.temp }}/registre.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Détecter les changements
+        id: changement
+        run: |
+          if git diff --quiet -- src/data/plateformes-agreees.json src/content/outils; then
+            echo "oui=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "oui=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: pnpm/action-setup@v4
+        if: steps.changement.outputs.oui == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.changement.outputs.oui == 'true'
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Vérifier le candidat
+        if: steps.changement.outputs.oui == 'true'
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm exec prettier --write src/data/plateformes-agreees.json src/content/outils
+          pnpm verify
+      - name: Préparer la PR sans toucher à main
+        if: steps.changement.outputs.oui == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ouvert=$(gh pr list --state open --limit 100 --json headRefName --jq '.[]|select(.headRefName|startswith("autopilot/registre-"))|.headRefName')
+          if [[ -n "$ouvert" ]]; then
+            echo "PR registre déjà ouverte : $ouvert" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          date=$(python -c 'import json,os;print(json.load(open(os.environ["RUNNER_TEMP"]+"/registre.json"))["date_registre"])')
+          [[ "$date" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
+          branche="autopilot/registre-$date-${GITHUB_RUN_ID}"
+          git config user.name "efactureguide-autopilot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branche"
+          git add src/data/plateformes-agreees.json src/content/outils
+          git commit -m "data: synchroniser le registre DGFiP $date"
+          git push origin "$branche"
+          gh pr create --base main --head "$branche" --title "[AUTOPILOT] registre DGFiP $date" --body "Import officiel et pnpm verify réussi. Vérifier les différences, CI Playwright et déploiement avant fusion. Aucun tarif, contrat ni classement modifié."
+          # Le GITHUB_TOKEN ne déclenche pas le CI PR ordinaire. Dispatch explicite.
+          gh workflow run ci.yml --ref "$branche"

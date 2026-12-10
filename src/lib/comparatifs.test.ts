@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   ORDRE_COMPARATIFS,
+  HISTORIQUES,
+  estComparatifPublie,
   paireOrdonnee,
   toutesLesPaires,
   urlComparatif,
@@ -8,10 +10,15 @@ import {
 } from './comparatifs';
 
 describe('comparatifs', () => {
-  it('publie les 15 paires, chacune une seule fois', () => {
+  it('conserve les 15 URL historiques et ajoute des duels sans doublon', () => {
     const paires = toutesLesPaires();
-    expect(paires).toHaveLength(15);
-    expect(new Set(paires.map(([a, b]) => `${a}-${b}`)).size).toBe(15);
+    expect(paires.length).toBeGreaterThan(15);
+    expect(
+      paires.filter(
+        ([a, b]) => HISTORIQUES.some((s) => s === a) && HISTORIQUES.some((s) => s === b),
+      ),
+    ).toHaveLength(15);
+    expect(new Set(paires.map(([a, b]) => `${a}-${b}`)).size).toBe(paires.length);
     expect(paires[0]).toEqual(['tiime', 'qonto']);
   });
 
@@ -19,11 +26,12 @@ describe('comparatifs', () => {
     expect(urlComparatif('qonto', 'tiime')).toBe('/comparatif/tiime-vs-qonto');
     expect(urlComparatif('tiime', 'qonto')).toBe('/comparatif/tiime-vs-qonto');
     expect(urlComparatif('shine', 'abby')).toBe('/comparatif/abby-vs-shine');
+    expect(estComparatifPublie('axonaut', 'pennylane')).toBe(true);
   });
 
-  it('chaque outil figure dans 5 paires', () => {
+  it('chaque outil bénéficie de comparatifs ciblés', () => {
     for (const slug of ORDRE_COMPARATIFS) {
-      expect(toutesLesPaires().filter((p) => p.includes(slug))).toHaveLength(5);
+      expect(toutesLesPaires().filter((p) => p.includes(slug)).length).toBeGreaterThanOrEqual(2);
     }
   });
 

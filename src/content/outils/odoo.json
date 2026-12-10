@@ -23,12 +23,7 @@
       "url_source": "https://www.odoo.com/fr_FR/pricing?noredirect=1"
     }
   ],
-  "cible": [
-    "TPE",
-    "PME",
-    "entreprises de commerce",
-    "services"
-  ],
+  "cible": ["TPE", "PME", "entreprises de commerce", "services"],
   "fonctionnalites": {
     "emission": true,
     "reception": true,

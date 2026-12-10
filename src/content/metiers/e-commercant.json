@@ -6,7 +6,7 @@
   "volume_factures_typique": "De quelques dizaines à plusieurs milliers de commandes par mois selon la boutique. Les factures sont générées automatiquement par le site ou l'outil de facturation, avec des pics lors des opérations commerciales et des fêtes de fin d'année.",
   "clients_types": "mixte",
   "specificites_facturation": [
-    "La facture est obligatoire dès que votre client est un professionnel. Lorsque l'acheteur est un particulier, elle devient obligatoire pour vos ventes à distance intracommunautaires de biens au sens de l'article 258 A du CGI, c'est-à-dire les commandes expédiées vers un autre État membre de l'Union européenne. Pour une commande expédiée en France à un particulier, aucune obligation de facturation ne s'impose : vous devez établir la facture si le client la demande. Beaucoup de boutiques choisissent malgré tout de la générer pour toutes les commandes, afin de ne pas avoir à distinguer les flux et de disposer d'une piste d'audit homogène : c'est un choix de gestion, pas une obligation générale.",
+    "La facture est obligatoire entre professionnels. Pour les ventes à distance aux particuliers, le ministère de l’Économie indique également une obligation de facturation. Les règles fiscales du CGI distinguent les ventes internes, les ventes à distance intracommunautaires et certaines importations : distinguez périmètre fiscal et documentation de la vente au consommateur. Prévoyez une facture pour les commandes de votre boutique et faites valider les éventuelles exceptions par votre expert-comptable.",
     "Au-delà de 10 000 € de ventes à distance intracommunautaires et de certains services transfrontières, apprécié sur l'année civile en cours et la précédente, la TVA est due dans le pays de votre client : le guichet unique OSS permet de la déclarer et de la payer depuis la France, sans immatriculation dans chaque État membre. Ce seuil de 10 000 € hors taxes ne vaut que si votre entreprise est établie dans un seul État membre. Il est unique et cumulé pour toute l'Union européenne : on additionne l'ensemble de vos ventes à distance intracommunautaires de biens et de vos prestations de services électroniques, de télécommunication et de radiodiffusion transfrontières, et non pays par pays.",
     "La réforme sépare vos flux : factures électroniques via plateforme agréée pour vos clients professionnels établis en France ; e-reporting pour vos ventes aux particuliers et pour vos opérations internationales (exportations, livraisons intracommunautaires), à l'échéance applicable à votre entreprise.",
     "En franchise en base de TVA, situation fréquente au lancement d'une boutique, aucune TVA n'apparaît sur vos documents et chaque facture porte la mention « TVA non applicable, article 293 B du CGI ».",
@@ -71,7 +71,7 @@
   "faq": [
     {
       "question": "Dois-je émettre une facture pour chaque particulier qui commande sur mon site ?",
-      "reponse": "Pas dans tous les cas. Pour une commande expédiée en France à un particulier, la facture n'est pas obligatoire : vous devez l'établir dès que le client la demande. Elle le devient lorsque la commande part vers un particulier d'un autre État membre de l'Union européenne, car il s'agit alors d'une vente à distance intracommunautaire au sens de l'article 258 A du CGI. Les ventes à distance de biens importés relevant du IV de l'article 258 du CGI n'emportent pas d'obligation de facturation. En pratique, beaucoup de boutiques émettent une facture pour toutes les commandes afin de ne pas avoir à trier les flux : c'est un choix d'organisation, pas une obligation."
+      "reponse": "Prévoyez une facture pour les commandes à distance aux particuliers : le ministère de l’Économie cite les ventes à distance parmi les cas de facturation obligatoire. Les règles fiscales relatives à la TVA européenne et aux biens importés ont leurs propres cas d’application. Faites vérifier le régime de vos opérations en cas de doute."
     },
     {
       "question": "Mes ventes vers des particuliers d'autres pays de l'Union européenne ont dépassé 10 000 € au total : que dois-je faire ?",
@@ -92,7 +92,7 @@
   ],
   "sources": [
     {
-      "titre": "BOFiP BOI-TVA-DECLA-30-20-10-10 — Obligation de facturation : ventes à distance intracommunautaires (article 258 A du CGI), absence d'obligation pour une livraison interne à la France à un non-assujetti",
+      "titre": "BOFiP BOI-TVA-DECLA-30-20-10-10 — Périmètre fiscal de l’obligation de facturation",
       "url": "https://bofip.impots.gouv.fr/bofip/13242-PGP.html/identifiant=BOI-TVA-DECLA-30-20-10-10-20211222"
     },
     {
@@ -140,5 +140,5 @@
       "url": "https://www.economie.gouv.fr/entreprises/gerer-sa-fiscalite-et-ses-impots/autres-impots-et-taxes/entreprises-pouvez-vous-beneficier-de-la-franchise-de-tva"
     }
   ],
-  "date_maj": "2026-10-09"
+  "date_maj": "2026-12-10"
 }

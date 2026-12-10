@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 # Le code d'une pull request s'exécute ici : jeton GitHub en lecture seule.
 permissions:
@@ -36,6 +37,9 @@ jobs:
 
       - name: Tests unitaires
         run: pnpm test
+
+      - name: Tests import registre
+        run: python3 -m unittest discover -s scripts -p test_sync_registre.py
 
       - name: Build
         run: pnpm build

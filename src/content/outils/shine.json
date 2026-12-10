@@ -63,11 +63,7 @@
       "url_source": "https://www.shine.fr/tarifs/"
     }
   ],
-  "cible": [
-    "indépendants",
-    "freelances",
-    "TPE"
-  ],
+  "cible": ["indépendants", "freelances", "TPE"],
   "fonctionnalites": {
     "emission": true,
     "reception": true,

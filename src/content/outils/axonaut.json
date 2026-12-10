@@ -33,12 +33,7 @@
       "url_source": "https://axonaut.com/content/prix"
     }
   ],
-  "cible": [
-    "TPE",
-    "PME",
-    "artisans",
-    "entreprises de services"
-  ],
+  "cible": ["TPE", "PME", "artisans", "entreprises de services"],
   "fonctionnalites": {
     "emission": true,
     "reception": true,

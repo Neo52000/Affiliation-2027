@@ -73,10 +73,7 @@
       "url_source": "https://abby.fr/tarifs"
     }
   ],
-  "cible": [
-    "indépendants",
-    "micro-entrepreneurs"
-  ],
+  "cible": ["indépendants", "micro-entrepreneurs"],
   "fonctionnalites": {
     "emission": true,
     "reception": true,

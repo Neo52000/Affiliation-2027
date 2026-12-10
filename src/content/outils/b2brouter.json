@@ -23,12 +23,7 @@
       "url_source": "https://www.b2brouter.net/fr/facturation-electronique-gratuite/"
     }
   ],
-  "cible": [
-    "indépendants",
-    "TPE",
-    "PME",
-    "entreprises à l’international"
-  ],
+  "cible": ["indépendants", "TPE", "PME", "entreprises à l’international"],
   "fonctionnalites": {
     "emission": true,
     "reception": true,

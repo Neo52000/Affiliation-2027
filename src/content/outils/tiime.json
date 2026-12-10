@@ -43,12 +43,7 @@
       "url_source": "https://www.tiime.fr/tarifs"
     }
   ],
-  "cible": [
-    "indépendants",
-    "freelances",
-    "TPE",
-    "micro-entrepreneurs"
-  ],
+  "cible": ["indépendants", "freelances", "TPE", "micro-entrepreneurs"],
   "fonctionnalites": {
     "emission": true,
     "reception": true,

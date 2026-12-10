@@ -63,9 +63,7 @@
       "url_source": "https://www.indy.fr/prix/"
     }
   ],
-  "cible": [
-    "indépendants"
-  ],
+  "cible": ["indépendants"],
   "fonctionnalites": {
     "emission": true,
     "reception": true,
