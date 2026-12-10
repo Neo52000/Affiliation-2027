@@ -49,6 +49,24 @@ export const FONCTIONS_OUTIL = [
 
 const offreMinimale = z.object({ offre: z.string().min(1), source: url });
 
+/** Preuve au niveau de l'offre gratuite, différente des fonctions du logiciel.
+ * Une fonction annoncée ou partielle n'est jamais présentée comme incluse.
+ */
+const preuveGratuite = z.object({
+  etat: z.enum(['inclus', 'non_inclus', 'annonce', 'partiel']),
+  source: url,
+  precision: z.string().min(1).optional(),
+});
+
+export const couvertureGratuiteSchema = z.object({
+  offre: z.string().min(1),
+  date_releve: dateIso,
+  designation: preuveGratuite.optional(),
+  emission: preuveGratuite.optional(),
+  reception: preuveGratuite.optional(),
+  e_reporting: preuveGratuite.optional(),
+});
+
 export const outilSchema = z
   .object({
     nom: z.string().min(1),
@@ -65,6 +83,10 @@ export const outilSchema = z
       .object({
         valeur: z.boolean(),
         limites: z.string().nullable(),
+        couverture_pa: couvertureGratuiteSchema.optional(),
+      })
+      .refine((o) => o.valeur || !o.couverture_pa, {
+        message: 'Pas de couverture gratuite sans offre gratuite vérifiée',
       })
       .nullable(),
     /**

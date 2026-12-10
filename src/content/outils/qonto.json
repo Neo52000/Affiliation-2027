@@ -9,7 +9,28 @@
   },
   "offre_gratuite": {
     "valeur": true,
-    "limites": "Qonto Facturation, avec factures récurrentes, relances automatiques et signature des devis en module payant"
+    "limites": "Compte gratuit de facturation (sans IBAN ni paiement), avec SIREN/SIRET français actif ; relances automatiques et fonctions avancées selon offre",
+    "couverture_pa": {
+      "offre": "Qonto Facturation",
+      "date_releve": "2026-12-10",
+      "designation": {
+        "etat": "inclus",
+        "source": "https://support-fr.qonto.com/hc/fr/articles/27885538176913-Comment-fonctionne-la-facturation-%C3%A9lectronique"
+      },
+      "reception": {
+        "etat": "inclus",
+        "source": "https://support-fr.qonto.com/hc/fr/articles/27885538176913-Comment-fonctionne-la-facturation-%C3%A9lectronique"
+      },
+      "emission": {
+        "etat": "inclus",
+        "source": "https://support-fr.qonto.com/hc/fr/articles/27885538176913-Comment-fonctionne-la-facturation-%C3%A9lectronique"
+      },
+      "e_reporting": {
+        "etat": "partiel",
+        "source": "https://support-fr.qonto.com/hc/fr/articles/27885538176913-Comment-fonctionne-la-facturation-%C3%A9lectronique",
+        "precision": "Bêta sur le web pour les transactions B2B transfrontalières ; couverture de tous les autres flux à confirmer."
+      }
+    }
   },
   "plans": [
     {
@@ -47,7 +68,7 @@
   "fonctionnalites": {
     "emission": true,
     "reception": true,
-    "e_reporting": true,
+    "e_reporting": null,
     "compte_pro": true,
     "compta": null,
     "devis": true,
@@ -66,12 +87,13 @@
     "finale": null
   },
   "points_forts": [
-    "Plateforme agréée immatriculée par la DGFiP : émission, réception et e-reporting sans intermédiaire",
+    "Plateforme agréée immatriculée par la DGFiP : réception et émission électroniques",
     "Compte professionnel et facturation dans un même outil"
   ],
   "points_faibles": [
     "Factures récurrentes, relances automatiques et signature électronique des devis : module payant en supplément (Facturation automatisée)",
-    "Tenue comptable par un expert-comptable : service distinct et payant (Qonto Comptabilité)"
+    "Tenue comptable par un expert-comptable : service distinct et payant (Qonto Comptabilité)",
+    "Le centre d’aide présente l’e-reporting en bêta B2B international ; les autres flux restent à confirmer."
   ],
   "offre_minimale": {
     "devis": {
@@ -143,6 +165,16 @@
     {
       "objet": "Date d’immatriculation au registre DGFiP (QONTO)",
       "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Périmètre de l’offre Qonto Facturation",
+      "url": "https://support-fr.qonto.com/hc/fr/articles/27885538176913-Comment-fonctionne-la-facturation-%C3%A9lectronique",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Conditions d’accès au compte Qonto Facturation",
+      "url": "https://support-fr.qonto.com/hc/fr/articles/33228571902865-Qu-est-ce-que-le-compte-gratuit-Qonto-Facturation",
       "date_releve": "2026-12-10"
     }
   ]

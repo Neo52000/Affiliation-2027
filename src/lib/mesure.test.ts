@@ -171,3 +171,14 @@ describe('verificateurGitHub', () => {
     expect(await verificateurGitHub('o/d', f(401, {}))('t')).toBe(false);
   });
 });
+
+describe('mesure du comparateur sans données personnelles', () => {
+  it('accepte un lancement anonyme et refuse un outil associé', () => {
+    expect(
+      validerEvenement({ type: 'comparaison_lancee', outil: 'aucun', emplacement: 'comparateur' }),
+    ).not.toBeNull();
+    expect(
+      validerEvenement({ type: 'comparaison_lancee', outil: 'abby', emplacement: 'comparateur' }),
+    ).toBeNull();
+  });
+});

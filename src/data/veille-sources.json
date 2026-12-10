@@ -230,5 +230,69 @@
     "nom": "VosFactures — offre et tarifs",
     "url": "https://vosfactures.fr/tarifs",
     "date_reference": "2026-12-10"
+  },
+  {
+    "id": "dext-offre-gratuite",
+    "slug": "dext",
+    "categorie": "tarifs",
+    "nom": "Dext — périmètre gratuit et limite annuelle",
+    "url": "https://help.dext.com/fr/articles/340843-qu-est-ce-que-dext-facturation",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "abby-basique",
+    "slug": "abby",
+    "categorie": "tarifs",
+    "nom": "Abby — périmètre de Basique",
+    "url": "https://aide.abby.fr/fr/articles/15276582-abby-est-il-gratuit",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "pennylane-retrait-gratuit",
+    "slug": "pennylane",
+    "categorie": "tarifs",
+    "nom": "Pennylane — annonce retrait offre gratuite",
+    "url": "https://www.pennylane.com/fr/fiches-pratiques/facture-electronique/logiciel-de-facturation-electronique-gratuit",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "indy-offre-pa",
+    "slug": "indy",
+    "categorie": "tarifs",
+    "nom": "Indy — calendrier et couverture Essentiel",
+    "url": "https://wikicompta.indy.fr/fr/articles/16760305-combien-coute-la-facturation-electronique-sur-indy",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "qonto-flux-pa",
+    "slug": "qonto",
+    "categorie": "produit",
+    "nom": "Qonto — couverture des flux et e-reporting",
+    "url": "https://support-fr.qonto.com/hc/fr/articles/27885538176913-Comment-fonctionne-la-facturation-%C3%A9lectronique",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "macompta-deploiement-pa",
+    "slug": "macompta",
+    "categorie": "produit",
+    "nom": "macompta.fr — déploiement PA",
+    "url": "https://www.macompta.fr/plateforme-agreee/",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "tiime-module-reporting",
+    "slug": "tiime",
+    "categorie": "produit",
+    "nom": "Tiime — disponibilité du module e-reporting",
+    "url": "https://support.tiime.fr/fr/articles/310007-tiime-sera-t-il-pret-pour-assurer-le-e-reporting-demande-dans-le-cadre-de-la-reforme",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "dext-parrainage",
+    "slug": "dext",
+    "categorie": "partenaire",
+    "nom": "Dext — éligibilité du parrainage client",
+    "url": "https://help.dext.com/fr/articles/531120-programme-de-parrainage-dext-entreprise",
+    "date_reference": "2026-12-10"
   }
 ]

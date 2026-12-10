@@ -1,5 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
-import { envoyerMesure, syntheseParOutil, syntheseQuiz } from './mesure-client';
+import {
+  envoyerMesure,
+  syntheseParOutil,
+  syntheseParEmplacement,
+  syntheseQuiz,
+} from './mesure-client';
 
 describe('envoyerMesure', () => {
   it('envoie l’événement par sendBeacon', () => {
@@ -66,5 +71,39 @@ describe('syntheseQuiz', () => {
     ];
     expect(syntheseQuiz(totaux)).toEqual({ commences: 10, termines: 5 });
     expect(syntheseParOutil(totaux)).toEqual([{ outil: 'abby', quiz: 4, clics: 2 }]);
+  });
+});
+
+describe('attribution agrégée par emplacement', () => {
+  it('additionne les clics sans compter les lancements ou prétendre mesurer les visites', () => {
+    expect(
+      syntheseParEmplacement([
+        {
+          jour: '2026-12-10',
+          type: 'clic_editeur',
+          outil: 'dext',
+          emplacement: 'comparateur',
+          n: 2,
+        },
+        {
+          jour: '2026-12-10',
+          type: 'clic_editeur',
+          outil: 'abby',
+          emplacement: 'comparateur',
+          n: 3,
+        },
+        { jour: '2026-12-10', type: 'clic_editeur', outil: 'abby', emplacement: 'fiche', n: 1 },
+        {
+          jour: '2026-12-10',
+          type: 'comparaison_lancee',
+          outil: 'aucun',
+          emplacement: 'comparateur',
+          n: 10,
+        },
+      ]),
+    ).toEqual([
+      { emplacement: 'comparateur', clics: 5 },
+      { emplacement: 'fiche', clics: 1 },
+    ]);
   });
 });

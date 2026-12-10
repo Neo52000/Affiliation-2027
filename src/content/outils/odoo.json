@@ -9,7 +9,11 @@
   },
   "offre_gratuite": {
     "valeur": true,
-    "limites": "Odoo Online : une application gratuite et ses dépendances ; périmètre de la PA à vérifier selon configuration"
+    "limites": "Odoo Online : une application gratuite et ses dépendances ; modalités précises de désignation et des flux PA France à vérifier",
+    "couverture_pa": {
+      "offre": "Une App Gratuite",
+      "date_releve": "2026-12-10"
+    }
   },
   "plans": [
     {
@@ -69,6 +73,16 @@
     {
       "objet": "Documentation 19.0 France et e-reporting",
       "url": "https://www.odoo.com/documentation/19.0/fr/applications/finance/fiscal_localizations/france.html",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Facturation et échanges électroniques dans le produit Odoo",
+      "url": "https://www.odoo.com/fr_FR/app/invoicing",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "url": "https://www.odoo.com/fr_FR/electronic-invoicing/france",
+      "objet": "Émission et réception annoncées gratuites via la PA France ; conditions Une App Gratuite à confirmer",
       "date_releve": "2026-12-10"
     }
   ]

@@ -18,6 +18,7 @@ export const TYPES_MESURE = [
   'coach_commence',
   'coach_termine',
   'kit_telecharge',
+  'comparaison_lancee',
 ] as const;
 export type TypeMesure = (typeof TYPES_MESURE)[number];
 
@@ -50,7 +51,13 @@ export function validerEvenement(corps: unknown, outils = OUTILS_MESURE): Evenem
   const sansOutilPermis = type !== 'clic_editeur' && outil === SANS_OUTIL;
   if (typeof outil !== 'string' || !(outils.has(outil) || sansOutilPermis)) return null;
   if (
-    ['quiz_commence', 'coach_commence', 'coach_termine', 'kit_telecharge'].includes(type) &&
+    [
+      'quiz_commence',
+      'coach_commence',
+      'coach_termine',
+      'kit_telecharge',
+      'comparaison_lancee',
+    ].includes(type) &&
     outil !== SANS_OUTIL
   )
     return null;

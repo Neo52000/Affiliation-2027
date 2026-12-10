@@ -9,7 +9,19 @@
   },
   "offre_gratuite": {
     "valeur": true,
-    "limites": "Compte web sans abonnement jusqu’à 1 000 factures/mois ; vérification KYC/KYB 2 € HT ; API payante à la consommation"
+    "limites": "Compte web sans abonnement jusqu’à 1 000 factures/mois ; vérification KYC/KYB facturée 2 € HT ; API payante à la consommation",
+    "couverture_pa": {
+      "offre": "Compte web",
+      "date_releve": "2026-12-10",
+      "reception": {
+        "etat": "inclus",
+        "source": "https://www.superpdp.tech/tarifs/"
+      },
+      "emission": {
+        "etat": "inclus",
+        "source": "https://www.superpdp.tech/tarifs/"
+      }
+    }
   },
   "plans": [],
   "cible": ["indépendants", "TPE", "PME", "éditeurs de logiciels", "entreprises équipées d’un ERP"],

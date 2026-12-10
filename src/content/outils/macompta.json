@@ -9,7 +9,24 @@
   },
   "offre_gratuite": {
     "valeur": true,
-    "limites": "PA gratuite jusqu’à 20 factures/mois ; 250 avec abonnement Comptabilité ou Facturation actif"
+    "limites": "PA gratuite jusqu’à 20 factures/mois sans abonnement, 250 avec abonnement Comptabilité ou Facturation ; vérifier les conditions de la première année",
+    "couverture_pa": {
+      "offre": "PA seule",
+      "date_releve": "2026-12-10",
+      "designation": {
+        "etat": "inclus",
+        "source": "https://www.macompta.fr/plateforme-agreee/"
+      },
+      "reception": {
+        "etat": "inclus",
+        "source": "https://www.macompta.fr/plateforme-agreee/"
+      },
+      "emission": {
+        "etat": "annonce",
+        "source": "https://www.macompta.fr/plateforme-agreee/",
+        "precision": "La page de la PA indique que l’émission sera disponible prochainement."
+      }
+    }
   },
   "plans": [
     {
@@ -32,9 +49,9 @@
     "associations"
   ],
   "fonctionnalites": {
-    "emission": true,
+    "emission": null,
     "reception": true,
-    "e_reporting": true,
+    "e_reporting": null,
     "compte_pro": null,
     "compta": true,
     "devis": true,
@@ -58,7 +75,8 @@
   ],
   "points_faibles": [
     "Le module de facturation et le module comptable sont distincts",
-    "Vérifier quotas, dépassements et accès cabinet"
+    "Vérifier quotas, dépassements et accès cabinet",
+    "La page actuelle de la PA annonce encore l’émission à venir ; e-reporting à confirmer."
   ],
   "statut_test": "a_tester",
   "date_maj": "2026-12-10",
@@ -76,6 +94,16 @@
     {
       "objet": "Devis et facturation",
       "url": "https://www.macompta.fr/logiciel-devis-facturation",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Périmètre de l’offre PA seule",
+      "url": "https://www.macompta.fr/plateforme-agreee/",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "FAQ sur les conditions tarifaires de la PA",
+      "url": "https://help.macompta.fr/fr/articles/715896-reponses-a-vos-questions-sur-la-plateforme-agreee-macompta-fr",
       "date_releve": "2026-12-10"
     }
   ]

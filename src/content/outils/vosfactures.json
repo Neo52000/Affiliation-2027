@@ -9,7 +9,11 @@
   },
   "offre_gratuite": {
     "valeur": true,
-    "limites": "Micro : trois documents par mois ; accès comptable et facturation électronique inclus"
+    "limites": "Trois documents par mois, facturation électronique et accès comptable inclus ; détail des flux et désignation à confirmer",
+    "couverture_pa": {
+      "offre": "Micro",
+      "date_releve": "2026-12-10"
+    }
   },
   "plans": [
     {

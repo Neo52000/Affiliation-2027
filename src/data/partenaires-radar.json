@@ -160,5 +160,14 @@
     "condition": "Rechercher un programme adapté ; aucun partenariat affirmé.",
     "date_releve": null,
     "priorite": "recherche"
+  },
+  {
+    "slug": "dext",
+    "nom": "Dext",
+    "programme": "Parrainage client Entreprise ; affiliation éditeur non confirmée",
+    "url": "https://help.dext.com/fr/articles/531120-programme-de-parrainage-dext-entreprise",
+    "condition": "Réservé aux clients Entreprise ayant un abonnement actif. Ne pas souscrire pour obtenir une rémunération ; rechercher un programme éditeur indépendant.",
+    "date_releve": "2026-12-10",
+    "priorite": "recherche"
   }
 ]

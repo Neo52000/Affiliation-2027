@@ -9,7 +9,28 @@
   },
   "offre_gratuite": {
     "valeur": true,
-    "limites": "Facturation électronique gratuite ; accompagnement comptable distinct et payant"
+    "limites": "Facturation électronique à 0 € HT/mois, sans volume maximal annoncé ni expertise comptable imposée ; la mission comptable reste distincte",
+    "couverture_pa": {
+      "offre": "Pack facturation électronique",
+      "date_releve": "2026-12-10",
+      "designation": {
+        "etat": "inclus",
+        "source": "https://www.dougs.fr/logiciel-facturation-gratuit/",
+        "precision": "Accès à la PA dans le pack de facturation."
+      },
+      "reception": {
+        "etat": "inclus",
+        "source": "https://www.dougs.fr/logiciel-facturation-gratuit/"
+      },
+      "emission": {
+        "etat": "inclus",
+        "source": "https://www.dougs.fr/logiciel-facturation-gratuit/"
+      },
+      "e_reporting": {
+        "etat": "inclus",
+        "source": "https://www.dougs.fr/logiciel-facturation-gratuit/"
+      }
+    }
   },
   "plans": [],
   "cible": ["TPE", "PME", "indépendants", "micro-entrepreneurs"],
@@ -62,18 +83,6 @@
       "source": "https://www.dougs.fr/logiciel-facturation-gratuit/"
     },
     "app_mobile": {
-      "offre": "gratuite",
-      "source": "https://www.dougs.fr/logiciel-facturation-gratuit/"
-    },
-    "emission": {
-      "offre": "gratuite",
-      "source": "https://www.dougs.fr/logiciel-facturation-gratuit/"
-    },
-    "reception": {
-      "offre": "gratuite",
-      "source": "https://www.dougs.fr/logiciel-facturation-gratuit/"
-    },
-    "e_reporting": {
       "offre": "gratuite",
       "source": "https://www.dougs.fr/logiciel-facturation-gratuit/"
     }

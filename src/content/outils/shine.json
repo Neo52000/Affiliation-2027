@@ -9,7 +9,24 @@
   },
   "offre_gratuite": {
     "valeur": true,
-    "limites": "Free, limitée à 5 clients, sans transformation d'un devis en facture"
+    "limites": "Free, limitée à 5 clients, sans transformation d'un devis en facture",
+    "couverture_pa": {
+      "offre": "Shine Facture Free",
+      "date_releve": "2026-12-10",
+      "designation": {
+        "etat": "inclus",
+        "source": "https://www.shine.fr/blog/shine-facture-plateforme-agreee/"
+      },
+      "reception": {
+        "etat": "inclus",
+        "source": "https://help.shine.fr/shine-facture/fr/articles/13419459-comparer-les-offres-free-start-et-plus"
+      },
+      "emission": {
+        "etat": "inclus",
+        "source": "https://www.shine.fr/blog/shine-facture-plateforme-agreee/",
+        "precision": "Facturation électronique incluse dans Free, dans les limites de la formule."
+      }
+    }
   },
   "plans": [
     {
@@ -144,6 +161,11 @@
     {
       "objet": "Date d’immatriculation au registre DGFiP (Shine Solutions ApS)",
       "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Périmètre de l’offre Shine Facture Free",
+      "url": "https://www.shine.fr/blog/shine-facture-plateforme-agreee/",
       "date_releve": "2026-12-10"
     }
   ]

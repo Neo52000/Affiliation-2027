@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Comparateur from '../../components/islands/Comparateur';
+import BandeauTransparence from '../../components/BandeauTransparence.astro';
+import { faitsComparateur } from '../../lib/comparateur';
+import { pageTitle } from '../../lib/seo';
+import { SITE } from '../../config';
+const outils = (await getCollection('outils'))
+  .map((o) => faitsComparateur(o.data))
+  .sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+---
+
+<Base
+  title={pageTitle('Comparateur de logiciels de facturation électronique', SITE.name)}
+  description="Comparez 2 à 4 logiciels de facturation : plateformes agréées, offres gratuites, coût sur 12 mois, fonctions et sources éditeurs."
+>
+  <BandeauTransparence outils={outils.map((o) => o.slug)} />
+  <Breadcrumb items={[{ label: 'Outils' }, { label: 'Comparateur' }]} />
+  <p class="surtitre mt-4">Comparaison personnalisée · {outils.length} logiciels</p>
+  <h1 class="titre-page mt-3">Choisissez vos logiciels, comparez les faits</h1>
+  <p class="chapo mt-5">
+    Sélectionnez deux à quatre solutions de facturation électronique. Examinez le coût d'abonnement,
+    les services compris dans la formule gratuite et les fonctions utiles à votre entreprise, sans
+    donner vos coordonnées.
+  </p>
+  <div class="mt-8">
+    <Comparateur client:load outils={outils} />
+  </div>
+  <noscript>
+    <p class="mt-4">
+      JavaScript est nécessaire pour modifier la sélection initiale. Retrouvez toutes les fiches
+      dans le <a href="/logiciels">catalogue</a> et les{' '}
+      <a href="/comparatif">comparatifs deux à deux</a>.
+    </p>
+  </noscript>
+  <section class="mt-10" aria-labelledby="suite-comparateur">
+    <h2 class="titre-section" id="suite-comparateur">
+      Affiner votre décision
+    </h2>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+      <a href="/outils/coach" class="carte-appui block">
+        <strong>Mon diagnostic de transition</strong>
+        <span class="mt-2 block text-sm">
+          Identifiez les obligations de votre entreprise, faites votre plan de migration et estimez
+          votre budget.
+        </span>
+      </a>
+      <a href="/guides/prix-facturation-electronique" class="carte-appui block">
+        <strong>Calculer le coût réel</strong>
+        <span class="mt-2 block text-sm">
+          Abonnements, options, quotas et coûts initiaux : les éléments à faire chiffrer.
+        </span>
+      </a>
+    </div>
+    <p class="mt-4 text-sm">
+      Les données proviennent des éditeurs et du registre officiel.{' '}
+      <a href="/methode">Notre méthode</a> exclut les commissions et les notes non issues de tests.
+    </p>
+  </section>
+</Base>

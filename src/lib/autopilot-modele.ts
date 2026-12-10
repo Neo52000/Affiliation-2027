@@ -145,6 +145,7 @@ export function opportunites(
   const pistes = etat.partenaires.filter(
     (p) =>
       p.url &&
+      p.priorite !== 'recherche' &&
       (!etat.suivi[p.slug] ||
         ['a_etudier', 'a_candidater', 'refuse', 'relance'].includes(etat.suivi[p.slug]!.statut)) &&
       !liensActifs.includes(p.slug),

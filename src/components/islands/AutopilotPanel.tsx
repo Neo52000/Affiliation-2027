@@ -5,7 +5,12 @@ import {
   type EtatAutopilot,
   type StatutPartenaire,
 } from '../../lib/autopilot-modele';
-import { syntheseParOutil, syntheseQuiz, type TotalMesure } from '../../lib/mesure-client';
+import {
+  syntheseParOutil,
+  syntheseParEmplacement,
+  syntheseQuiz,
+  type TotalMesure,
+} from '../../lib/mesure-client';
 interface Props {
   jeton: string;
   mesure: TotalMesure[] | 'indisponible' | null;
@@ -454,9 +459,30 @@ export default function AutopilotPanel({ jeton, mesure, actifs }: Props) {
                     Coach : {count('coach_commence')} commencés, {count('coach_termine')} terminés.
                   </li>
                   <li>Plans téléchargés : {count('kit_telecharge')}.</li>
+                  <li>Comparaisons personnalisées lancées : {count('comparaison_lancee')}.</li>
                 </ul>
               ) : (
                 <p class="text-sm">Mesure indisponible.</p>
+              )}
+              {Array.isArray(mesure) && (
+                <div class="mt-4">
+                  <h4 class="font-bold">Clics éditeur par emplacement</h4>
+                  {syntheseParEmplacement(mesure).length ? (
+                    <ul class="liste-filets text-sm mt-2">
+                      {syntheseParEmplacement(mesure).map((l) => (
+                        <li key={l.emplacement}>
+                          {l.emplacement} : {l.clics} clic(s).
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p class="text-sm mt-2">Aucun clic éditeur enregistré dans cette fenêtre.</p>
+                  )}
+                  <p class="text-xs text-ink-soft mt-2">
+                    Événements agrégés, pas des visiteurs uniques, des ventes ou un taux de
+                    conversion.
+                  </p>
+                </div>
               )}
               <p class="mt-4 text-sm">
                 Priorités : impressions élevées et CTR faible si GSC reliée, relecture des sources,
