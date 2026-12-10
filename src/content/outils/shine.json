@@ -4,7 +4,7 @@
   "url_officielle": "https://www.shine.fr/",
   "est_plateforme_agreee": {
     "valeur": true,
-    "date_immatriculation": null,
+    "date_immatriculation": "2026-05-21",
     "source": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees"
   },
   "offre_gratuite": {
@@ -63,7 +63,11 @@
       "url_source": "https://www.shine.fr/tarifs/"
     }
   ],
-  "cible": ["indépendants", "freelances", "TPE"],
+  "cible": [
+    "indépendants",
+    "freelances",
+    "TPE"
+  ],
   "fonctionnalites": {
     "emission": true,
     "reception": true,
@@ -94,7 +98,7 @@
     "Relances automatiques et factures récurrentes : à partir de l'offre Plus"
   ],
   "statut_test": "a_tester",
-  "date_maj": "2026-10-23",
+  "date_maj": "2026-12-10",
   "sources": [
     {
       "objet": "Présence au registre DGFiP des plateformes agréées (entrée Shine)",
@@ -140,6 +144,11 @@
       "objet": "Fonctionnalités selon l'éditeur, extrait indexé (page non consultée directement)",
       "url": "https://www.shine.fr/comptabilite/",
       "date_releve": "2026-10-23"
+    },
+    {
+      "objet": "Date d’immatriculation au registre DGFiP (Shine Solutions ApS)",
+      "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "date_releve": "2026-12-10"
     }
   ]
 }

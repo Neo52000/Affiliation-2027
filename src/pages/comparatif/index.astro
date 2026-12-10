@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { toutesLesPaires, urlComparatif } from '../../lib/comparatifs';
+import { pageTitle } from '../../lib/seo';
+import { SITE } from '../../config';
+const outils=new Map((await getCollection('outils')).map(o=>[o.data.slug,o.data.nom]));
+const paires=toutesLesPaires();
+---
+<Base title={pageTitle('Comparatifs de facturation électronique',SITE.name)} description="Comparatifs indépendants de plateformes agréées : comparez les fonctionnalités, tarifs relevés et publics cibles, sans classement sponsorisé.">
+<Breadcrumb items={[{label:'Comparatifs'}]}/>
+<p class="surtitre mt-4">Choisir</p><h1 class="titre-page mt-3">Comparatifs de logiciels, deux à deux</h1>
+<p class="chapo mt-5">{paires.length} comparatifs sélectionnés, avec les fonctions documentées et les tarifs relevés. Un tarif d’entrée ne garantit pas l’inclusion de toutes les options.</p>
+<p class="mt-4"><a href="/logiciels">Tous les logiciels</a> · <a href="/outils/quiz">Trouver mon logiciel</a></p>
+<ul class="liste-filets mt-8 grid gap-x-8 sm:grid-cols-2">{paires.map(([a,b])=><li><a href={urlComparatif(a,b)}>{outils.get(a)} ou {outils.get(b)} ?</a></li>)}</ul>
+</Base>

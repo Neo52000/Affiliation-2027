@@ -1,5 +1,5 @@
 {
-  "date_maj": "2026-10-09",
+  "date_maj": "2026-12-10",
   "liens": {
     "abby": {
       "url": null,
@@ -36,6 +36,78 @@
       "reseau": null,
       "actif": false,
       "maj": "2026-10-09"
+    },
+    "axonaut": {
+      "url": null,
+      "reseau": null,
+      "actif": false,
+      "maj": "2026-12-10"
+    },
+    "dougs": {
+      "url": null,
+      "reseau": null,
+      "actif": false,
+      "maj": "2026-12-10"
+    },
+    "sellsy": {
+      "url": null,
+      "reseau": null,
+      "actif": false,
+      "maj": "2026-12-10"
+    },
+    "odoo": {
+      "url": null,
+      "reseau": null,
+      "actif": false,
+      "maj": "2026-12-10"
+    },
+    "macompta": {
+      "url": null,
+      "reseau": null,
+      "actif": false,
+      "maj": "2026-12-10"
+    },
+    "kolecto": {
+      "url": null,
+      "reseau": null,
+      "actif": false,
+      "maj": "2026-12-10"
+    },
+    "super-pdp": {
+      "url": null,
+      "reseau": null,
+      "actif": false,
+      "maj": "2026-12-10"
+    },
+    "b2brouter": {
+      "url": null,
+      "reseau": null,
+      "actif": false,
+      "maj": "2026-12-10"
+    },
+    "vosfactures": {
+      "url": null,
+      "reseau": null,
+      "actif": false,
+      "maj": "2026-12-10"
+    },
+    "sage": {
+      "url": null,
+      "reseau": null,
+      "actif": false,
+      "maj": "2026-12-10"
+    },
+    "cegid": {
+      "url": null,
+      "reseau": null,
+      "actif": false,
+      "maj": "2026-12-10"
+    },
+    "jefacture": {
+      "url": null,
+      "reseau": null,
+      "actif": false,
+      "maj": "2026-12-10"
     }
   }
 }

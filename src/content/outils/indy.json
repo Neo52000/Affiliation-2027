@@ -4,14 +4,34 @@
   "url_officielle": "https://www.indy.fr/",
   "est_plateforme_agreee": {
     "valeur": true,
-    "date_immatriculation": null,
+    "date_immatriculation": "2026-01-09",
     "source": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees"
   },
   "offre_gratuite": {
     "valeur": true,
-    "limites": null
+    "limites": "Essentiel : facturation, devis et compte professionnel ; fonctions comptables avancées selon abonnement"
   },
   "plans": [
+    {
+      "nom": "Plus (annuel)",
+      "montant": 108,
+      "devise": "EUR",
+      "base": "HT",
+      "periodicite": "an",
+      "engagement": "Paiement annuel",
+      "date_releve": "2026-12-10",
+      "url_source": "https://www.indy.fr/prix/"
+    },
+    {
+      "nom": "Plus (mensuel)",
+      "montant": 12,
+      "devise": "EUR",
+      "base": "HT",
+      "periodicite": "mois",
+      "engagement": "Paiement mensuel",
+      "date_releve": "2026-12-10",
+      "url_source": "https://www.indy.fr/prix/"
+    },
     {
       "nom": "Premium micro-entreprise",
       "montant": 180,
@@ -43,7 +63,9 @@
       "url_source": "https://www.indy.fr/prix/"
     }
   ],
-  "cible": ["indépendants"],
+  "cible": [
+    "indépendants"
+  ],
   "fonctionnalites": {
     "emission": true,
     "reception": true,
@@ -79,7 +101,7 @@
     }
   },
   "statut_test": "a_tester",
-  "date_maj": "2026-10-23",
+  "date_maj": "2026-12-10",
   "sources": [
     {
       "objet": "Présence au registre DGFiP des plateformes agréées (entrée INDY)",
@@ -115,6 +137,16 @@
       "objet": "Fonctionnalités selon l'éditeur, extrait indexé (page non consultée directement)",
       "url": "https://www.indy.fr/logiciel-comptabilite/",
       "date_releve": "2026-10-23"
+    },
+    {
+      "objet": "Date d’immatriculation au registre DGFiP (INDY)",
+      "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Tarif Plus et formule Essentiel",
+      "url": "https://www.indy.fr/prix/",
+      "date_releve": "2026-12-10"
     }
   ]
 }

@@ -1,0 +1,81 @@
+{
+  "nom": "Sellsy",
+  "slug": "sellsy",
+  "url_officielle": "https://go.sellsy.com/",
+  "est_plateforme_agreee": {
+    "valeur": true,
+    "date_immatriculation": "2025-12-24",
+    "source": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees"
+  },
+  "offre_gratuite": null,
+  "plans": [
+    {
+      "nom": "Facturation Standard (2 licences minimum, hors promotion)",
+      "montant": 94,
+      "devise": "EUR",
+      "base": "HT",
+      "periodicite": "mois",
+      "engagement": "47 € HT par utilisateur, 2 licences minimum, engagement 12 mois",
+      "date_releve": "2026-12-10",
+      "url_source": "https://go.sellsy.com/offres"
+    }
+  ],
+  "cible": [
+    "TPE",
+    "PME",
+    "équipes commerciales"
+  ],
+  "fonctionnalites": {
+    "emission": true,
+    "reception": true,
+    "e_reporting": true,
+    "compte_pro": null,
+    "compta": null,
+    "devis": true,
+    "acomptes": null,
+    "app_mobile": null,
+    "export_comptable": null,
+    "lien_expert_comptable": true
+  },
+  "notes": {
+    "conformite": null,
+    "prix": null,
+    "simplicite": null,
+    "fonctionnalites_metier": null,
+    "support": null,
+    "perennite": null,
+    "finale": null
+  },
+  "points_forts": [
+    "Gestion commerciale, catalogue, suivi client, achats, relances et pré-comptabilité",
+    "Accès expert-comptable et gestion des devis"
+  ],
+  "points_faibles": [
+    "Deux licences payantes minimum ; prix par licence distinct du coût total",
+    "Modules complémentaires et accompagnement susceptibles d’augmenter le budget"
+  ],
+  "statut_test": "a_tester",
+  "date_maj": "2026-12-10",
+  "sources": [
+    {
+      "objet": "Immatriculation définitive DGFiP : TeamSystem Sellsy",
+      "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Tarifs Facturation Standard hors promotion",
+      "url": "https://go.sellsy.com/offres",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Fonctions de gestion",
+      "url": "https://go.sellsy.com/produits/facturation-gestion",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Deux licences minimum",
+      "url": "https://go.sellsy.com/informations-legales/conditions-generales",
+      "date_releve": "2026-12-10"
+    }
+  ]
+}

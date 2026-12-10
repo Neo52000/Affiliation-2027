@@ -1,0 +1,87 @@
+{
+  "nom": "Sage Active",
+  "slug": "sage",
+  "url_officielle": "https://www.sage.com/fr-fr/produits/sage-active/",
+  "est_plateforme_agreee": {
+    "valeur": true,
+    "date_immatriculation": "2025-12-22",
+    "source": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees"
+  },
+  "offre_gratuite": null,
+  "plans": [
+    {
+      "nom": "Starter",
+      "montant": null,
+      "devise": "EUR",
+      "base": "HT",
+      "periodicite": "mois",
+      "engagement": null,
+      "date_releve": null,
+      "url_source": "https://www.sage.com/fr-fr/produits/sage-active/"
+    },
+    {
+      "nom": "Essentials",
+      "montant": null,
+      "devise": "EUR",
+      "base": "HT",
+      "periodicite": "mois",
+      "engagement": null,
+      "date_releve": null,
+      "url_source": "https://www.sage.com/fr-fr/produits/sage-active/"
+    }
+  ],
+  "cible": [
+    "TPE",
+    "PME",
+    "artisans",
+    "commerçants"
+  ],
+  "fonctionnalites": {
+    "emission": true,
+    "reception": true,
+    "e_reporting": true,
+    "compte_pro": null,
+    "compta": true,
+    "devis": true,
+    "acomptes": null,
+    "app_mobile": null,
+    "export_comptable": null,
+    "lien_expert_comptable": null
+  },
+  "notes": {
+    "conformite": null,
+    "prix": null,
+    "simplicite": null,
+    "fonctionnalites_metier": null,
+    "support": null,
+    "perennite": null,
+    "finale": null
+  },
+  "points_forts": [
+    "Plateforme Sage intégrée à Sage Active, pour petites entreprises",
+    "Volumes annoncés : 300 factures/mois Starter et 500 Essentials"
+  ],
+  "points_faibles": [
+    "Dépassements facturés à la consommation",
+    "Prix et options à confirmer ; distinct de Sage Holding France, entrée en attente"
+  ],
+  "statut_test": "a_tester",
+  "date_maj": "2026-12-10",
+  "sources": [
+    {
+      "objet": "Immatriculation définitive DGFiP : SAGE",
+      "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Produit Sage Active et intégration",
+      "url": "https://www.sage.com/fr-fr/produits/sage-active/",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Plafonds PA",
+      "url": "https://www.sage.com/fr-fr/dematerialisation/facture-electronique/",
+      "date_releve": "2026-12-10"
+    }
+  ]
+}

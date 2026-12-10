@@ -4,7 +4,7 @@
   "url_officielle": "https://qonto.com/fr",
   "est_plateforme_agreee": {
     "valeur": true,
-    "date_immatriculation": null,
+    "date_immatriculation": "2025-12-18",
     "source": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees"
   },
   "offre_gratuite": {
@@ -43,7 +43,10 @@
       "url_source": "https://qonto.com/fr/pricing"
     }
   ],
-  "cible": ["PME", "indépendants"],
+  "cible": [
+    "PME",
+    "indépendants"
+  ],
   "fonctionnalites": {
     "emission": true,
     "reception": true,
@@ -88,7 +91,7 @@
     }
   },
   "statut_test": "a_tester",
-  "date_maj": "2026-10-23",
+  "date_maj": "2026-12-10",
   "sources": [
     {
       "objet": "Présence au registre DGFiP des plateformes agréées",
@@ -139,6 +142,11 @@
       "objet": "Fonctionnalités selon l'éditeur, extrait indexé (page non consultée directement)",
       "url": "https://qonto.com/fr/accounting",
       "date_releve": "2026-10-23"
+    },
+    {
+      "objet": "Date d’immatriculation au registre DGFiP (QONTO)",
+      "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "date_releve": "2026-12-10"
     }
   ]
 }

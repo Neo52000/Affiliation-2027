@@ -1,0 +1,76 @@
+{
+  "nom": "Cegid / EBP",
+  "slug": "cegid",
+  "url_officielle": "https://www.cegid.com/fr/facture-electronique-obligatoire/pdp/",
+  "est_plateforme_agreee": {
+    "valeur": true,
+    "date_immatriculation": "2025-12-18",
+    "source": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees"
+  },
+  "offre_gratuite": null,
+  "plans": [
+    {
+      "nom": "Abonnement Cegid ou EBP requis",
+      "montant": null,
+      "devise": "EUR",
+      "base": "HT",
+      "periodicite": "mois",
+      "engagement": null,
+      "date_releve": null,
+      "url_source": "https://www.cegid.com/fr/landing-page-marketo/cegid-pdp-preinscription/"
+    }
+  ],
+  "cible": [
+    "TPE",
+    "PME",
+    "clients Cegid et EBP"
+  ],
+  "fonctionnalites": {
+    "emission": true,
+    "reception": true,
+    "e_reporting": true,
+    "compte_pro": null,
+    "compta": null,
+    "devis": null,
+    "acomptes": null,
+    "app_mobile": null,
+    "export_comptable": null,
+    "lien_expert_comptable": null
+  },
+  "notes": {
+    "conformite": null,
+    "prix": null,
+    "simplicite": null,
+    "fonctionnalites_metier": null,
+    "support": null,
+    "perennite": null,
+    "finale": null
+  },
+  "points_forts": [
+    "PA intégrée dans les solutions Cegid et EBP",
+    "Transmission automatisée selon version, notamment EBP Plus"
+  ],
+  "points_faibles": [
+    "Accès réservé aux clients Cegid et EBP selon l’éditeur",
+    "Pour les autres versions la PA est incluse mais la transmission reste non automatisée ; vérifier logiciel et prix"
+  ],
+  "statut_test": "a_tester",
+  "date_maj": "2026-12-10",
+  "sources": [
+    {
+      "objet": "Immatriculation définitive DGFiP : CEGID",
+      "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Conditions d’accès et versions",
+      "url": "https://www.cegid.com/fr/landing-page-marketo/cegid-pdp-preinscription/",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Plateforme Cegid",
+      "url": "https://www.cegid.com/fr/facture-electronique-obligatoire/pdp/",
+      "date_releve": "2026-12-10"
+    }
+  ]
+}

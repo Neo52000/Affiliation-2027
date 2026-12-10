@@ -12,7 +12,7 @@ import { FAMILLE_LABELS } from '../../lib/familles';
 import { formatDateFr } from '../../lib/dates';
 import { insecables } from '../../lib/presentation';
 import { jsonLdSur, metierDescription, metierTitle } from '../../lib/seo';
-import { paireOrdonnee, urlComparatif } from '../../lib/comparatifs';
+import { estComparatifPublie, paireOrdonnee, urlComparatif } from '../../lib/comparatifs';
 import { SITE } from '../../config';
 import echeances from '../../data/echeances.json';
 
@@ -59,7 +59,7 @@ if (!reception || !emissionTpe || !emissionGe) {
 // Comparaisons deux à deux des outils recommandés : les 15 pages /comparatif/
 // existaient sans qu'aucun lien du site n'y mène.
 const paires = recommandes.flatMap((a, i) =>
-  recommandes.slice(i + 1).map((b) => {
+  recommandes.slice(i + 1).filter(b=>estComparatifPublie(a.outil.data.slug,b.outil.data.slug)).map((b) => {
     const [sx] = paireOrdonnee(a.outil.data.slug, b.outil.data.slug);
     const [x, y] =
       sx === a.outil.data.slug ? [a.outil.data, b.outil.data] : [b.outil.data, a.outil.data];

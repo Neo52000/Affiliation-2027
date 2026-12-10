@@ -1,0 +1,85 @@
+{
+  "nom": "B2Brouter",
+  "slug": "b2brouter",
+  "url_officielle": "https://www.b2brouter.net/fr",
+  "est_plateforme_agreee": {
+    "valeur": true,
+    "date_immatriculation": "2025-12-12",
+    "source": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees"
+  },
+  "offre_gratuite": {
+    "valeur": true,
+    "limites": "Basic : 24 transactions/an, 1 utilisateur, 10 contacts ; sans désignation comme PA ni e-reporting France"
+  },
+  "plans": [
+    {
+      "nom": "Offre conforme France (à partir de)",
+      "montant": 9,
+      "devise": "EUR",
+      "base": "HT",
+      "periodicite": "mois",
+      "engagement": "Prix d’entrée annoncé ; engagement, quotas et options à confirmer",
+      "date_releve": "2026-12-10",
+      "url_source": "https://www.b2brouter.net/fr/facturation-electronique-gratuite/"
+    }
+  ],
+  "cible": [
+    "indépendants",
+    "TPE",
+    "PME",
+    "entreprises à l’international"
+  ],
+  "fonctionnalites": {
+    "emission": true,
+    "reception": true,
+    "e_reporting": true,
+    "compte_pro": null,
+    "compta": null,
+    "devis": null,
+    "acomptes": null,
+    "app_mobile": null,
+    "export_comptable": null,
+    "lien_expert_comptable": null
+  },
+  "notes": {
+    "conformite": null,
+    "prix": null,
+    "simplicite": null,
+    "fonctionnalites_metier": null,
+    "support": null,
+    "perennite": null,
+    "finale": null
+  },
+  "points_forts": [
+    "Factures structurées et intégrations ERP pour échanges internationaux",
+    "L’éditeur distingue Basic des offres permettant la désignation de PA en France"
+  ],
+  "points_faibles": [
+    "L’offre gratuite Basic ne suffit pas aux obligations françaises de la réforme",
+    "Confirmer quotas et prix de l’offre conforme"
+  ],
+  "statut_test": "a_tester",
+  "date_maj": "2026-12-10",
+  "sources": [
+    {
+      "objet": "Immatriculation définitive DGFiP : B2BRouter",
+      "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Offre Basic et offre conforme France",
+      "url": "https://www.b2brouter.net/fr/facturation-electronique-gratuite/",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Plans",
+      "url": "https://www.b2brouter.net/fr/tarifs/",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Programme direct",
+      "url": "https://www.b2brouter.net/fr/programme-affiliates/",
+      "date_releve": "2026-12-10"
+    }
+  ]
+}

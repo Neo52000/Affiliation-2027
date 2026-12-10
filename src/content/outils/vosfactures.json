@@ -1,0 +1,85 @@
+{
+  "nom": "VosFactures",
+  "slug": "vosfactures",
+  "url_officielle": "https://vosfactures.fr/",
+  "est_plateforme_agreee": {
+    "valeur": true,
+    "date_immatriculation": "2026-04-15",
+    "source": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees"
+  },
+  "offre_gratuite": {
+    "valeur": true,
+    "limites": "Micro : trois documents par mois ; accès comptable et facturation électronique inclus"
+  },
+  "plans": [
+    {
+      "nom": "Basique",
+      "montant": 5,
+      "devise": "EUR",
+      "base": "HT",
+      "periodicite": "mois",
+      "engagement": "Documents illimités selon le tarif affiché",
+      "date_releve": "2026-12-10",
+      "url_source": "https://vosfactures.fr/tarifs"
+    },
+    {
+      "nom": "Standard",
+      "montant": 15,
+      "devise": "EUR",
+      "base": "HT",
+      "periodicite": "mois",
+      "engagement": null,
+      "date_releve": "2026-12-10",
+      "url_source": "https://vosfactures.fr/tarifs"
+    }
+  ],
+  "cible": [
+    "indépendants",
+    "micro-entrepreneurs",
+    "TPE",
+    "PME"
+  ],
+  "fonctionnalites": {
+    "emission": true,
+    "reception": true,
+    "e_reporting": true,
+    "compte_pro": null,
+    "compta": null,
+    "devis": null,
+    "acomptes": null,
+    "app_mobile": null,
+    "export_comptable": null,
+    "lien_expert_comptable": true
+  },
+  "notes": {
+    "conformite": null,
+    "prix": null,
+    "simplicite": null,
+    "fonctionnalites_metier": null,
+    "support": null,
+    "perennite": null,
+    "finale": null
+  },
+  "points_forts": [
+    "Catalogue, contacts, suivi des règlements et relances",
+    "Offres Basique et Standard à documents illimités selon l’éditeur"
+  ],
+  "points_faibles": [
+    "Formule Micro limitée à trois documents mensuels",
+    "Confirmer les fonctions avancées et modalités de paiement"
+  ],
+  "statut_test": "a_tester",
+  "date_maj": "2026-12-10",
+  "sources": [
+    {
+      "objet": "Immatriculation définitive DGFiP : VosFactures",
+      "url": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
+      "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Tarifs, quotas, accès comptable et facturation électronique",
+      "url": "https://vosfactures.fr/tarifs",
+      "date_releve": "2026-12-10"
+    }
+  ]
+}
