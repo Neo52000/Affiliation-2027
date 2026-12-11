@@ -33,10 +33,10 @@ const outils = outilsColl.map((o) => faitsQuiz(o.data));
   <h1 class="titre-page mt-3">Quel logiciel de facturation électronique pour vous&nbsp;?</h1>
   <p class="chapo mt-5">
     Répondez à {QUIZ_FORMAT} sur votre activité et vos fonctions indispensables&nbsp;: le quiz
-    recommande un logiciel, propose deux alternatives et indique ce qui reste à confirmer.
+    identifie les solutions adaptées et les points qui restent à confirmer.
   </p>
 
-  <div class="layout-article mt-10">
+  <div class="layout-article mt-6">
     <div class="max-w-2xl">
       <Quiz client:load metiers={metiers} outils={outils} recosParMetier={recosParMetier} />
     </div>

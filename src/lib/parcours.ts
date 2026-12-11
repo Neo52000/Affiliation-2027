@@ -1,6 +1,60 @@
 /** Only these editorial actions are measured. No arbitrary referrer, URL, UTM,
  * form input, session ID or user-provided string enters the event. */
 export const PARCOURS = {
+  'accueil-quiz': {
+    origine: 'Accueil',
+    action: 'Ouvrir le quiz',
+    href: '/outils/quiz',
+    libelle: 'Trouver mon logiciel',
+  },
+  'accueil-comparateur': {
+    origine: 'Accueil',
+    action: 'Ouvrir le comparateur',
+    href: '/outils/comparateur',
+    libelle: 'Comparer les logiciels',
+  },
+  'accueil-recherche-metier': {
+    origine: 'Accueil',
+    action: 'Ouvrir une fiche depuis la recherche métier',
+    href: '/#acces-familles',
+    libelle: 'Trouver son métier',
+  },
+  'catalogue-comparateur': {
+    origine: 'Catalogue',
+    action: 'Ouvrir le comparateur avec une sélection',
+    href: '/outils/comparateur',
+    libelle: 'Comparer ma sélection',
+  },
+  'fiche-metier-quiz': {
+    origine: 'Fiches métier',
+    action: 'Ouvrir le quiz prérempli',
+    href: '/outils/quiz',
+    libelle: 'Affiner selon mon profil',
+  },
+  'fiche-metier-comparateur': {
+    origine: 'Fiches métier',
+    action: 'Comparer les solutions éditoriales',
+    href: '/outils/comparateur',
+    libelle: 'Comparer ces logiciels',
+  },
+  'fiche-logiciel-comparateur': {
+    origine: 'Fiches logiciel',
+    action: 'Comparer depuis la synthèse',
+    href: '/outils/comparateur',
+    libelle: "Comparer avec d'autres logiciels",
+  },
+  'quiz-comparateur': {
+    origine: 'Résultat du quiz',
+    action: 'Comparer les solutions retenues',
+    href: '/outils/comparateur',
+    libelle: 'Comparer les solutions retenues',
+  },
+  'coach-comparateur': {
+    origine: 'Résultat du diagnostic',
+    action: 'Comparer les solutions retenues',
+    href: '/outils/comparateur',
+    libelle: 'Comparer les solutions retenues',
+  },
   'accueil-flux': {
     origine: 'Accueil',
     action: 'Simuler mes flux',

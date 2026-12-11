@@ -15,49 +15,84 @@ const gratuits = offresGratuites(catalogue);
   statut de PA du logiciel ne prouve pas que sa formule gratuite couvre tous les flux.
 </p>
 <div
-  class="table-scroll mt-4"
+  class="comparaison-gratuit mt-4"
   role="region"
   aria-label="Périmètre des offres gratuites"
   tabindex="0"
 >
-  <table class="w-full min-w-[42rem] text-sm">
-    <thead>
-      <tr>
-        <th scope="col">Offre et limites</th>
-        {CRITERES_GRATUITS.map(({ nom }) => (
-          <th scope="col">{nom}</th>
-        ))}
-      </tr>
-    </thead>
-    <tbody>
-      {gratuits.map((o) => {
-        const c = o.offre_gratuite?.couverture_pa;
-        return (
-          <tr>
-            <th scope="row" class="min-w-44 align-top text-left font-normal">
-              <a class="font-bold" href={`/logiciels/${o.slug}`}>
-                {o.nom}
-              </a>
-              {c && <span class="block">{c.offre}</span>}
-              <span class="mt-1 block text-xs">
-                {o.offre_gratuite?.limites ?? 'Limites à confirmer'}
-              </span>
-              {c && (
-                <span class="mt-1 block text-xs text-ink-soft">
-                  Relevé du {formatDateFr(c.date_releve)}
-                </span>
-              )}
-            </th>
-            {CRITERES_GRATUITS.map(({ cle }) => (
-              <td class="min-w-28 align-top">
-                <PreuveGratuite outil={o} critere={cle} />
-              </td>
+  <div class="comparaison-gratuit-cartes">
+    {gratuits.map((o) => {
+      const c = o.offre_gratuite?.couverture_pa;
+      return (
+        <article class="surface-v4 p-4">
+          <h3 class="text-lg">
+            <a href={`/logiciels/${o.slug}`}>{o.nom}</a>
+          </h3>
+          {c && <p class="mt-1 text-sm font-semibold">{c.offre}</p>}
+          <p class="mt-2 text-sm text-ink-soft">
+            {o.offre_gratuite?.limites ?? 'Limites à confirmer'}
+          </p>
+          <dl class="mt-3">
+            {CRITERES_GRATUITS.map(({ cle, nom }) => (
+              <div class="border-t border-border py-2 text-sm">
+                <dt class="font-semibold">{nom}</dt>
+                <dd class="mt-1">
+                  <PreuveGratuite outil={o} critere={cle} />
+                </dd>
+              </div>
             ))}
-          </tr>
-        );
-      })}
-    </tbody>
-  </table>
+          </dl>
+          {c && <p class="mt-2 text-xs text-ink-soft">Relevé du {formatDateFr(c.date_releve)}</p>}
+        </article>
+      );
+    })}
+  </div>
+  <div class="comparaison-gratuit-table table-scroll">
+    <table class="w-full comparaison-matrice comparaison-gratuit-matrice text-sm">
+      <colgroup>
+        <col class="comparaison-critere" />
+        {CRITERES_GRATUITS.map(() => (
+          <col />
+        ))}
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">Offre et limites</th>
+          {CRITERES_GRATUITS.map(({ nom }) => (
+            <th scope="col">{nom}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {gratuits.map((o) => {
+          const c = o.offre_gratuite?.couverture_pa;
+          return (
+            <tr>
+              <th scope="row" class="designation align-top text-left font-normal">
+                <a class="font-bold" href={`/logiciels/${o.slug}`}>
+                  {o.nom}
+                </a>
+                {c && <span class="block">{c.offre}</span>}
+                <span class="mt-1 block text-xs">
+                  {o.offre_gratuite?.limites ?? 'Limites à confirmer'}
+                </span>
+                {c && (
+                  <span class="mt-1 block text-xs text-ink-soft">
+                    Relevé du {formatDateFr(c.date_releve)}
+                  </span>
+                )}
+              </th>
+              {CRITERES_GRATUITS.map(({ cle }) => (
+                <td class="align-top">
+                  <PreuveGratuite outil={o} critere={cle} />
+                </td>
+              ))}
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
 </div>
 <ul class="mt-3 text-sm">
   <li>

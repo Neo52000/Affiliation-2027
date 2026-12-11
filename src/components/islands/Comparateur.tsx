@@ -6,7 +6,7 @@ import {
   lienComparateur,
   type FaitsComparateur,
 } from '../../lib/comparateur';
-import { CRITERES_GRATUITS } from '../../lib/gratuite';
+import { CRITERES_GRATUITS, etatGratuit, LIBELLES_GRATUITS } from '../../lib/gratuite';
 import { formatDateFr } from '../../lib/dates';
 import { envoyerMesure } from '../../lib/mesure-client';
 import { libelleStatutTest } from '../../lib/statut-test';
@@ -75,7 +75,7 @@ export default function Comparateur({ outils }: { outils: FaitsComparateur[] }) 
         {label}
       </th>
       {retenus.map((o) => (
-        <td class="min-w-36 p-3 align-top" key={o.slug}>
+        <td class="p-3 align-top" key={o.slug}>
           {render(o)}
         </td>
       ))}
@@ -84,10 +84,10 @@ export default function Comparateur({ outils }: { outils: FaitsComparateur[] }) 
 
   return (
     <div>
-      <form class="js-seul rounded-lg border border-border p-5" onSubmit={valider}>
+      <form class="js-seul surface-v4 p-4" onSubmit={valider}>
         <fieldset>
           <legend class="font-bold text-lg">Votre sélection (2 à 4 solutions)</legend>
-          <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          <div class="comparaison-choix mt-3">
             {Array.from({ length: 4 }, (_, i) => (
               <div key={i}>
                 <label for={`choix-comparateur-${i}`} class="block text-sm">
@@ -129,17 +129,100 @@ export default function Comparateur({ outils }: { outils: FaitsComparateur[] }) 
           </p>
         )}
       </form>
-      <p class="mt-5 text-sm text-ink-soft" aria-live="polite">
-        {retenus.length} logiciels comparés : {retenus.map((o) => o.nom).join(', ')}. Sur mobile,
-        faites défiler le tableau horizontalement.
+      <section aria-labelledby="comparaison-apercu" class="mt-6">
+        <h2 id="comparaison-apercu" class="titre-section">
+          Les différences essentielles
+        </h2>
+        <p class="mt-2 text-sm text-ink-soft" aria-live="polite">
+          {retenus.length} logiciels comparés&nbsp;: {retenus.map((o) => o.nom).join(', ')}.{' '}
+          <a href="#comparaison-details">Accéder au tableau détaillé</a>.
+        </p>
+        <div class={`comparaison-apercus comparaison-${retenus.length} mt-4`}>
+          {retenus.map((o) => (
+            <article class="surface-v4 comparaison-apercu" key={o.slug}>
+              <h3 class="text-lg">
+                <a href={`/logiciels/${o.slug}`}>{o.nom}</a>
+              </h3>
+              <p class="text-xs text-ink-soft">{libelleStatutTest(o.statut_test)}</p>
+              <p class="mt-3">
+                <span
+                  class={`etat-puce ${o.est_plateforme_agreee.valeur ? 'etat-inclus' : 'etat-inconnu'}`}
+                >
+                  {o.est_plateforme_agreee.valeur ? '✓ PA définitive' : 'Pas PA en propre'}
+                </span>
+              </p>
+              <div class="catalogue-prix mt-3">
+                <p class="text-xs text-ink-soft">Abonnement sur 12 mois</p>
+                {o.prix ? (
+                  <>
+                    <p class="catalogue-montant">
+                      {fmt.format(o.prix.montant)} <small>{o.prix.base}</small>
+                    </p>
+                    <p class="text-xs">{o.prix.nom}</p>
+                    {o.prix.source && o.prix.date && (
+                      <a class="text-xs" href={o.prix.source} rel="noopener">
+                        Tarif du {formatDateFr(o.prix.date)}
+                      </a>
+                    )}
+                  </>
+                ) : (
+                  <p class="font-semibold mt-1">Tarif non relevé</p>
+                )}
+              </div>
+              <p class="text-sm font-semibold mt-3">
+                {o.offre_gratuite?.valeur === true
+                  ? 'Gratuité avec conditions'
+                  : o.offre_gratuite?.valeur === false
+                    ? 'Pas d’offre gratuite'
+                    : 'Gratuité à confirmer'}
+              </p>
+              {o.offre_gratuite?.valeur === true && (
+                <dl class="comparaison-perimetre mt-2">
+                  {CRITERES_GRATUITS.map(({ cle, nom }) => {
+                    const etat = etatGratuit(o, cle);
+                    return (
+                      <div key={cle}>
+                        <dt>{nom}</dt>
+                        <dd>
+                          <span class={`etat-puce etat-${etat}`}>{LIBELLES_GRATUITS[etat]}</span>
+                        </dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+              )}
+              <p class="mt-3 text-xs text-ink-soft">
+                {o.offre_gratuite?.limites ?? 'Voir le périmètre et les preuves dans le tableau.'}
+              </p>
+              <a class="btn-ghost text-sm mt-auto" href={`/logiciels/${o.slug}`}>
+                Fiche complète <span aria-hidden="true">→</span>
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+      <h2 class="titre-section mt-6" id="comparaison-details">
+        Comparaison détaillée
+      </h2>
+      <p class="mt-2 text-sm text-ink-soft">
+        Toutes les fonctions et les limites, avec leurs sources. Sur écran étroit, faites défiler le
+        tableau horizontalement.
       </p>
       <div
-        class="table-scroll mt-3"
+        class="table-scroll comparaison-scroll mt-3"
         tabindex={0}
         role="region"
         aria-label="Comparaison des logiciels sélectionnés"
       >
-        <table class="table-chiffres w-full min-w-[34rem] border-collapse text-sm">
+        <table
+          class={`table-chiffres comparaison-matrice comparaison-table-${retenus.length} w-full border-collapse text-sm`}
+        >
+          <colgroup>
+            <col class="comparaison-critere" />
+            {retenus.map((o) => (
+              <col key={o.slug} />
+            ))}
+          </colgroup>
           <thead>
             <tr>
               <th scope="col" class="designation p-3 text-left">
@@ -148,7 +231,7 @@ export default function Comparateur({ outils }: { outils: FaitsComparateur[] }) 
               {retenus.map((o) => {
                 const lien = affiliateLink(o.slug, o.url_officielle);
                 return (
-                  <th scope="col" class="min-w-36 p-3 text-left" key={o.slug}>
+                  <th scope="col" class="p-3 text-left" key={o.slug}>
                     <a href={`/logiciels/${o.slug}`}>{o.nom}</a>
                     <span class="block text-xs font-normal text-ink-soft">
                       {libelleStatutTest(o.statut_test)}
@@ -173,7 +256,7 @@ export default function Comparateur({ outils }: { outils: FaitsComparateur[] }) 
             {ligne('Profils visés', (o) => o.cible.join(', '))}
             {ligne('Immatriculation PA', (o) => (
               <a href={o.est_plateforme_agreee.source ?? '/plateformes-agreees'} rel="noopener">
-                {o.est_plateforme_agreee.valeur ? 'Définitive (registre)' : 'À vérifier'}
+                {o.est_plateforme_agreee.valeur ? 'Définitive (registre)' : 'Pas PA en propre'}
               </a>
             ))}
             {ligne('Offre gratuite', (o) => (
@@ -228,7 +311,10 @@ export default function Comparateur({ outils }: { outils: FaitsComparateur[] }) 
             </tr>
             {fonctions.map(([cle, nom]) =>
               ligne(nom, (o) => (
-                <span class={o.fonctionnalites[cle] === true ? 'statut-oui font-semibold' : ''}>
+                <span
+                  class={`etat-puce etat-${o.fonctionnalites[cle] === true ? 'inclus' : o.fonctionnalites[cle] === false ? 'non_inclus' : 'inconnu'}`}
+                >
+                  {o.fonctionnalites[cle] === true ? '✓ ' : ''}
                   {etat(o.fonctionnalites[cle])}
                 </span>
               )),

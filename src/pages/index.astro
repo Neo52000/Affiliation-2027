@@ -4,6 +4,7 @@ import { QUIZ_FORMAT } from '../lib/quiz-libelles';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Quiz from '../components/islands/Quiz.tsx';
+import RechercheMetier from '../components/islands/RechercheMetier.tsx';
 import BandeauTransparence from '../components/BandeauTransparence.astro';
 import EspacePublicitaire from '../components/EspacePublicitaire.astro';
 import InscriptionNewsletter from '../components/InscriptionNewsletter.astro';
@@ -97,50 +98,118 @@ const etatTests = phraseEtatTests(outilsColl.length, nbTestes);
 <Base title={title} description={SITE.description}>
   <BandeauTransparence outils={outilsQuiz.map((o) => o.slug)} rappelIndependance={false} />
 
-  <header class="mt-6">
-    <p class="surtitre">
-      {insecables(surtitre)}&nbsp;·{' '}
-      <a href={sourceReception} rel="noopener" class="font-normal">
-        source {domaine(sourceReception)}
-      </a>
-    </p>
-    <h1 class="titre-une mt-4">
-      Le logiciel de facturation électronique qui convient à votre métier.
-    </h1>
-    <p class="chapo mt-5">
-      Une infirmière libérale ne facture pas comme un plombier. Chaque fiche métier part des règles
-      de facturation propres à l’activité, avec leurs sources officielles, puis indique les
-      logiciels qui y répondent.
-    </p>
-    <hr class="mt-8 border-ink" />
-    <ul class="faits chiffres mt-4 text-ink-soft">
-      {faits.map((f) => (
-        <li>{f}</li>
-      ))}
-    </ul>
-    <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-      <a href="/outils/quiz" class="btn-cta">
-        Trouver mon logiciel
-      </a>
-      <a href="/outils/coach" class="lien-fleche">
-        Préparer ma transition
-      </a>
-      <a href="/outils/comparateur" class="lien-fleche">
-        Comparer les logiciels
-      </a>
-      <ParcoursAction id="accueil-flux" />
-      <a href="/outils/echeance" class="lien-fleche">
-        Voir mon échéance
-      </a>
+  <header class="accueil-hero">
+    <div class="accueil-hero-contenu">
+      <p class="surtitre accueil-echeance">
+        <span class="etat-point" aria-hidden="true"></span>
+        <span>
+          {insecables(surtitre)}&nbsp;·{' '}
+          <a href={sourceReception} rel="noopener">
+            source {domaine(sourceReception)}
+          </a>
+        </span>
+      </p>
+      <h1 class="titre-une mt-4">
+        Le logiciel de facturation électronique qui convient à votre métier.
+      </h1>
+      <p class="chapo mt-4">
+        Choisissez votre logiciel d’après vos besoins réels. Des obligations vérifiées, des tarifs
+        sourcés et des solutions adaptées à votre activité.
+      </p>
+      <div class="accueil-actions mt-5 flex flex-wrap items-center gap-3">
+        <a href="/outils/quiz" data-parcours="accueil-quiz" class="btn-cta">
+          Trouver mon logiciel <span aria-hidden="true">→</span>
+        </a>
+        <a href="/outils/comparateur" data-parcours="accueil-comparateur" class="btn-ghost">
+          Comparer les logiciels
+        </a>
+      </div>
+      <div class="accueil-recherche mt-5">
+        <RechercheMetier client:load metiers={metiersQuiz} />
+      </div>
     </div>
+
+    <aside class="accueil-parcours" aria-label="Votre parcours de transition">
+      <p class="etiquette">Votre parcours de transition</p>
+      <h2 class="mt-2 text-2xl">De la réforme au bon choix.</h2>
+      <ol class="parcours-cartes mt-4">
+        <li>
+          <span class="parcours-numero" aria-hidden="true">
+            01
+          </span>
+          <div>
+            <a class="font-semibold" href="/outils/echeance">
+              Connaître mes échéances
+            </a>
+            <p class="text-xs text-ink-soft">Les dates qui s’appliquent à mon entreprise.</p>
+          </div>
+        </li>
+        <li>
+          <span class="parcours-numero" aria-hidden="true">
+            02
+          </span>
+          <div>
+            <ParcoursAction id="accueil-flux" />
+            <p class="text-xs text-ink-soft">Réception, émission, e-reporting.</p>
+          </div>
+        </li>
+        <li>
+          <span class="parcours-numero" aria-hidden="true">
+            03
+          </span>
+          <div>
+            <a class="font-semibold" href="/logiciels">
+              Explorer les logiciels
+            </a>
+            <p class="text-xs text-ink-soft">Fonctions, gratuité et coûts documentés.</p>
+          </div>
+        </li>
+        <li>
+          <span class="parcours-numero" aria-hidden="true">
+            04
+          </span>
+          <div>
+            <a class="font-semibold" href="/outils/coach">
+              Préparer ma transition
+            </a>
+            <p class="text-xs text-ink-soft">Une feuille de route selon mon profil.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="accueil-preuve mt-5">
+        <p class="text-sm font-semibold">Un guide indépendant</p>
+        <p class="text-xs text-ink-soft mt-1">Données vérifiables. Aucun classement acheté.</p>
+        <a href="/methode" class="text-sm mt-1 inline-block">
+          Notre méthode
+        </a>
+      </div>
+    </aside>
   </header>
+
+  <ul class="accueil-chiffres chiffres" aria-label="Périmètre du guide">
+    {faits.map((f) => (
+      <li>{f}</li>
+    ))}
+    <li>
+      <a href="/ressources">Données ouvertes</a>
+    </li>
+  </ul>
+
+  {famillesActives.length > 0 && (
+    <section aria-labelledby="acces-familles" class="mt-16">
+      <h2 id="acces-familles" class="titre-section">
+        Trouver votre métier
+      </h2>
+      <ListeFamilles familles={famillesActives} class="mt-2 md:grid md:grid-cols-2 md:gap-x-12" />
+    </section>
+  )}
 
   <section aria-labelledby="situations-particulieres" class="mt-12">
     <h2 id="situations-particulieres" class="titre-section">
       Trois situations à anticiper
     </h2>
     <div class="mt-4 grid gap-4 sm:grid-cols-3">
-      <article class="rounded-lg border border-border p-4">
+      <article class="surface-v4 p-4">
         <h3 class="font-bold">
           <a href="/guides/e-reporting-caisse-commerce">Commerce et caisse</a>
         </h3>
@@ -148,7 +217,7 @@ const etatTests = phraseEtatTests(outilsColl.length, nbTestes);
           Relier les ventes, le logiciel de caisse et la PA sans double transmission.
         </p>
       </article>
-      <article class="rounded-lg border border-border p-4">
+      <article class="surface-v4 p-4">
         <h3 class="font-bold">
           <a href="/guides/facturation-electronique-association">Associations</a>
         </h3>
@@ -156,7 +225,7 @@ const etatTests = phraseEtatTests(outilsColl.length, nbTestes);
           Comparer les obligations selon l'assujettissement et les activités.
         </p>
       </article>
-      <article class="rounded-lg border border-border p-4">
+      <article class="surface-v4 p-4">
         <h3 class="font-bold">
           <a href="/guides/facturation-electronique-sci">SCI</a>
         </h3>
@@ -172,24 +241,15 @@ const etatTests = phraseEtatTests(outilsColl.length, nbTestes);
     </p>
   </section>
 
-  {famillesActives.length > 0 && (
-    <section aria-labelledby="acces-familles" class="mt-16">
-      <h2 id="acces-familles" class="titre-section">
-        Trouver votre métier
-      </h2>
-      <ListeFamilles familles={famillesActives} class="mt-2 md:grid md:grid-cols-2 md:gap-x-12" />
-    </section>
-  )}
-
   <section aria-labelledby="quiz-accueil" class="mt-16">
     <h2 id="quiz-accueil" class="titre-section">
       Votre recommandation en {QUIZ_FORMAT}
     </h2>
     <p class="mt-3 max-w-2xl text-ink-soft">
       Métier, statut, volume de factures, compte professionnel, expert-comptable&nbsp;: le quiz
-      retient un logiciel et deux alternatives.
+      identifie une sélection adaptée ou les points qui restent à confirmer.
     </p>
-    <div class="mt-6 max-w-2xl">
+    <div class="mt-6">
       <Quiz client:idle metiers={metiersQuiz} outils={outilsQuiz} recosParMetier={recosParMetier} />
     </div>
   </section>

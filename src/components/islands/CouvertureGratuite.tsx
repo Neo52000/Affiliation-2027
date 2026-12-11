@@ -21,7 +21,7 @@ export function PreuveGratuite({
   return (
     <span>
       <a
-        class={preuve.etat === 'inclus' ? 'font-semibold statut-oui' : 'font-medium'}
+        class={`etat-puce etat-${preuve.etat}`}
         href={preuve.source}
         aria-label={LIBELLES_GRATUITS[preuve.etat] + ' — source éditeur'}
         rel="noopener"

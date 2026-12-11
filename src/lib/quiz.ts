@@ -126,12 +126,14 @@ function justifier(o: OutilFacts, r: QuizReponses, parMetier: boolean): string {
     o.plateformeAgreee === true
       ? `${o.nom} est une plateforme agréée`
       : `${o.nom} (statut de plateforme agréée à confirmer)`;
+  const couvertureConfirmee =
+    o.fonctionsPA && Object.values(o.fonctionsPA).every((v) => v === true);
   const p1 =
     atouts.length > 0
       ? `${statut} qui ${atouts.slice(0, 2).join(' et ')}.`
-      : o.plateformeAgreee === true
-        ? `${statut} : émission, réception et e-reporting sans intermédiaire.`
-        : `${statut} couvre l'émission et la réception des factures électroniques.`;
+      : couvertureConfirmee
+        ? `${statut} : émission, réception et e-reporting documentés.`
+        : `${statut} : périmètre des flux à confirmer.`;
   const p2 = parMetier
     ? `C'est aussi l'un des logiciels recommandés sur la fiche de votre métier.`
     : `L'éditeur cible notamment : ${o.cibles.join(', ')}.`;

@@ -7,6 +7,7 @@ import {
 } from '../../lib/coach';
 import { recommander, type FonctionCle, type OutilFacts, type QuizReponses } from '../../lib/quiz';
 import { envoyerMesure } from '../../lib/mesure-client';
+import { lienComparateur } from '../../lib/comparateur';
 interface Offre {
   nom: string;
   slug: string;
@@ -86,7 +87,7 @@ export default function Coach({ outils, offres }: Props) {
   return (
     <div class="space-y-8">
       <form
-        class="space-y-6"
+        class="assistant-form"
         onInput={() => {
           debut();
           setResultat(null);
@@ -116,8 +117,35 @@ export default function Coach({ outils, offres }: Props) {
           requestAnimationFrame(() => resultatRef.current?.focus());
         }}
       >
-        <fieldset class="rounded-lg border border-border p-4 space-y-4">
+        <div class="assistant-reperes">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="font-semibold">Mon tableau de préparation</p>
+            <span class="etat-puce etat-inclus">
+              {faits} / {plan.length} tâches réalisées
+            </span>
+          </div>
+          <nav aria-label="Étapes du diagnostic" class="assistant-etapes mt-3">
+            <a href="#coach-profil">
+              <span aria-hidden="true">1</span> Entreprise
+            </a>
+            <a href="#coach-preparation">
+              <span aria-hidden="true">2</span> Préparation
+            </a>
+            <a href="#coach-budget">
+              <span aria-hidden="true">3</span> Budget
+            </a>
+          </nav>
+          <p class="mt-3 text-xs text-ink-soft">
+            Priorité suivante&nbsp;:{' '}
+            {plan.find((e) => !e.termine)?.titre ?? 'Maintenir vos procédures à jour'}.
+          </p>
+        </div>
+        <fieldset id="coach-profil" class="surface-v4 assistant-etape space-y-4">
           <legend class="font-bold px-2">1. Mon entreprise</legend>
+          <p class="text-sm text-ink-soft">
+            Les valeurs proposées sont un exemple (société, 10 à 50 factures, expert-comptable,
+            devis et export). Adaptez-les à votre entreprise.
+          </p>
           <div class="grid gap-4 sm:grid-cols-2">
             <label>
               Statut
@@ -186,18 +214,23 @@ export default function Coach({ outils, offres }: Props) {
             ))}
           </div>
         </fieldset>
-        <fieldset class="rounded-lg border border-border p-4">
+        <fieldset id="coach-preparation" class="surface-v4 assistant-etape">
           <legend class="font-bold px-2">2. Ma préparation à la réforme</legend>
           <p class="text-sm text-ink-soft">
             Cochez les tâches réellement terminées. Ce bilan ne certifie pas votre conformité.
           </p>
-          <progress class="w-full mt-3" max={6} value={faits} aria-label="Préparation" />
+          <progress
+            class="assistant-progress mt-3"
+            max={plan.length}
+            value={faits}
+            aria-label="Préparation"
+          />
           <p class="text-sm" role="status">
-            {faits} sur 6 étapes déclarées réalisées.
+            {faits} sur {plan.length} étapes déclarées réalisées.
           </p>
-          <ul class="mt-4 space-y-3">
+          <ul class="assistant-checklist mt-4">
             {plan.map((e) => (
-              <li key={e.cle}>
+              <li class={e.termine ? 'tache-terminee' : ''} key={e.cle}>
                 <label class="font-semibold">
                   <input
                     type="checkbox"
@@ -214,7 +247,7 @@ export default function Coach({ outils, offres }: Props) {
             ))}
           </ul>
         </fieldset>
-        <fieldset class="rounded-lg border border-border p-4">
+        <fieldset id="coach-budget" class="surface-v4 assistant-etape">
           <legend class="font-bold px-2">3. Budget de première année, facultatif</legend>
           <p class="text-sm text-ink-soft">
             Saisissez les montants HT de votre devis, options et volumes de réception compris.
@@ -266,23 +299,46 @@ export default function Coach({ outils, offres }: Props) {
             </label>
           </div>
           {budget !== null && (
-            <p class="en-bref mt-4">
-              <strong>{euros.format(budget)} HT</strong> sur 12 mois, selon vos saisies.
-            </p>
+            <div class="assistant-recommandation mt-4">
+              <p class="text-xs text-ink-soft">Budget simulé sur 12 mois</p>
+              <p class="catalogue-montant">
+                {euros.format(budget)} <small>HT</small>
+              </p>
+              <p class="text-sm text-ink-soft">
+                Selon vos saisies, frais et options inclus s'ils sont renseignés.
+              </p>
+            </div>
           )}
         </fieldset>
-        <button class="btn-cta" type="submit">
-          Générer mon diagnostic
-        </button>
+        <div class="assistant-final surface-v4">
+          <p class="text-sm text-ink-soft">
+            Obtenez vos prochaines étapes, une sélection argumentée de logiciels et votre plan à
+            télécharger.
+          </p>
+          <button class="btn-cta" type="submit">
+            Générer mon diagnostic <span aria-hidden="true">→</span>
+          </button>
+        </div>
       </form>
       {resultat && (
-        <section aria-labelledby="coach-resultat">
+        <section aria-labelledby="coach-resultat" class="surface-v4 assistant-resultat">
           <h2 ref={resultatRef} class="titre-section" id="coach-resultat" tabIndex={-1}>
             Mon plan de transition
           </h2>
-          <p class="mt-3">
-            Priorité : {plan.find((e) => !e.termine)?.titre ?? 'Maintenir vos procédures à jour'}.
-          </p>
+          <div class="assistant-recommandation mt-4">
+            <p class="surtitre">
+              {faits} / {plan.length} tâches réalisées
+            </p>
+            <p class="font-bold mt-2">
+              Priorité&nbsp;:{' '}
+              {plan.find((e) => !e.termine)?.titre ?? 'Maintenir vos procédures à jour'}.
+            </p>
+            {budget !== null && (
+              <p class="text-sm mt-2">
+                Budget simulé&nbsp;: <strong>{euros.format(budget)} HT</strong> sur 12 mois.
+              </p>
+            )}
+          </div>
           <h3 class="font-bold mt-6">Solutions documentées à comparer</h3>
           {choix.length === 0 ? (
             <p>Aucun logiciel ne confirme toutes vos exigences. Vérifiez les pistes ci-dessous.</p>
@@ -318,9 +374,20 @@ export default function Coach({ outils, offres }: Props) {
               </ul>
             </>
           )}
-          <button class="btn-cta mt-6" type="button" onClick={telecharger}>
-            Télécharger mon plan personnalisé
-          </button>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button class="btn-cta" type="button" onClick={telecharger}>
+              Télécharger mon plan personnalisé
+            </button>
+            {choix.length >= 2 && (
+              <a
+                class="btn-ghost"
+                data-parcours="coach-comparateur"
+                href={lienComparateur(choix.map((r) => r.slug).slice(0, 4))}
+              >
+                Comparer les solutions retenues
+              </a>
+            )}
+          </div>
           <p class="text-sm text-ink-soft mt-3">
             Gratuit, sans compte. Le fichier est créé sur votre appareil, sans transmission des
             réponses.

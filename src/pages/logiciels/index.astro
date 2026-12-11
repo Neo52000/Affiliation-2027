@@ -2,8 +2,8 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
-import Statut from '../../components/Statut.astro';
-import { prixEntreeDouzeMois } from '../../lib/tarifs';
+import { faitsComparateur } from '../../lib/comparateur';
+import { etatGratuit } from '../../lib/gratuite';
 import { formatDateFr } from '../../lib/dates';
 import { libelleStatutTest } from '../../lib/statut-test';
 import { pageTitle } from '../../lib/seo';
@@ -12,6 +12,8 @@ const outils = (await getCollection('outils'))
   .map((o) => o.data)
   .sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
 const fmt = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
+const nbGratuits = outils.filter((o) => o.offre_gratuite?.valeur === true).length;
+const nbPA = outils.filter((o) => o.est_plateforme_agreee.valeur === true).length;
 ---
 
 <Base
@@ -19,14 +21,36 @@ const fmt = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' 
   description="Trouvez une plateforme agréée et un logiciel de facturation adapté : filtres par cible, gratuité et fonctionnalités, tarifs sourcés."
 >
   <Breadcrumb items={[{ label: 'Logiciels' }]} />
-  <p class="surtitre mt-4">Catalogue indépendant</p>
-  <h1 class="titre-page mt-3">Comparer les logiciels de facturation électronique</h1>
-  <p class="chapo mt-5">
-    {outils.length} solutions documentées, par ordre alphabétique. Tarifs indicatifs, fonctions
-    inconnues signalées ; aucune note avant un test réel.
-  </p>
-  <div class="mt-6 flex flex-wrap gap-3">
-    <a class="btn-cta" href="/outils/comparateur">
+  <header class="mt-4 catalogue-entete">
+    <div>
+      <p class="surtitre">Catalogue indépendant</p>
+      <h1 class="titre-page mt-3">Comparer les logiciels de facturation électronique</h1>
+      <p class="chapo mt-4">
+        Explorez les solutions selon vos besoins. Sélectionnez jusqu’à quatre logiciels pour
+        comparer leurs coûts et leurs fonctions.
+      </p>
+      <p class="mt-3 text-sm text-ink-soft">
+        Documentation datée, tarifs indicatifs et données inconnues signalées. Aucune note avant un
+        test réel.
+      </p>
+    </div>
+    <div class="catalogue-reperes surface-v4">
+      <div>
+        <strong>{outils.length}</strong>
+        <span>logiciels documentés</span>
+      </div>
+      <div>
+        <strong>{nbGratuits}</strong>
+        <span>offres gratuites avec conditions</span>
+      </div>
+      <div>
+        <strong>{nbPA}</strong>
+        <span>immatriculations définitives relevées</span>
+      </div>
+    </div>
+  </header>
+  <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 items-center text-sm">
+    <a class="lien-fleche" href="/outils/comparateur">
       Comparer jusqu’à quatre logiciels
     </a>
     <a class="lien-fleche" href="/outils/coach">
@@ -39,84 +63,203 @@ const fmt = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' 
       Registre complet DGFiP
     </a>
   </div>
-  <section class="js-seul mt-8 grid gap-4 sm:grid-cols-3" aria-label="Filtrer les logiciels">
-    <label>
-      Nom ou public cible
-      <input
-        class="champ mt-1 w-full"
-        id="catalogue-recherche"
-        type="search"
-        placeholder="Axonaut, TPE, artisan…"
-      />
-    </label>
-    <label>
-      Offre gratuite
-      <select class="champ mt-1 w-full" id="catalogue-gratuit">
-        <option value="">Toutes</option>
-        <option value="true">Gratuité avec conditions</option>
-      </select>
-    </label>
-    <label>
-      Fonction confirmée
-      <select class="champ mt-1 w-full" id="catalogue-fonction">
-        <option value="">Toutes</option>
-        <option value="compte">Compte professionnel</option>
-        <option value="compta">Comptabilité</option>
-        <option value="devis">Devis</option>
-        <option value="expert">Accès comptable</option>
-      </select>
-    </label>
+  <section class="js-seul surface-v4 catalogue-filtres mt-6 p-4" aria-label="Filtrer les logiciels">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="font-bold text-lg">Affiner la sélection</h2>
+      <button type="button" id="catalogue-reinitialiser" class="btn-ghost text-sm">
+        Réinitialiser les filtres
+      </button>
+    </div>
+    <div class="catalogue-filtres-grille mt-3">
+      <label class="text-sm font-medium">
+        Nom ou public cible
+        <input
+          class="champ mt-1 w-full"
+          id="catalogue-recherche"
+          type="search"
+          placeholder="Axonaut, TPE, artisan…"
+        />
+      </label>
+      <label class="text-sm font-medium">
+        Offre gratuite
+        <select class="champ mt-1 w-full" id="catalogue-gratuit">
+          <option value="">Toutes</option>
+          <option value="true">Gratuité avec conditions</option>
+          <option value="reception">Désignation PA et réception incluses</option>
+          <option value="false">Pas d’offre gratuite (confirmé)</option>
+          <option value="inconnu">Gratuité à confirmer</option>
+        </select>
+      </label>
+      <label class="text-sm font-medium">
+        Fonction confirmée (toutes offres)
+        <select class="champ mt-1 w-full" id="catalogue-fonction">
+          <option value="">Toutes</option>
+          <option value="reception">Réception électronique</option>
+          <option value="emission">Émission électronique</option>
+          <option value="e_reporting">E-reporting</option>
+          <option value="compte_pro">Compte professionnel</option>
+          <option value="compta">Comptabilité</option>
+          <option value="devis">Devis</option>
+          <option value="lien_expert_comptable">Accès comptable</option>
+          <option value="export_comptable">Export comptable</option>
+          <option value="app_mobile">Application mobile</option>
+        </select>
+      </label>
+      <label class="text-sm font-medium">
+        Trier par
+        <select class="champ mt-1 w-full" id="catalogue-tri">
+          <option value="nom">Nom (A à Z)</option>
+          <option value="prix">Coût annuel HT croissant</option>
+        </select>
+      </label>
+    </div>
+    <p class="mt-3 text-sm text-ink-soft" id="catalogue-compte" role="status">
+      {outils.length} solutions sur {outils.length}
+    </p>
   </section>
-  <p class="mt-3 text-sm text-ink-soft" id="catalogue-compte" aria-live="polite"></p>
-  <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  <p class="mt-4 text-xs text-ink-soft">
+    Le coût annuel correspond à l'abonnement relevé le moins cher en HT (ou TTC si aucun tarif HT),
+    hors options et frais ponctuels. Le tri par coût place les tarifs non comparables en dernier.
+  </p>
+  <p class="js-seul mt-2 text-sm text-ink-soft">
+    Cochez les solutions à comparer. Une sélection reste active lorsque vous changez les filtres.
+  </p>
+  <div class="catalogue-grille mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" id="catalogue-cartes">
     {outils.map((o) => {
-      const p = prixEntreeDouzeMois(o.plans);
+      const { prix: p } = faitsComparateur(o);
+      const gratuit = o.offre_gratuite?.valeur;
+      const pa = o.est_plateforme_agreee.valeur;
+      const receptionIncluse =
+        etatGratuit(o, 'designation') === 'inclus' && etatGratuit(o, 'reception') === 'inclus';
       return (
         <article
-          class="rounded-lg border border-border p-4"
+          class="catalogue-carte surface-v4"
           data-catalogue
-          data-recherche={`${o.nom} ${o.cible.join(' ')} ${o.points_forts.join(' ')}`.toLowerCase()}
-          data-gratuit={String(o.offre_gratuite?.valeur === true)}
-          data-fonctions={[
-            o.fonctionnalites.compte_pro === true ? 'compte' : '',
-            o.fonctionnalites.compta === true ? 'compta' : '',
-            o.fonctionnalites.devis === true ? 'devis' : '',
-            o.fonctionnalites.lien_expert_comptable === true ? 'expert' : '',
-          ].join(' ')}
+          data-slug={o.slug}
+          data-nom={o.nom}
+          data-recherche={`${o.nom} ${o.cible.join(' ')} ${o.points_forts.join(' ')}`}
+          data-gratuit={gratuit === true ? 'true' : gratuit === false ? 'false' : 'inconnu'}
+          data-reception={String(receptionIncluse)}
+          data-prix-ht={p?.base === 'HT' ? String(p.montant) : undefined}
+          data-fonctions={Object.entries(o.fonctionnalites)
+            .filter(([, v]) => v === true)
+            .map(([k]) => k)
+            .join(' ')}
         >
-          <h2 class="text-xl font-bold">
-            <a href={`/logiciels/${o.slug}`}>{o.nom}</a>
-          </h2>
-          <p class="mt-2 text-sm">
-            <Statut valeur={o.est_plateforme_agreee.valeur} /> · {libelleStatutTest(o.statut_test)}
-          </p>
-          <p class="mt-2 text-sm">{o.cible.join(' · ')}</p>
-          {o.offre_gratuite?.valeur && (
-            <p class="mt-3 text-sm">
-              <strong>Offre gratuite :</strong>{' '}
-              {o.offre_gratuite.limites ?? 'Périmètre à confirmer'}
+          <div class="catalogue-carte-tete">
+            <div class="outil-monogramme" aria-hidden="true">
+              {o.nom.slice(0, 2).toUpperCase()}
+            </div>
+            <div class="min-w-0">
+              <h2 class="font-bold text-xl">
+                <a href={`/logiciels/${o.slug}`}>{o.nom}</a>
+              </h2>
+              <p class="text-xs text-ink-soft">{libelleStatutTest(o.statut_test)}</p>
+            </div>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span class:list={['etat-puce', pa === true ? 'etat-inclus' : 'etat-inconnu']}>
+              {pa === true
+                ? '✓ PA définitive'
+                : pa === false
+                  ? 'Pas PA en propre'
+                  : 'PA à confirmer'}
+            </span>
+            <span class:list={['etat-puce', gratuit === true ? 'etat-inclus' : 'etat-inconnu']}>
+              {gratuit === true
+                ? 'Gratuité conditionnelle'
+                : gratuit === false
+                  ? 'Pas d’offre gratuite'
+                  : 'Gratuité à confirmer'}
+            </span>
+          </div>
+          <p class="mt-3 text-sm">{o.cible.join(' · ')}</p>
+          <div class="catalogue-prix mt-4">
+            <p class="text-xs text-ink-soft">Abonnement relevé sur 12 mois</p>
+            {p ? (
+              <div>
+                <p class="catalogue-montant">
+                  {fmt.format(p.montant)} <small>{p.base}</small>
+                </p>
+                <p class="text-xs">
+                  {p.nom}
+                  {p.engagement ? ` · ${p.engagement}` : ''}
+                </p>
+                {p.source && p.date && (
+                  <a class="text-xs" href={p.source} rel="noopener">
+                    Relevé du {formatDateFr(p.date)}
+                  </a>
+                )}
+              </div>
+            ) : (
+              <p class="font-semibold mt-1">Tarif non relevé</p>
+            )}
+          </div>
+          {gratuit === true && (
+            <p class="mt-3 text-xs text-ink-soft">
+              <strong>Limites de la gratuité :</strong>{' '}
+              {o.offre_gratuite?.limites ?? 'Périmètre à confirmer'}
             </p>
           )}
-          {p && (
-            <p class="mt-2 text-sm">
-              <strong>Abonnement relevé :</strong> {fmt.format(p.montant)} {p.base} / an ({p.nom}).
-            </p>
-          )}
-          <p class="mt-3 text-xs text-ink-soft">Fiche actualisée le {formatDateFr(o.date_maj)}</p>
-          <a class="lien-fleche mt-4 inline-block" href={`/logiciels/${o.slug}`}>
-            Consulter les fonctions et sources
-          </a>
+          <div class="catalogue-carte-bas">
+            <p class="mt-3 text-xs text-ink-soft">Fiche actualisée le {formatDateFr(o.date_maj)}</p>
+            <a class="btn-ghost mt-3 justify-center w-full text-sm" href={`/logiciels/${o.slug}`}>
+              Consulter les fonctions et sources
+            </a>
+            <label class="catalogue-selection js-seul mt-2 text-sm">
+              <input type="checkbox" value={o.slug} data-catalogue-choix />
+              <span>Comparer {o.nom}</span>
+            </label>
+          </div>
         </article>
       );
     })}
   </div>
+  <div id="catalogue-vide" class="surface-v4 text-center p-6 mt-4" hidden>
+    <h2 class="text-xl">Aucune solution ne correspond à ces filtres.</h2>
+    <p class="mt-2 text-sm text-ink-soft">Essayez un autre nom ou retirez un critère.</p>
+  </div>
+  <div id="catalogue-selection" class="catalogue-barre surface-v4 js-seul" hidden>
+    <div>
+      <p id="catalogue-selection-compte" class="font-semibold" role="status"></p>
+      <ul
+        id="catalogue-selection-noms"
+        class="flex flex-wrap gap-2 mt-2"
+        aria-label="Logiciels sélectionnés"
+      ></ul>
+    </div>
+    <div class="flex flex-wrap gap-2 items-center">
+      <button class="btn-ghost text-sm" type="button" id="catalogue-effacer">
+        Vider
+      </button>
+      <a
+        class="btn-cta text-sm"
+        id="catalogue-comparer"
+        data-parcours="catalogue-comparateur"
+        href="/outils/comparateur"
+      >
+        Comparer ma sélection
+      </a>
+    </div>
+  </div>
 </Base>
+
 <script>
+  import { lienComparateur } from '../../lib/comparateur';
   const recherche = document.querySelector<HTMLInputElement>('#catalogue-recherche');
   const gratuit = document.querySelector<HTMLSelectElement>('#catalogue-gratuit');
   const fonction = document.querySelector<HTMLSelectElement>('#catalogue-fonction');
+  const tri = document.querySelector<HTMLSelectElement>('#catalogue-tri');
+  const grille = document.querySelector('#catalogue-cartes');
   const cartes = Array.from(document.querySelectorAll<HTMLElement>('[data-catalogue]'));
   const compte = document.querySelector('#catalogue-compte');
+  const vide = document.querySelector<HTMLElement>('#catalogue-vide');
+  const barre = document.querySelector<HTMLElement>('#catalogue-selection');
+  const selectionCompte = document.querySelector('#catalogue-selection-compte');
+  const noms = document.querySelector('#catalogue-selection-noms');
+  const comparer = document.querySelector<HTMLAnchorElement>('#catalogue-comparer');
+  const cases = Array.from(document.querySelectorAll<HTMLInputElement>('[data-catalogue-choix]'));
+  const selection = new Set<string>();
   const normaliser = (s: string) =>
     s
       .trim()
@@ -124,19 +267,93 @@ const fmt = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' 
       .normalize('NFD')
       .replace(/\p{Diacritic}/gu, '');
   const filtrer = () => {
-    const q = normaliser(recherche?.value ?? '');
+    const q = normaliser(recherche?.value ?? '')
+      .split(/\s+/)
+      .filter(Boolean);
     let n = 0;
     for (const c of cartes) {
+      const g = gratuit?.value;
       const ok =
-        normaliser(c.dataset['recherche'] ?? '').includes(q) &&
-        (!gratuit?.value || c.dataset['gratuit'] === gratuit.value) &&
+        q.every((mot) => normaliser(c.dataset['recherche'] ?? '').includes(mot)) &&
+        (!g ||
+          (g === 'reception' ? c.dataset['reception'] === 'true' : c.dataset['gratuit'] === g)) &&
         (!fonction?.value || c.dataset['fonctions']?.split(' ').includes(fonction.value));
       c.hidden = !ok;
       if (ok) n++;
     }
     if (compte) compte.textContent = `${n} solution(s) sur ${cartes.length}`;
+    if (vide) vide.hidden = n > 0;
+  };
+  const prix = (c: HTMLElement) =>
+    c.dataset['prixHt'] === undefined ? Number.POSITIVE_INFINITY : Number(c.dataset['prixHt']);
+  const trier = () => {
+    const ordonnees = [...cartes].sort((a, b) => {
+      const parNom = (a.dataset['nom'] ?? '').localeCompare(b.dataset['nom'] ?? '', 'fr');
+      if (tri?.value !== 'prix') return parNom;
+      return prix(a) === prix(b) ? parNom : prix(a) < prix(b) ? -1 : 1;
+    });
+    for (const c of ordonnees) grille?.append(c);
+  };
+  const actualiser = () => {
+    for (const c of cases) {
+      c.checked = selection.has(c.value);
+      c.disabled = !c.checked && selection.size >= 4;
+    }
+    if (barre) barre.hidden = selection.size === 0;
+    if (selectionCompte)
+      selectionCompte.textContent = `${selection.size} / 4 logiciels sélectionnés${selection.size === 1 ? ' · Choisissez un deuxième logiciel' : ''}`;
+    if (comparer) {
+      comparer.href = lienComparateur([...selection]);
+      comparer.hidden = selection.size < 2;
+    }
+    if (noms) {
+      noms.replaceChildren();
+      for (const slug of selection) {
+        const nom = cartes.find((c) => c.dataset['slug'] === slug)?.dataset['nom'] ?? slug;
+        const item = document.createElement('li');
+        const bouton = document.createElement('button');
+        bouton.type = 'button';
+        bouton.className = 'catalogue-retirer';
+        bouton.textContent = nom + ' ×';
+        bouton.setAttribute('aria-label', 'Retirer ' + nom);
+        bouton.addEventListener('click', () => {
+          selection.delete(slug);
+          actualiser();
+          const prochain = noms.querySelector<HTMLButtonElement>('button');
+          if (prochain) prochain.focus();
+          else cases.find((c) => !c.closest('article')?.hidden)?.focus();
+        });
+        item.append(bouton);
+        noms.append(item);
+      }
+    }
   };
   recherche?.addEventListener('input', filtrer);
   gratuit?.addEventListener('change', filtrer);
   fonction?.addEventListener('change', filtrer);
+  tri?.addEventListener('change', trier);
+  document.querySelector('#catalogue-reinitialiser')?.addEventListener('click', () => {
+    if (recherche) recherche.value = '';
+    if (gratuit) gratuit.value = '';
+    if (fonction) fonction.value = '';
+    if (tri) tri.value = 'nom';
+    filtrer();
+    trier();
+  });
+  for (const c of cases) {
+    if (c.checked && selection.size < 4) selection.add(c.value);
+    c.addEventListener('change', () => {
+      if (c.checked && selection.size < 4) selection.add(c.value);
+      else selection.delete(c.value);
+      actualiser();
+    });
+  }
+  document.querySelector('#catalogue-effacer')?.addEventListener('click', () => {
+    selection.clear();
+    actualiser();
+    cases.find((c) => !c.closest('article')?.hidden)?.focus();
+  });
+  actualiser();
+  filtrer();
+  trier();
 </script>
