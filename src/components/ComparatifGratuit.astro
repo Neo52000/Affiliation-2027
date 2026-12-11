@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import ParcoursAction from './ParcoursAction.astro';
 import { offresGratuites, CRITERES_GRATUITS } from '../lib/gratuite';
 import { formatDateFr } from '../lib/dates';
 import { PreuveGratuite } from './islands/CouvertureGratuite';
@@ -81,7 +82,9 @@ const gratuits = offresGratuites(catalogue);
   Ni une preuve commerciale ni une immatriculation ne remplacent un essai sur vos propres flux.
 </p>
 <p>
-  <a href="/outils/comparateur" class="lien-fleche">
-    Choisir jusqu'à quatre logiciels et comparer aussi leurs fonctionnalités et coûts
-  </a>
+  <ParcoursAction id="guide-gratuit-comparateur" />
+</p>
+
+<p>
+  <ParcoursAction id="guide-gratuit-donnees" />
 </p>

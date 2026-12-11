@@ -1,7 +1,7 @@
 ---
 title: 'E-invoicing et e-reporting : la différence'
 description: 'E-invoicing ou e-reporting : qui transmet quoi, quand et comment, selon vos clients (entreprises, particuliers, étranger) et vos encaissements.'
-date_maj: '2026-10-06'
+date_maj: '2026-12-10'
 sources:
   - titre: 'Je découvre la facturation électronique — impots.gouv.fr'
     url: 'https://www.impots.gouv.fr/professionnel/je-decouvre-la-facturation-electronique'
@@ -39,7 +39,11 @@ sources:
     url: 'https://presse.economie.gouv.fr/la-facturation-demarre-aujourdhui-priorite-a-laccompagnement-des-entreprises/'
 ---
 
+import ParcoursAction from '../../components/ParcoursAction.astro';
+
 L'e-invoicing et l'e-reporting sont deux obligations distinctes issues de la même réforme. L'e-invoicing, c'est la facture elle-même qui devient électronique et circule via une plateforme agréée, pour vos ventes à des entreprises établies en France. L'e-reporting, c'est la transmission de simples données à l'administration pour tout le reste : vos ventes aux particuliers, vos opérations avec l'étranger et vos encaissements.
+
+<ParcoursAction id="guide-flux-simulateur" primaire />
 
 ## Le point commun : la plateforme agréée
 
@@ -117,3 +121,5 @@ L'e-reporting suit le même calendrier que l'obligation d'émission : si vous di
 ## Les opérations qui restent hors périmètre
 
 Les opérations exonérées de TVA en application des articles 261 à 261 E du code général des impôts et dispensées de facturation sont [hors du champ de la réforme](https://www.impots.gouv.fr/japprofondis-mes-connaissances-sur-la-reforme). Cela vise notamment les prestations de soins à la personne et certaines prestations d'enseignement et de formation. Si une partie seulement de votre activité est exonérée, le reste demeure soumis aux obligations décrites ci-dessus.
+
+Pour un point de vente, le [guide de raccordement de caisse](/guides/e-reporting-caisse-commerce) développe les tests et le contrôle des données B2C. Pour une association ou une SCI, commencez par [la fiche associations](/guides/facturation-electronique-association) ou [la fiche SCI](/guides/facturation-electronique-sci) avant de choisir une plateforme.

@@ -1,4 +1,5 @@
 ---
+import ParcoursAction from '../components/ParcoursAction.astro';
 import { QUIZ_FORMAT } from '../lib/quiz-libelles';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
@@ -127,11 +128,49 @@ const etatTests = phraseEtatTests(outilsColl.length, nbTestes);
       <a href="/outils/comparateur" class="lien-fleche">
         Comparer les logiciels
       </a>
+      <ParcoursAction id="accueil-flux" />
       <a href="/outils/echeance" class="lien-fleche">
         Voir mon échéance
       </a>
     </div>
   </header>
+
+  <section aria-labelledby="situations-particulieres" class="mt-12">
+    <h2 id="situations-particulieres" class="titre-section">
+      Trois situations à anticiper
+    </h2>
+    <div class="mt-4 grid gap-4 sm:grid-cols-3">
+      <article class="rounded-lg border border-border p-4">
+        <h3 class="font-bold">
+          <a href="/guides/e-reporting-caisse-commerce">Commerce et caisse</a>
+        </h3>
+        <p class="text-sm mt-2 text-ink-soft">
+          Relier les ventes, le logiciel de caisse et la PA sans double transmission.
+        </p>
+      </article>
+      <article class="rounded-lg border border-border p-4">
+        <h3 class="font-bold">
+          <a href="/guides/facturation-electronique-association">Associations</a>
+        </h3>
+        <p class="text-sm mt-2 text-ink-soft">
+          Comparer les obligations selon l'assujettissement et les activités.
+        </p>
+      </article>
+      <article class="rounded-lg border border-border p-4">
+        <h3 class="font-bold">
+          <a href="/guides/facturation-electronique-sci">SCI</a>
+        </h3>
+        <p class="text-sm mt-2 text-ink-soft">
+          Distinguer les loyers, la réception et les obligations de vente.
+        </p>
+      </article>
+    </div>
+    <p class="mt-4 text-sm">
+      <a class="lien-fleche" href="/ressources">
+        Télécharger les données du comparatif
+      </a>
+    </p>
+  </section>
 
   {famillesActives.length > 0 && (
     <section aria-labelledby="acces-familles" class="mt-16">

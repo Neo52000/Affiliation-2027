@@ -294,5 +294,45 @@
     "nom": "Dext — éligibilité du parrainage client",
     "url": "https://help.dext.com/fr/articles/531120-programme-de-parrainage-dext-entreprise",
     "date_reference": "2026-12-10"
+  },
+  {
+    "id": "dgfip-associations",
+    "slug": "dgfip",
+    "categorie": "reglementation",
+    "nom": "DGFiP : fiche associations",
+    "url": "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/fiches_reforme/fiche-association.pdf",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "dgfip-sci",
+    "slug": "dgfip",
+    "categorie": "reglementation",
+    "nom": "DGFiP : fiche SCI",
+    "url": "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/fiches_reforme/fiche-sci.pdf",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "dgfip-transactions",
+    "slug": "dgfip",
+    "categorie": "reglementation",
+    "nom": "DGFiP : données de transaction",
+    "url": "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/fiche-7_tpe_transmission-des-donnees-de-transaction.pdf",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "dgfip-paiements",
+    "slug": "dgfip",
+    "categorie": "reglementation",
+    "nom": "DGFiP : données de paiement",
+    "url": "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/fiche-8_tpe_transmission-des-donnees-de-paiement.pdf",
+    "date_reference": "2026-12-10"
+  },
+  {
+    "id": "dgfip-faq",
+    "slug": "dgfip",
+    "categorie": "reglementation",
+    "nom": "DGFiP : FAQ approfondie",
+    "url": "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/faq---fe_japprofondis-la-facturation-electronique.pdf",
+    "date_reference": "2026-12-10"
   }
 ]
