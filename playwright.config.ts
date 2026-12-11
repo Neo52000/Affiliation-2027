@@ -16,7 +16,8 @@ export default defineConfig({
     launchOptions: process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {},
   },
   webServer: {
-    command: 'pnpm preview --port 4321',
+    // Astro 7: garder le serveur au premier plan, y compris en session agent.
+    command: 'pnpm preview --port 4321 --ignore-lock',
     url: 'http://localhost:4321',
     reuseExistingServer: true,
     timeout: 60_000,

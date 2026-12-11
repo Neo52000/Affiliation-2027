@@ -15,6 +15,7 @@ import { insecables } from '../../lib/presentation';
 import { jsonLdSur, metierDescription, metierTitle } from '../../lib/seo';
 import { estComparatifPublie, paireOrdonnee, urlComparatif } from '../../lib/comparatifs';
 import { SITE } from '../../config';
+import { lienComparateur } from '../../lib/comparateur';
 import echeances from '../../data/echeances.json';
 
 export async function getStaticPaths() {
@@ -146,6 +147,57 @@ const faqJsonLd = {
         Mis à jour le {formatDateFr(d.date_maj)}
         {SITE.expertRelecteur && ` · Relu par ${SITE.expertRelecteur}`}
       </p>
+
+      {recommandes.length > 0 && (
+        <section aria-labelledby="choix-rapide-metier" class="surface-v4 fiche-decision mt-6">
+          <p class="surtitre">Choix du logiciel</p>
+          <h2 id="choix-rapide-metier" class="text-xl mt-1">
+            Solutions à étudier pour votre métier
+          </h2>
+          <p class="text-sm mt-2 text-ink-soft">
+            Sélection éditoriale d'après les cibles et fonctions documentées. Pas encore une note de
+            test.
+          </p>
+          <ol class="fiche-metier-choix mt-3">
+            {recommandes.map(({ outil }, i) => (
+              <li>
+                <span class="parcours-numero" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div class="min-w-0">
+                  <p class="text-xs text-ink-soft">
+                    {i === 0 ? 'Notre recommandation éditoriale' : 'Alternative'}
+                  </p>
+                  <a class="font-semibold" href={`/logiciels/${outil.data.slug}`}>
+                    {outil.data.nom}
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <a
+              class="btn-cta text-sm"
+              data-parcours="fiche-metier-quiz"
+              href={`/outils/quiz?metier=${encodeURIComponent(d.slug)}`}
+            >
+              Affiner selon mon profil
+            </a>
+            {recommandes.length >= 2 && (
+              <a
+                class="btn-ghost text-sm"
+                data-parcours="fiche-metier-comparateur"
+                href={lienComparateur(recommandes.map((r) => r.outil.data.slug).slice(0, 4))}
+              >
+                Comparer ces logiciels
+              </a>
+            )}
+          </div>
+          <a class="lien-fleche mt-3 inline-block text-sm" href="#outils">
+            Voir les raisons de cette sélection
+          </a>
+        </section>
+      )}
 
       <section aria-labelledby="en-bref" class="en-bref prose-measure mt-6">
         <h2 id="en-bref" class="etiquette">

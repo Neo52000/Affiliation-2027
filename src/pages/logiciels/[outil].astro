@@ -9,7 +9,7 @@ import Statut from '../../components/Statut.astro';
 import StatutPlateforme from '../../components/StatutPlateforme.astro';
 import BandeauTransparence from '../../components/BandeauTransparence.astro';
 import CouvertureGratuite from '../../components/islands/CouvertureGratuite';
-import { lienDepuisFiche } from '../../lib/comparateur';
+import { faitsComparateur, lienDepuisFiche } from '../../lib/comparateur';
 import { ORDRE_COMPARATIFS, estComparatifPublie, urlComparatif } from '../../lib/comparatifs';
 import { libelleStatutTest } from '../../lib/statut-test';
 import { formatDateFr } from '../../lib/dates';
@@ -25,6 +25,8 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const d = entry.data;
+const { prix: prixSynthese } = faitsComparateur(d);
+const euros = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
 
 const FONCTIONNALITES = Object.entries(LIBELLES_FONCTIONS_OUTIL).map(([cle, label]) => ({
   cle: cle as keyof typeof d.fonctionnalites,
@@ -93,17 +95,6 @@ const appJsonLd = {
       <h1 class="titre-page mt-3">{entete.h1}</h1>
       <p class="mt-3 text-sm text-ink-soft">Mis à jour le {formatDateFr(d.date_maj)}</p>
 
-      <section aria-labelledby="en-bref-outil" class="en-bref prose-measure mt-6">
-        <h2 id="en-bref-outil" class="etiquette">
-          En bref
-        </h2>
-        <ul class="mt-2 space-y-2">
-          <li>Cible revendiquée par l'éditeur : {d.cible.join(', ')}.</li>
-          {pointFortDistinctif && <li>{pointFortDistinctif.replace(/\.$/, '')}.</li>}
-        </ul>
-        <StatutPlateforme statut={d.est_plateforme_agreee} nom={d.nom} variante="complet" />
-      </section>
-
       {/* Sur mobile, la colonne d'appui ne vient qu'après l'article (environ 5 écrans) :
           le bouton vers l'éditeur est repris ici. Sur grand écran, la colonne est visible d'emblée. */}
       <p class="mt-6 lg:hidden">
@@ -114,6 +105,112 @@ const appJsonLd = {
           emplacement={`fiche-${d.slug}-haut`}
         />
       </p>
+
+      <section aria-labelledby="decision-outil" class="surface-v4 fiche-decision mt-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="decision-outil" class="text-xl">
+            L'essentiel avant de choisir
+          </h2>
+          <span
+            class:list={[
+              'etat-puce',
+              d.est_plateforme_agreee.valeur ? 'etat-inclus' : 'etat-inconnu',
+            ]}
+          >
+            {d.est_plateforme_agreee.valeur ? '✓ PA définitive' : 'Pas PA en propre'}
+          </span>
+        </div>
+        <div class="fiche-decision-grille mt-4">
+          <div>
+            <p class="text-xs text-ink-soft">Abonnement relevé sur 12 mois</p>
+            {prixSynthese ? (
+              <>
+                <p class="catalogue-montant">
+                  {euros.format(prixSynthese.montant)} <small>{prixSynthese.base}</small>
+                </p>
+                <p class="text-sm">
+                  {prixSynthese.nom}
+                  {prixSynthese.engagement ? ` · ${prixSynthese.engagement}` : ''}
+                </p>
+                {prixSynthese.source && prixSynthese.date && (
+                  <a class="text-xs" href={prixSynthese.source} rel="noopener">
+                    Tarif du {formatDateFr(prixSynthese.date)}
+                  </a>
+                )}
+                <p class="mt-1 text-xs text-ink-soft">Hors options et frais ponctuels.</p>
+              </>
+            ) : (
+              <p class="mt-1 font-semibold">Tarif non relevé</p>
+            )}
+            <a href="#tarifs" class="lien-fleche mt-2 inline-block text-sm">
+              Détail des tarifs
+            </a>
+          </div>
+          <div>
+            <p class="text-xs text-ink-soft">Offre gratuite</p>
+            <p class="font-semibold mt-1">
+              {d.offre_gratuite?.valeur === true
+                ? 'Disponible avec conditions'
+                : d.offre_gratuite?.valeur === false
+                  ? 'Pas d’offre gratuite'
+                  : 'À confirmer'}
+            </p>
+            {d.offre_gratuite?.valeur === true && (
+              <p class="mt-1 text-sm text-ink-soft">
+                {d.offre_gratuite.limites ?? 'Périmètre à confirmer'}
+              </p>
+            )}
+            {d.offre_gratuite?.valeur === true && (
+              <a href="#tarifs" class="lien-fleche mt-2 inline-block text-sm">
+                Périmètre de la gratuité
+              </a>
+            )}
+          </div>
+        </div>
+        <dl class="fiche-decision-points mt-4">
+          {pointFortDistinctif && (
+            <div>
+              <dt class="text-xs font-semibold">Point fort documenté</dt>
+              <dd class="text-sm">{pointFortDistinctif}</dd>
+            </div>
+          )}
+          {d.points_faibles.length > 0 && (
+            <div>
+              <dt class="text-xs font-semibold">Point de vigilance</dt>
+              <dd class="text-sm">{d.points_faibles[0]}</dd>
+              <a class="text-xs" href="#limites-outil">
+                Toutes les limites
+              </a>
+            </div>
+          )}
+        </dl>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a
+            class="btn-ghost text-sm"
+            data-parcours="fiche-logiciel-comparateur"
+            href={lienComparaison}
+          >
+            Comparer avec d'autres logiciels
+          </a>
+          <a class="lien-fleche text-sm self-center" href="#fonctionnalites">
+            Fonctions détaillées
+          </a>
+        </div>
+        <p class="mt-3 text-xs text-ink-soft">
+          {libelleTest}. La synthèse repose sur les éléments publiés, pas sur un essai non réalisé.
+        </p>
+      </section>
+
+      <section aria-labelledby="en-bref-outil" class="en-bref prose-measure mt-6">
+        <h2 id="en-bref-outil" class="etiquette">
+          En bref
+        </h2>
+        <ul class="mt-2 space-y-2">
+          <li>Cible revendiquée par l'éditeur : {d.cible.join(', ')}.</li>
+          {pointFortDistinctif && <li>{pointFortDistinctif.replace(/\.$/, '')}.</li>}
+        </ul>
+        <StatutPlateforme statut={d.est_plateforme_agreee} nom={d.nom} variante="complet" />
+      </section>
 
       <section aria-labelledby="pour-qui" class="mt-10">
         <h2 id="pour-qui" class="titre-section">
@@ -126,7 +223,9 @@ const appJsonLd = {
         </ul>
         {d.points_faibles.length > 0 && (
           <>
-            <h3 class="mt-6">Limites</h3>
+            <h3 class="mt-6" id="limites-outil">
+              Limites
+            </h3>
             <ul class="liste-filets prose-measure mt-2">
               {d.points_faibles.map((p) => (
                 <li>{p}</li>

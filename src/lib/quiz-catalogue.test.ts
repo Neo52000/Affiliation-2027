@@ -49,3 +49,35 @@ describe('catalogue étendu', () => {
     ]).not.toContain('cegid');
   });
 });
+
+describe('preuve du périmètre dans les explications', () => {
+  it('ne présente jamais les trois flux comme documentés quand une preuve manque', () => {
+    const exemple = {
+      slug: 'exemple',
+      nom: 'Exemple',
+      plateformeAgreee: true,
+      comptePro: false,
+      compta: false,
+      lienExpertComptable: false,
+      cibles: ['TPE'],
+      fonctionsPA: { emission: true, reception: true, eReporting: null },
+    };
+    const profil = {
+      metierSlug: null,
+      statut: 'societe' as const,
+      facturesParMois: '10-50' as const,
+      besoinComptePro: false,
+      expertComptable: false,
+    };
+    const r = recommander(profil, [exemple], {});
+    expect(r.recommande).toBeNull();
+    expect(r.aEtudier[0]?.justification).toContain('périmètre des flux à confirmer');
+    expect(r.aEtudier[0]?.justification).not.toContain('e-reporting documentés');
+    const confirme = recommander(
+      profil,
+      [{ ...exemple, fonctionsPA: { emission: true, reception: true, eReporting: true } }],
+      {},
+    );
+    expect(confirme.recommande?.justification).toContain('e-reporting documentés');
+  });
+});

@@ -11,6 +11,7 @@ import {
   type Recommandation,
 } from '../../lib/quiz';
 import { affiliateLink } from '../../lib/affiliate';
+import { lienComparateur } from '../../lib/comparateur';
 import { envoyerMesure } from '../../lib/mesure-client';
 import { de, typographier } from '../../lib/typographie';
 
@@ -33,8 +34,42 @@ export default function Quiz({ metiers, outils, recosParMetier }: Props) {
   const [expert, setExpert] = useState(false);
   const [indispensables, setIndispensables] = useState<FonctionCle[]>([]);
   const [resultat, setResultat] = useState<QuizResultat | null>(null);
+  const [reponsesAjustees, setReponsesAjustees] = useState<string[]>([]);
+  const ajuster = (champ: string) =>
+    setReponsesAjustees((champs) => (champs.includes(champ) ? champs : [...champs, champ]));
+  const nbPersonnalisees =
+    Number(Boolean(metierSaisi.trim())) + Number(Boolean(statut)) + reponsesAjustees.length;
   // Saisie de métier non reconnue au moment du calcul (message dans le résultat).
   const [metierInconnu, setMetierInconnu] = useState<string | null>(null);
+  const [etape, setEtape] = useState(1);
+  const [mode, setMode] = useState<'auto' | 'guide' | 'tout'>('auto');
+  const [petitEcran, setPetitEcran] = useState(false);
+  const guide = mode === 'guide' || (mode === 'auto' && petitEcran);
+  const titresEtapes = ['quiz-profil', 'quiz-besoins', 'quiz-fonctions'] as const;
+
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 47.99rem)');
+    const synchroniser = () => setPetitEcran(media.matches);
+    synchroniser();
+    media.addEventListener('change', synchroniser);
+    return () => media.removeEventListener('change', synchroniser);
+  }, []);
+
+  const allerEtape = (n: number) => {
+    if (n < 1 || n > titresEtapes.length) return;
+    if (n > 1 && !statut) {
+      setEtape(1);
+      requestAnimationFrame(() => {
+        const champ = document.getElementById('quiz-statut') as HTMLSelectElement | null;
+        champ?.focus();
+        champ?.reportValidity();
+      });
+      return;
+    }
+    setEtape(n);
+    requestAnimationFrame(() => document.getElementById(titresEtapes[n - 1] + '-titre')?.focus());
+  };
+
   const titreResultat = useRef<HTMLHeadingElement>(null);
   const commence = useRef(false);
 
@@ -65,6 +100,10 @@ export default function Quiz({ metiers, outils, recosParMetier }: Props) {
 
   const calculer = (e: Event) => {
     e.preventDefault();
+    if (guide && etape < 3) {
+      allerEtape(etape + 1);
+      return;
+    }
     if (!statut) return;
     // Envoi direct avec les valeurs par défaut : le quiz compte aussi comme commencé.
     signalerDebut();
@@ -112,6 +151,14 @@ export default function Quiz({ metiers, outils, recosParMetier }: Props) {
     </>
   );
 
+  const solutions = resultat
+    ? (resultat.exAequo.length > 1
+        ? resultat.exAequo
+        : [...(resultat.recommande ? [resultat.recommande] : []), ...resultat.alternatives]
+      )
+        .map((r) => r.slug)
+        .slice(0, 4)
+    : [];
   const annonce = !resultat
     ? ''
     : resultat.exAequo.length > 1
@@ -144,132 +191,276 @@ export default function Quiz({ metiers, outils, recosParMetier }: Props) {
     <div>
       <form
         onSubmit={calculer}
-        onInput={signalerDebut}
-        onChange={signalerDebut}
-        class="space-y-5"
+        onInput={() => {
+          signalerDebut();
+          setResultat(null);
+        }}
+        onChange={() => {
+          signalerDebut();
+          setResultat(null);
+        }}
+        class="assistant-form quiz-assistant js-seul"
+        data-mode={mode}
+        data-etape={etape}
         aria-describedby="quiz-note"
       >
-        <div>
-          <label class="font-bold" for="quiz-metier">
-            1. Votre métier
-          </label>
-          <input
-            id="quiz-metier"
-            list="quiz-metiers-liste"
-            class="champ mt-1"
-            placeholder={'Ex.\u00a0: plombier, infirmier libéral…'}
-            value={metierSaisi}
-            onInput={(e) => setMetierSaisi((e.target as HTMLInputElement).value)}
-          />
-          <datalist id="quiz-metiers-liste">
-            {metiers.map((m) => (
-              <option value={m.nom} key={m.slug} />
+        <div class="assistant-reperes">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="font-semibold">Votre profil, en trois étapes</p>
+            <span class="etat-puce etat-inclus">Gratuit, sans compte</span>
+          </div>
+          <nav aria-label="Étapes du quiz" class="assistant-etapes mt-3">
+            {titresEtapes.map((id, i) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                aria-current={guide && etape === i + 1 ? 'step' : undefined}
+                onClick={(e) => {
+                  if (guide) {
+                    e.preventDefault();
+                    allerEtape(i + 1);
+                  } else setEtape(i + 1);
+                }}
+              >
+                <span aria-hidden="true">{i + 1}</span> {['Activité', 'Besoins', 'Critères'][i]}
+              </a>
             ))}
-          </datalist>
-        </div>
-
-        <div>
-          <label class="font-bold" for="quiz-statut">
-            2. Votre statut
-          </label>
-          <select
-            id="quiz-statut"
-            class="champ mt-1"
-            value={statut}
-            required
-            onChange={(e) =>
-              setStatut((e.target as HTMLSelectElement).value as QuizReponses['statut'])
-            }
-          >
-            <option value="" disabled>
-              Choisir mon statut
-            </option>
-            <option value="micro">Micro-entreprise</option>
-            <option value="ei">Entreprise individuelle</option>
-            <option value="societe">Société (SASU, SARL, EURL…)</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="font-bold" for="quiz-volume">
-            3. Factures émises par mois
-          </label>
-          <select
-            id="quiz-volume"
-            class="champ mt-1"
-            value={volume}
-            onChange={(e) =>
-              setVolume((e.target as HTMLSelectElement).value as QuizReponses['facturesParMois'])
-            }
-          >
-            <option value="moins-10">Moins de 10</option>
-            <option value="10-50">Entre 10 et 50</option>
-            <option value="plus-50">Plus de 50</option>
-          </select>
-        </div>
-
-        <fieldset>
-          <legend class="font-bold">4. Avez-vous besoin d'un compte professionnel&nbsp;?</legend>
-          <label class="choix mr-2">
-            <input
-              type="radio"
-              name="compte-pro"
-              checked={comptePro}
-              onChange={() => setComptePro(true)}
-            />{' '}
-            Oui
-          </label>
-          <label class="choix">
-            <input
-              type="radio"
-              name="compte-pro"
-              checked={!comptePro}
-              onChange={() => setComptePro(false)}
-            />{' '}
-            Non
-          </label>
-        </fieldset>
-
-        <fieldset>
-          <legend class="font-bold">5. Travaillez-vous avec un expert-comptable&nbsp;?</legend>
-          <label class="choix mr-2">
-            <input type="radio" name="expert" checked={expert} onChange={() => setExpert(true)} />{' '}
-            Oui
-          </label>
-          <label class="choix">
-            <input type="radio" name="expert" checked={!expert} onChange={() => setExpert(false)} />{' '}
-            Non
-          </label>
-        </fieldset>
-
-        <fieldset>
-          <legend class="font-bold">6. Fonctions indispensables (facultatif)</legend>
-          <p class="text-sm text-ink-soft">
-            Une absence vérifiée écarte le logiciel. Une fonction indispensable inconnue donne une
-            piste à vérifier, pas une recommandation.
+          </nav>
+          <progress
+            class="assistant-progress mt-3"
+            value={nbPersonnalisees}
+            max={6}
+            aria-label="Questions personnalisées"
+          />
+          <p class="text-xs text-ink-soft" role="status">
+            {nbPersonnalisees} sur 6 questions renseignées ou ajustées. Les fonctions sont
+            facultatives.
           </p>
-          {(Object.keys(LIBELLES_FONCTIONS) as FonctionCle[]).map((f) => (
-            <label class="choix mr-3 inline-block" key={f}>
+          <button
+            class="assistant-mode text-sm mt-2"
+            type="button"
+            onClick={() => {
+              if (!guide && !statut) setEtape(1);
+              setMode(guide ? 'tout' : 'guide');
+            }}
+          >
+            {guide ? 'Afficher toutes les questions' : 'Mode pas à pas'}
+          </button>
+        </div>
+        <section
+          class="surface-v4 assistant-etape"
+          id="quiz-profil"
+          data-quiz-etape="1"
+          data-active={etape === 1 ? 'oui' : 'non'}
+          aria-labelledby="quiz-profil-titre"
+        >
+          <p class="surtitre">Étape 1 / 3</p>
+          <h3 class="text-xl mt-1" id="quiz-profil-titre" tabIndex={-1}>
+            Votre activité
+          </h3>
+          <p class="text-xs text-ink-soft mt-2">
+            Renseignez votre métier et votre statut. Vérifiez le volume proposé.
+          </p>
+          <div class="assistant-profil mt-3">
+            <div>
+              <label class="font-bold" for="quiz-metier">
+                1. Votre métier
+              </label>
               <input
-                type="checkbox"
-                name="indispensables"
-                value={f}
-                checked={indispensables.includes(f)}
-                onChange={(e) => basculer(f, (e.target as HTMLInputElement).checked)}
-              />{' '}
-              {LIBELLES_FONCTIONS[f]
-                .replace(/^(les |l’|une )/, '')
-                .replace(/^./, (c) => c.toUpperCase())}
-            </label>
-          ))}
-        </fieldset>
+                id="quiz-metier"
+                list="quiz-metiers-liste"
+                class="champ mt-1"
+                placeholder={'Ex.\u00a0: plombier, infirmier libéral…'}
+                value={metierSaisi}
+                onInput={(e) => setMetierSaisi((e.target as HTMLInputElement).value)}
+              />
+              <datalist id="quiz-metiers-liste">
+                {metiers.map((m) => (
+                  <option value={m.nom} key={m.slug} />
+                ))}
+              </datalist>
+            </div>
 
-        <button type="submit" class="btn-cta text-lg">
-          Voir ma recommandation
-        </button>
-        <p id="quiz-note" class="text-xs text-ink-soft">
-          Recommandation calculée à partir des faits vérifiés de chaque logiciel et de votre métier.
-        </p>
+            <div>
+              <label class="font-bold" for="quiz-statut">
+                2. Votre statut
+              </label>
+              <select
+                id="quiz-statut"
+                class="champ mt-1"
+                value={statut}
+                required
+                onChange={(e) =>
+                  setStatut((e.target as HTMLSelectElement).value as QuizReponses['statut'])
+                }
+              >
+                <option value="" disabled>
+                  Choisir mon statut
+                </option>
+                <option value="micro">Micro-entreprise</option>
+                <option value="ei">Entreprise individuelle</option>
+                <option value="societe">Société (SASU, SARL, EURL…)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="font-bold" for="quiz-volume">
+                3. Factures émises par mois
+              </label>
+              <select
+                id="quiz-volume"
+                class="champ mt-1"
+                value={volume}
+                onChange={(e) => {
+                  ajuster('volume');
+                  setVolume(e.currentTarget.value as QuizReponses['facturesParMois']);
+                }}
+              >
+                <option value="moins-10">Moins de 10</option>
+                <option value="10-50">Entre 10 et 50</option>
+                <option value="plus-50">Plus de 50</option>
+              </select>
+            </div>
+          </div>
+        </section>
+        <section
+          class="surface-v4 assistant-etape"
+          id="quiz-besoins"
+          data-quiz-etape="2"
+          data-active={etape === 2 ? 'oui' : 'non'}
+          aria-labelledby="quiz-besoins-titre"
+        >
+          <p class="surtitre">Étape 2 / 3</p>
+          <h3 class="text-xl mt-1" id="quiz-besoins-titre" tabIndex={-1}>
+            Vos besoins de gestion
+          </h3>
+          <div class="assistant-besoins mt-3">
+            <fieldset>
+              <legend class="font-bold">
+                4. Avez-vous besoin d'un compte professionnel&nbsp;?
+              </legend>
+              <label class="choix mr-2">
+                <input
+                  type="radio"
+                  name="compte-pro"
+                  checked={comptePro}
+                  onChange={() => {
+                    setComptePro(true);
+                    ajuster('compte');
+                  }}
+                  onClick={() => ajuster('compte')}
+                />{' '}
+                Oui
+              </label>
+              <label class="choix">
+                <input
+                  type="radio"
+                  name="compte-pro"
+                  checked={!comptePro}
+                  onChange={() => {
+                    setComptePro(false);
+                    ajuster('compte');
+                  }}
+                  onClick={() => ajuster('compte')}
+                />{' '}
+                Non
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend class="font-bold">5. Travaillez-vous avec un expert-comptable&nbsp;?</legend>
+              <label class="choix mr-2">
+                <input
+                  type="radio"
+                  name="expert"
+                  checked={expert}
+                  onChange={() => {
+                    setExpert(true);
+                    ajuster('expert');
+                  }}
+                  onClick={() => ajuster('expert')}
+                />{' '}
+                Oui
+              </label>
+              <label class="choix">
+                <input
+                  type="radio"
+                  name="expert"
+                  checked={!expert}
+                  onChange={() => {
+                    setExpert(false);
+                    ajuster('expert');
+                  }}
+                  onClick={() => ajuster('expert')}
+                />{' '}
+                Non
+              </label>
+            </fieldset>
+          </div>
+        </section>
+        <section
+          class="surface-v4 assistant-etape"
+          id="quiz-fonctions"
+          data-quiz-etape="3"
+          data-active={etape === 3 ? 'oui' : 'non'}
+          aria-labelledby="quiz-fonctions-titre"
+        >
+          <p class="surtitre">Étape 3 / 3</p>
+          <h3 id="quiz-fonctions-titre" tabIndex={-1} class="text-xl mt-1">
+            Vos critères de choix
+          </h3>
+          <fieldset class="mt-3">
+            <legend class="font-bold">6. Fonctions indispensables (facultatif)</legend>
+            <p class="text-sm text-ink-soft">
+              Une absence vérifiée écarte le logiciel. Une fonction indispensable inconnue donne une
+              piste à vérifier, pas une recommandation.
+            </p>
+            <div class="assistant-options mt-3">
+              {(Object.keys(LIBELLES_FONCTIONS) as FonctionCle[]).map((f) => (
+                <label class="choix assistant-option" key={f}>
+                  <input
+                    type="checkbox"
+                    name="indispensables"
+                    value={f}
+                    checked={indispensables.includes(f)}
+                    onChange={(e) => {
+                      basculer(f, e.currentTarget.checked);
+                      ajuster('fonctions');
+                    }}
+                  />{' '}
+                  {LIBELLES_FONCTIONS[f]
+                    .replace(/^(les |l’|une )/, '')
+                    .replace(/^./, (c) => c.toUpperCase())}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </section>
+        <div class="assistant-commandes-etapes" aria-label="Navigation entre les étapes">
+          {etape > 1 && (
+            <button class="btn-ghost" type="button" onClick={() => allerEtape(etape - 1)}>
+              Retour
+            </button>
+          )}
+          {etape < 3 && (
+            <button class="btn-cta" type="button" onClick={() => allerEtape(etape + 1)}>
+              Continuer <span aria-hidden="true">→</span>
+            </button>
+          )}
+        </div>
+        <div class="assistant-final surface-v4">
+          <div>
+            <p class="font-semibold">Prêt à comparer&nbsp;?</p>
+            <p id="quiz-note" class="text-xs text-ink-soft mt-1">
+              Vérifiez les valeurs proposées si vous ne les avez pas ajustées&nbsp;: volume
+              inférieur à 10, compte pro et expert-comptable sur Non, aucune fonction cochée. Vos
+              réponses restent dans votre navigateur.
+            </p>
+          </div>
+          <button type="submit" class="btn-cta">
+            Voir ma recommandation <span aria-hidden="true">→</span>
+          </button>
+        </div>
       </form>
 
       <p role="status" class="sr-only">
@@ -277,7 +468,7 @@ export default function Quiz({ metiers, outils, recosParMetier }: Props) {
       </p>
 
       {resultat && (
-        <section class="mt-10">
+        <section class="mt-6 surface-v4 assistant-resultat">
           {metierInconnu && (
             <p class="en-bref mb-6 text-sm">
               {typographier(
@@ -315,7 +506,7 @@ export default function Quiz({ metiers, outils, recosParMetier }: Props) {
               <h2 ref={titreResultat} tabIndex={-1} class="titre-section">
                 Notre recommandation
               </h2>
-              <div class="mt-4">
+              <div class="mt-4 assistant-recommandation">
                 <p class="text-xl font-semibold">
                   <a href={`/logiciels/${resultat.recommande.slug}`}>{resultat.recommande.nom}</a>
                   <span class="pill ml-2 align-middle text-base font-normal">
@@ -383,10 +574,23 @@ export default function Quiz({ metiers, outils, recosParMetier }: Props) {
               )}
             </p>
           )}
-          <p class="mt-6">
-            <a href="/outils/coach">Construire mon plan de transition et mon budget</a> ·{' '}
-            <a href="/logiciels">Comparer toutes les solutions</a>
-          </p>
+          <div class="mt-6 flex flex-wrap gap-3 items-center">
+            {solutions.length >= 2 && (
+              <a
+                class="btn-ghost"
+                data-parcours="quiz-comparateur"
+                href={lienComparateur(solutions)}
+              >
+                Comparer les solutions retenues
+              </a>
+            )}
+            <a class="lien-fleche" href="/outils/coach">
+              Construire mon plan de transition et mon budget
+            </a>
+            <a class="text-sm" href="/logiciels">
+              Comparer toutes les solutions
+            </a>
+          </div>
         </section>
       )}
     </div>
