@@ -4,21 +4,39 @@ import { normaliserMetier } from '../../lib/quiz';
 interface Metier {
   nom: string;
   slug: string;
+  famille: string;
 }
 
-export default function RechercheMetier({ metiers }: { metiers: Metier[] }) {
+interface FamilleRecherche {
+  famille: string;
+  label: string;
+  nb: number;
+  hub: boolean;
+}
+
+export default function RechercheMetier({
+  metiers,
+  familles,
+}: {
+  metiers: Metier[];
+  familles: FamilleRecherche[];
+}) {
   const [saisie, setSaisie] = useState('');
   const terme = normaliserMetier(saisie).trim();
   const resultats = useMemo(() => {
     if (!terme) return [];
     const mots = terme.split(/\s+/);
     return metiers
-      .filter((m) => mots.every((mot) => normaliserMetier(m.nom).includes(mot)))
+      .filter((m) => mots.every((mot) => normaliserMetier(m.nom + ' ' + m.famille).includes(mot)))
       .sort((a, b) => {
         const priorite = (m: Metier) => Number(normaliserMetier(m.nom).startsWith(terme));
         return priorite(b) - priorite(a) || a.nom.localeCompare(b.nom, 'fr');
       });
   }, [metiers, terme]);
+
+  const famillesTrouvees = terme
+    ? familles.filter((f) => f.hub && normaliserMetier(f.label).includes(terme))
+    : [];
 
   return (
     <div class="recherche-metier">
@@ -59,6 +77,17 @@ export default function RechercheMetier({ metiers }: { metiers: Metier[] }) {
             : `${metiers.length} fiches métier avec obligations, exemples et logiciels.`}
         </p>
         <ul id="recherche-metier-resultats" class="recherche-metier-resultats">
+          {famillesTrouvees.map((f) => (
+            <li key={f.famille}>
+              <a href={`/metiers/${f.famille}`} data-parcours="accueil-recherche-metier">
+                <span>
+                  <strong>{f.label}</strong>{' '}
+                  <span class="text-xs text-ink-soft">({f.nb} métiers)</span>
+                </span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
           {resultats.slice(0, 6).map((m) => (
             <li key={m.slug}>
               <a

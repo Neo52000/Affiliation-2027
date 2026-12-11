@@ -31,18 +31,18 @@ const outils = outilsColl.map((o) => faitsQuiz(o.data));
   <Breadcrumb items={[{ label: 'Outils' }, { label: 'Quiz' }]} />
   <p class="surtitre mt-4">Outil</p>
   <h1 class="titre-page mt-3">Quel logiciel de facturation électronique pour vous&nbsp;?</h1>
-  <p class="chapo mt-5">
+  <p class="outil-intro mt-3">
     Répondez à {QUIZ_FORMAT} sur votre activité et vos fonctions indispensables&nbsp;: le quiz
     identifie les solutions adaptées et les points qui restent à confirmer.
   </p>
 
-  <div class="layout-article mt-6">
-    <div class="max-w-2xl">
+  <div class="quiz-page mt-5">
+    <div>
       <Quiz client:load metiers={metiers} outils={outils} recosParMetier={recosParMetier} />
     </div>
 
-    <aside class="colonne-appui" aria-label="Ce que vaut cette recommandation">
-      <div class="carte-appui">
+    <aside class="quiz-notes mt-8" aria-label="Ce que vaut cette recommandation">
+      <div class="surface-v4 p-4">
         <p class="carte-appui-titre">Comment elle est calculée</p>
         <ul class="mt-2 space-y-2 text-sm text-ink-soft">
           <li>Votre métier détermine les besoins réellement utiles.</li>
@@ -59,7 +59,7 @@ const outils = outilsColl.map((o) => faitsQuiz(o.data));
         </p>
       </div>
 
-      <div class="carte-appui">
+      <div class="surface-v4 p-4">
         <p class="carte-appui-titre">Pas encore de note</p>
         <p class="mt-2 text-sm text-ink-soft">
           Aucun logiciel n'est noté avant notre test. En attendant, la recommandation s'appuie sur
@@ -67,7 +67,7 @@ const outils = outilsColl.map((o) => faitsQuiz(o.data));
         </p>
       </div>
 
-      <div class="carte-appui">
+      <div class="surface-v4 p-4">
         <p class="carte-appui-titre">Vos échéances</p>
         <p class="mt-2 text-sm text-ink-soft">
           Savoir à quelle date vous êtes concerné, selon votre situation.

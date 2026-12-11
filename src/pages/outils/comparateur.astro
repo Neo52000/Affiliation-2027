@@ -20,11 +20,11 @@ const outils = (await getCollection('outils'))
   <Breadcrumb items={[{ label: 'Outils' }, { label: 'Comparateur' }]} />
   <p class="surtitre mt-4">Comparaison personnalisée · {outils.length} logiciels</p>
   <h1 class="titre-page mt-3">Choisissez vos logiciels, comparez les faits</h1>
-  <p class="chapo mt-5">
+  <p class="outil-intro mt-3">
     Deux à quatre solutions, les mêmes critères : coûts, services gratuits, fonctions et limites.
     Aucune coordonnée à fournir.
   </p>
-  <div class="mt-5">
+  <div class="mt-4">
     <Comparateur client:load outils={outils} />
   </div>
   <noscript>

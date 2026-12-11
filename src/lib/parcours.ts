@@ -15,7 +15,7 @@ export const PARCOURS = {
   },
   'accueil-recherche-metier': {
     origine: 'Accueil',
-    action: 'Ouvrir une fiche depuis la recherche métier',
+    action: 'Ouvrir une fiche ou famille depuis la recherche métier',
     href: '/#acces-familles',
     libelle: 'Trouver son métier',
   },

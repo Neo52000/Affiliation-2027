@@ -12,16 +12,16 @@ satisfaction ou hausse de conversion ne doit être déclarée avant mesure.
 
 ## Audit et changements
 
-| Parcours        | Problème V3                                                                          | Réponse V4                                                                                                                  |
-| --------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| Accueil         | Accès métier et quiz tardifs, nombreux appels concurrents                            | Recherche immédiate des 100 métiers, deux actions principales et chemin de transition en quatre étapes                      |
-| Catalogue       | Cartes peu distinctes, filtrage limité                                               | Statut PA explicite, statut de test, coût annuel sourcé, gratuité conditionnelle, filtres croisés, tri HT sans prix inventé |
-| Comparaison     | Colonne des critères occupait plus de la moitié de la largeur ; défilement difficile | Aperçu de chaque logiciel, matrice de largeur fixe (24 % pour les critères), preuves et limites conservées                  |
-| Gratuité        | Dernières colonnes masquées même sur ordinateur                                      | Tableau sur toute la largeur du guide et fiches par offre sur mobile                                                        |
-| Fiches métier   | Quelques recommandations seulement étaient en haut de page                           | Synthèse des solutions existantes pour chaque métier, quiz prérempli et comparaison directe                                 |
-| Fiches logiciel | Tarifs et limites essentiels éloignés de l'entrée                                    | Synthèse des coûts et conditions avec lien vers la source et les détails, bouton éditeur mobile inchangé                    |
-| Quiz            | Formulaire long ; résultats devenus obsolètes après modification                     | Trois étapes navigables, indicateur de réponses ajustées, valeurs proposées explicites, résultat actualisé sur demande      |
-| Coach           | Profil exemple peu explicite et budget isolé                                         | Plan d'action en trois étapes, préparation calculée, priorité, budget et comparateur depuis le résultat                     |
+| Parcours        | Problème V3                                                                          | Réponse V4                                                                                                                                                                     |
+| --------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Accueil         | Accès métier et quiz tardifs, nombreux appels concurrents                            | Recherche immédiate des 100 métiers, deux actions principales et chemin de transition en quatre étapes                                                                         |
+| Catalogue       | Cartes peu distinctes, filtrage limité                                               | Statut PA explicite, statut de test, coût annuel sourcé, gratuité conditionnelle, filtres croisés, tri HT sans prix inventé                                                    |
+| Comparaison     | Colonne des critères occupait plus de la moitié de la largeur ; défilement difficile | Aperçu de chaque logiciel, matrice de largeur fixe (24 % pour les critères), preuves et limites conservées                                                                     |
+| Gratuité        | Dernières colonnes masquées même sur ordinateur                                      | Tableau sur toute la largeur du guide et fiches par offre sur mobile                                                                                                           |
+| Fiches métier   | Quelques recommandations seulement étaient en haut de page                           | Synthèse des solutions existantes pour chaque métier, quiz prérempli et comparaison directe                                                                                    |
+| Fiches logiciel | Tarifs et limites essentiels éloignés de l'entrée                                    | Synthèse des coûts et conditions avec lien vers la source et les détails, bouton éditeur mobile inchangé                                                                       |
+| Quiz            | Formulaire long ; résultats devenus obsolètes après modification                     | Trois cartes côte à côte sur ordinateur, véritable mode pas à pas sur téléphone (avec vue globale possible), indicateur de réponses ajustées et résultat actualisé sur demande |
+| Coach           | Profil exemple peu explicite et budget isolé                                         | Plan d'action en trois étapes, préparation calculée, priorité, budget et comparateur depuis le résultat                                                                        |
 
 ## Invariants
 
@@ -43,7 +43,7 @@ Les tests `e2e/experience-v4.spec.ts` et les gardes-fous préexistants vérifien
 - matrice équilibrée à 1366 px, colonnes visibles dans le guide gratuit ;
 - absence de débordement de page à 320 px sur les huit pages principales ;
 - accès immédiat à la synthèse des fiches et maintien des boutons éditeurs ;
-- progression réelle, résultat non périmé après modification et comparateur prérempli ;
+- progression réelle, navigation pas à pas sur téléphone, valeurs conservées au retour, résultat non périmé après modification et comparateur prérempli ;
 - conservation de l'indexation, du maillage, des sources et de la CSP.
 
 La disponibilité des comptes d'affiliation et les tests pratiques dans les

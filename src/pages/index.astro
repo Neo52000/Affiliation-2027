@@ -125,7 +125,15 @@ const etatTests = phraseEtatTests(outilsColl.length, nbTestes);
         </a>
       </div>
       <div class="accueil-recherche mt-5">
-        <RechercheMetier client:load metiers={metiersQuiz} />
+        <RechercheMetier
+          client:load
+          metiers={metiersColl.map((m) => ({
+            nom: m.data.nom,
+            slug: m.data.slug,
+            famille: FAMILLE_LABELS[m.data.famille],
+          }))}
+          familles={famillesActives}
+        />
       </div>
     </div>
 
@@ -251,6 +259,12 @@ const etatTests = phraseEtatTests(outilsColl.length, nbTestes);
     </p>
     <div class="mt-6">
       <Quiz client:idle metiers={metiersQuiz} outils={outilsQuiz} recosParMetier={recosParMetier} />
+      <noscript>
+        <p>
+          Sans JavaScript, retrouvez les recommandations dans les{' '}
+          <a href="#acces-familles">fiches métier</a>.
+        </p>
+      </noscript>
     </div>
   </section>
 

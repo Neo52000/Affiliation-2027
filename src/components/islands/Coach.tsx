@@ -87,7 +87,7 @@ export default function Coach({ outils, offres }: Props) {
   return (
     <div class="space-y-8">
       <form
-        class="assistant-form"
+        class="assistant-form coach-assistant"
         onInput={() => {
           debut();
           setResultat(null);

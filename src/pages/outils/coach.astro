@@ -29,7 +29,7 @@ const offres = outils.map((o) => {
   <Breadcrumb items={[{ label: 'Outils' }, { label: 'Efacture Coach' }]} />
   <p class="surtitre mt-4">Efacture Coach · Gratuit</p>
   <h1 class="titre-page mt-3">Votre plan de transition vers la facturation électronique</h1>
-  <p class="chapo mt-5">
+  <p class="outil-intro mt-3">
     Évaluez votre préparation, comparez les solutions et adaptez votre budget. Un diagnostic guidé
     par des règles vérifiables, pas un certificat de conformité.
   </p>
@@ -44,7 +44,7 @@ const offres = outils.map((o) => {
       Checklist CSV à compléter
     </a>
   </div>
-  <div class="mt-6 max-w-4xl">
+  <div class="mt-6">
     <Coach client:load outils={outils.map(faitsQuiz)} offres={offres} />
   </div>
   <noscript>

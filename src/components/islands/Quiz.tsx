@@ -41,6 +41,35 @@ export default function Quiz({ metiers, outils, recosParMetier }: Props) {
     Number(Boolean(metierSaisi.trim())) + Number(Boolean(statut)) + reponsesAjustees.length;
   // Saisie de métier non reconnue au moment du calcul (message dans le résultat).
   const [metierInconnu, setMetierInconnu] = useState<string | null>(null);
+  const [etape, setEtape] = useState(1);
+  const [mode, setMode] = useState<'auto' | 'guide' | 'tout'>('auto');
+  const [petitEcran, setPetitEcran] = useState(false);
+  const guide = mode === 'guide' || (mode === 'auto' && petitEcran);
+  const titresEtapes = ['quiz-profil', 'quiz-besoins', 'quiz-fonctions'] as const;
+
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 47.99rem)');
+    const synchroniser = () => setPetitEcran(media.matches);
+    synchroniser();
+    media.addEventListener('change', synchroniser);
+    return () => media.removeEventListener('change', synchroniser);
+  }, []);
+
+  const allerEtape = (n: number) => {
+    if (n < 1 || n > titresEtapes.length) return;
+    if (n > 1 && !statut) {
+      setEtape(1);
+      requestAnimationFrame(() => {
+        const champ = document.getElementById('quiz-statut') as HTMLSelectElement | null;
+        champ?.focus();
+        champ?.reportValidity();
+      });
+      return;
+    }
+    setEtape(n);
+    requestAnimationFrame(() => document.getElementById(titresEtapes[n - 1] + '-titre')?.focus());
+  };
+
   const titreResultat = useRef<HTMLHeadingElement>(null);
   const commence = useRef(false);
 
@@ -71,6 +100,10 @@ export default function Quiz({ metiers, outils, recosParMetier }: Props) {
 
   const calculer = (e: Event) => {
     e.preventDefault();
+    if (guide && etape < 3) {
+      allerEtape(etape + 1);
+      return;
+    }
     if (!statut) return;
     // Envoi direct avec les valeurs par défaut : le quiz compte aussi comme commencé.
     signalerDebut();
@@ -166,7 +199,9 @@ export default function Quiz({ metiers, outils, recosParMetier }: Props) {
           signalerDebut();
           setResultat(null);
         }}
-        class="assistant-form"
+        class="assistant-form quiz-assistant js-seul"
+        data-mode={mode}
+        data-etape={etape}
         aria-describedby="quiz-note"
       >
         <div class="assistant-reperes">
@@ -175,15 +210,21 @@ export default function Quiz({ metiers, outils, recosParMetier }: Props) {
             <span class="etat-puce etat-inclus">Gratuit, sans compte</span>
           </div>
           <nav aria-label="Étapes du quiz" class="assistant-etapes mt-3">
-            <a href="#quiz-profil">
-              <span aria-hidden="true">1</span> Activité
-            </a>
-            <a href="#quiz-besoins">
-              <span aria-hidden="true">2</span> Besoins
-            </a>
-            <a href="#quiz-fonctions">
-              <span aria-hidden="true">3</span> Critères
-            </a>
+            {titresEtapes.map((id, i) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                aria-current={guide && etape === i + 1 ? 'step' : undefined}
+                onClick={(e) => {
+                  if (guide) {
+                    e.preventDefault();
+                    allerEtape(i + 1);
+                  } else setEtape(i + 1);
+                }}
+              >
+                <span aria-hidden="true">{i + 1}</span> {['Activité', 'Besoins', 'Critères'][i]}
+              </a>
+            ))}
           </nav>
           <progress
             class="assistant-progress mt-3"
@@ -195,14 +236,26 @@ export default function Quiz({ metiers, outils, recosParMetier }: Props) {
             {nbPersonnalisees} sur 6 questions renseignées ou ajustées. Les fonctions sont
             facultatives.
           </p>
+          <button
+            class="assistant-mode text-sm mt-2"
+            type="button"
+            onClick={() => {
+              if (!guide && !statut) setEtape(1);
+              setMode(guide ? 'tout' : 'guide');
+            }}
+          >
+            {guide ? 'Afficher toutes les questions' : 'Mode pas à pas'}
+          </button>
         </div>
         <section
           class="surface-v4 assistant-etape"
           id="quiz-profil"
+          data-quiz-etape="1"
+          data-active={etape === 1 ? 'oui' : 'non'}
           aria-labelledby="quiz-profil-titre"
         >
           <p class="surtitre">Étape 1 / 3</p>
-          <h3 class="text-xl mt-1" id="quiz-profil-titre">
+          <h3 class="text-xl mt-1" id="quiz-profil-titre" tabIndex={-1}>
             Votre activité
           </h3>
           <p class="text-xs text-ink-soft mt-2">
@@ -273,10 +326,12 @@ export default function Quiz({ metiers, outils, recosParMetier }: Props) {
         <section
           class="surface-v4 assistant-etape"
           id="quiz-besoins"
+          data-quiz-etape="2"
+          data-active={etape === 2 ? 'oui' : 'non'}
           aria-labelledby="quiz-besoins-titre"
         >
           <p class="surtitre">Étape 2 / 3</p>
-          <h3 class="text-xl mt-1" id="quiz-besoins-titre">
+          <h3 class="text-xl mt-1" id="quiz-besoins-titre" tabIndex={-1}>
             Vos besoins de gestion
           </h3>
           <div class="assistant-besoins mt-3">
@@ -346,10 +401,12 @@ export default function Quiz({ metiers, outils, recosParMetier }: Props) {
         <section
           class="surface-v4 assistant-etape"
           id="quiz-fonctions"
+          data-quiz-etape="3"
+          data-active={etape === 3 ? 'oui' : 'non'}
           aria-labelledby="quiz-fonctions-titre"
         >
           <p class="surtitre">Étape 3 / 3</p>
-          <h3 id="quiz-fonctions-titre" class="text-xl mt-1">
+          <h3 id="quiz-fonctions-titre" tabIndex={-1} class="text-xl mt-1">
             Vos critères de choix
           </h3>
           <fieldset class="mt-3">
@@ -379,13 +436,25 @@ export default function Quiz({ metiers, outils, recosParMetier }: Props) {
             </div>
           </fieldset>
         </section>
+        <div class="assistant-commandes-etapes" aria-label="Navigation entre les étapes">
+          {etape > 1 && (
+            <button class="btn-ghost" type="button" onClick={() => allerEtape(etape - 1)}>
+              Retour
+            </button>
+          )}
+          {etape < 3 && (
+            <button class="btn-cta" type="button" onClick={() => allerEtape(etape + 1)}>
+              Continuer <span aria-hidden="true">→</span>
+            </button>
+          )}
+        </div>
         <div class="assistant-final surface-v4">
           <div>
             <p class="font-semibold">Prêt à comparer&nbsp;?</p>
             <p id="quiz-note" class="text-xs text-ink-soft mt-1">
-              Vérifiez les réponses proposées (volume inférieur à 10, compte pro et expert-comptable
-              sur Non, aucune fonction cochée) si vous ne les avez pas ajustées. Recommandation
-              issue des faits vérifiés. Aucune donnée personnelle envoyée.
+              Vérifiez les valeurs proposées si vous ne les avez pas ajustées&nbsp;: volume
+              inférieur à 10, compte pro et expert-comptable sur Non, aucune fonction cochée. Vos
+              réponses restent dans votre navigateur.
             </p>
           </div>
           <button type="submit" class="btn-cta">

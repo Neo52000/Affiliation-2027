@@ -20,6 +20,10 @@ test('accueil : recherche métier immédiate, insensible aux accents et au clavi
   const recherche = page.getByLabel('Recherchez votre métier');
   await hydrater(page);
   await expect(recherche).toBeInViewport();
+  await recherche.fill('artisan');
+  await expect(
+    page.locator('#recherche-metier-resultats a[href="/metiers/artisanat"]'),
+  ).toBeVisible();
   await recherche.fill('LIBRAIRE PAPETIER');
   const fiche = page.locator(
     '#recherche-metier-resultats a[href="/facturation-electronique/libraire-papetier"]',
@@ -44,7 +48,11 @@ test('accueil : recherche métier immédiate, insensible aux accents et au clavi
 test('catalogue : filtre fondé sur les preuves, prix HT et sélection entre les filtres', async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
   await page.goto('/logiciels');
+  await expect(
+    page.locator('[data-catalogue]').first().getByText('Abonnement relevé sur 12 mois'),
+  ).toBeInViewport();
   const gratuit = page.getByLabel('Offre gratuite', { exact: true });
   await gratuit.selectOption('reception');
   expect(await page.locator('[data-catalogue]:visible').count()).toBeGreaterThan(0);
@@ -181,4 +189,42 @@ test('navigation et catalogue restent utilisables sans JavaScript', async ({ bro
   await expect(page.getByRole('link', { name: 'Axonaut', exact: true })).toBeVisible();
   await sansDebordement(page);
   await ctx.close();
+});
+
+test('quiz mobile : étapes guidées, validation du statut et retour sans perte de réponses', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.route('**/api/mesure', (route) => route.fulfill({ status: 204 }));
+  await page.goto('/outils/quiz');
+  await hydrater(page);
+  await expect(page.locator('#quiz-profil')).toBeVisible();
+  await expect(page.locator('#quiz-besoins')).toBeHidden();
+  await expect(page.locator('#quiz-fonctions')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Voir ma recommandation' })).toBeHidden();
+  await page.getByRole('button', { name: 'Continuer' }).click();
+  await expect(page.getByLabel('2. Votre statut')).toBeFocused();
+  await page.getByLabel('1. Votre métier').fill('Plombier');
+  await page.getByLabel('2. Votre statut').selectOption('micro');
+  await page.getByRole('button', { name: 'Continuer' }).click();
+  await expect(page.locator('#quiz-besoins-titre')).toBeFocused();
+  await expect(page.locator('#quiz-profil')).toBeHidden();
+  await page
+    .getByRole('group', { name: /besoin d'un compte professionnel/ })
+    .getByLabel('Non')
+    .check();
+  await page.getByRole('button', { name: 'Retour' }).click();
+  await expect(page.getByLabel('1. Votre métier')).toHaveValue('Plombier');
+  await expect(page.getByLabel('2. Votre statut')).toHaveValue('micro');
+  await page.getByRole('button', { name: 'Continuer' }).click();
+  await page.getByRole('button', { name: 'Continuer' }).click();
+  await expect(page.locator('#quiz-fonctions-titre')).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Voir ma recommandation' })).toBeVisible();
+  await page.getByRole('button', { name: 'Voir ma recommandation' }).click();
+  await expect(page.getByRole('heading', { name: 'Notre recommandation' })).toBeFocused();
+  await page.getByRole('button', { name: 'Afficher toutes les questions' }).click();
+  await expect(page.locator('#quiz-profil')).toBeVisible();
+  await expect(page.locator('#quiz-besoins')).toBeVisible();
+  await expect(page.locator('#quiz-fonctions')).toBeVisible();
+  await sansDebordement(page);
 });

@@ -25,11 +25,11 @@ const nbPA = outils.filter((o) => o.est_plateforme_agreee.valeur === true).lengt
     <div>
       <p class="surtitre">Catalogue indépendant</p>
       <h1 class="titre-page mt-3">Comparer les logiciels de facturation électronique</h1>
-      <p class="chapo mt-4">
-        Explorez les solutions selon vos besoins. Sélectionnez jusqu’à quatre logiciels pour
-        comparer leurs coûts et leurs fonctions.
+      <p class="outil-intro mt-3">
+        Choisissez deux à quatre logiciels pour comparer leurs coûts, fonctions et services
+        gratuits.
       </p>
-      <p class="mt-3 text-sm text-ink-soft">
+      <p class="mt-2 text-xs text-ink-soft">
         Documentation datée, tarifs indicatifs et données inconnues signalées. Aucune note avant un
         test réel.
       </p>
@@ -49,39 +49,32 @@ const nbPA = outils.filter((o) => o.est_plateforme_agreee.valeur === true).lengt
       </div>
     </div>
   </header>
-  <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 items-center text-sm">
-    <a class="lien-fleche" href="/outils/comparateur">
-      Comparer jusqu’à quatre logiciels
-    </a>
-    <a class="lien-fleche" href="/outils/coach">
-      Mon diagnostic de transition
-    </a>
-    <a class="lien-fleche" href="/comparatif">
-      Comparatifs deux à deux
-    </a>
-    <a class="lien-fleche" href="/plateformes-agreees">
-      Registre complet DGFiP
-    </a>
-  </div>
-  <section class="js-seul surface-v4 catalogue-filtres mt-6 p-4" aria-label="Filtrer les logiciels">
+  <section class="js-seul surface-v4 catalogue-filtres mt-5 p-3" aria-label="Filtrer les logiciels">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <h2 class="font-bold text-lg">Affiner la sélection</h2>
+      <p class="text-sm text-ink-soft" id="catalogue-compte" role="status">
+        {outils.length} solutions sur {outils.length}
+      </p>
       <button type="button" id="catalogue-reinitialiser" class="btn-ghost text-sm">
         Réinitialiser les filtres
       </button>
     </div>
     <div class="catalogue-filtres-grille mt-3">
-      <label class="text-sm font-medium">
-        Nom ou public cible
+      <div class="catalogue-filtre">
+        <label class="text-sm font-medium" for="catalogue-recherche">
+          Nom ou public cible
+        </label>
         <input
           class="champ mt-1 w-full"
           id="catalogue-recherche"
           type="search"
           placeholder="Axonaut, TPE, artisan…"
         />
-      </label>
-      <label class="text-sm font-medium">
-        Offre gratuite
+      </div>
+      <div class="catalogue-filtre">
+        <label class="text-sm font-medium" for="catalogue-gratuit">
+          Offre gratuite
+        </label>
         <select class="champ mt-1 w-full" id="catalogue-gratuit">
           <option value="">Toutes</option>
           <option value="true">Gratuité avec conditions</option>
@@ -89,9 +82,11 @@ const nbPA = outils.filter((o) => o.est_plateforme_agreee.valeur === true).lengt
           <option value="false">Pas d’offre gratuite (confirmé)</option>
           <option value="inconnu">Gratuité à confirmer</option>
         </select>
-      </label>
-      <label class="text-sm font-medium">
-        Fonction confirmée (toutes offres)
+      </div>
+      <div class="catalogue-filtre">
+        <label class="text-sm font-medium" for="catalogue-fonction">
+          Fonction confirmée (toutes offres)
+        </label>
         <select class="champ mt-1 w-full" id="catalogue-fonction">
           <option value="">Toutes</option>
           <option value="reception">Réception électronique</option>
@@ -104,22 +99,21 @@ const nbPA = outils.filter((o) => o.est_plateforme_agreee.valeur === true).lengt
           <option value="export_comptable">Export comptable</option>
           <option value="app_mobile">Application mobile</option>
         </select>
-      </label>
-      <label class="text-sm font-medium">
-        Trier par
+      </div>
+      <div class="catalogue-filtre">
+        <label class="text-sm font-medium" for="catalogue-tri">
+          Trier par
+        </label>
         <select class="champ mt-1 w-full" id="catalogue-tri">
           <option value="nom">Nom (A à Z)</option>
           <option value="prix">Coût annuel HT croissant</option>
         </select>
-      </label>
+      </div>
     </div>
-    <p class="mt-3 text-sm text-ink-soft" id="catalogue-compte" role="status">
-      {outils.length} solutions sur {outils.length}
-    </p>
   </section>
-  <p class="mt-4 text-xs text-ink-soft">
-    Le coût annuel correspond à l'abonnement relevé le moins cher en HT (ou TTC si aucun tarif HT),
-    hors options et frais ponctuels. Le tri par coût place les tarifs non comparables en dernier.
+  <p class="mt-3 text-xs text-ink-soft">
+    Abonnement annuel relevé le moins cher en HT (ou TTC sans tarif HT), hors options et frais
+    ponctuels. Tri sur les prix HT uniquement.
   </p>
   <p class="js-seul mt-2 text-sm text-ink-soft">
     Cochez les solutions à comparer. Une sélection reste active lorsque vous changez les filtres.
@@ -214,6 +208,20 @@ const nbPA = outils.filter((o) => o.est_plateforme_agreee.valeur === true).lengt
         </article>
       );
     })}
+  </div>
+  <div class="mt-6 border-t border-border pt-4 flex flex-wrap gap-x-5 gap-y-2 items-center text-sm">
+    <a class="lien-fleche" href="/outils/comparateur">
+      Comparer jusqu’à quatre logiciels
+    </a>
+    <a class="lien-fleche" href="/outils/coach">
+      Mon diagnostic de transition
+    </a>
+    <a class="lien-fleche" href="/comparatif">
+      Comparatifs deux à deux
+    </a>
+    <a class="lien-fleche" href="/plateformes-agreees">
+      Registre complet DGFiP
+    </a>
   </div>
   <div id="catalogue-vide" class="surface-v4 text-center p-6 mt-4" hidden>
     <h2 class="text-xl">Aucune solution ne correspond à ces filtres.</h2>
