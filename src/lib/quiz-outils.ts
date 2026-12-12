@@ -7,11 +7,13 @@ import type { OutilFacts } from './quiz.ts';
 import { libelleStatutTest } from './statut-test.ts';
 
 export function faitsQuiz(d: Outil): OutilFacts & { urlOfficielle: string; libelleTest: string } {
+  const offreComptePro = d.offre_minimale?.compte_pro?.offre;
   return {
     slug: d.slug,
     nom: d.nom,
     plateformeAgreee: d.est_plateforme_agreee.valeur,
     comptePro: d.fonctionnalites.compte_pro,
+    ...(offreComptePro ? { offreComptePro } : {}),
     compta: d.fonctionnalites.compta,
     lienExpertComptable: d.fonctionnalites.lien_expert_comptable,
     fonctions: {

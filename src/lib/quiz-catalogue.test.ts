@@ -4,12 +4,32 @@ import { describe, it, expect } from 'vitest';
 import { outilSchema } from './schemas';
 import { faitsQuiz } from './quiz-outils';
 import { recommander } from './quiz';
+import { coutFonction } from './tarifs';
+import abby from '../content/outils/abby.json';
 import metier from '../content/metiers/libraire-papetier.json';
 const dir = new URL('../content/outils/', import.meta.url).pathname;
 const outils = readdirSync(dir)
   .filter((f) => f.endsWith('.json'))
   .map((f) => faitsQuiz(outilSchema.parse(JSON.parse(readFileSync(join(dir, f), 'utf8')))));
 describe('catalogue étendu', () => {
+  it('indique la formule Abby Plus pour un profil qui demande un compte professionnel', () => {
+    const fiche = outilSchema.parse(abby);
+    const r = recommander(
+      {
+        metierSlug: null,
+        statut: 'micro',
+        facturesParMois: 'moins-10',
+        besoinComptePro: true,
+        expertComptable: false,
+      },
+      [faitsQuiz(fiche)],
+      {},
+    );
+    expect(r.recommande?.slug).toBe('abby');
+    expect(r.recommande?.justification).toContain('compte professionnel à partir de l’offre Plus');
+    expect(coutFonction(fiche, 'compte_pro')).toEqual({ montant: 180, base: 'HT', offre: 'Plus' });
+  });
+
   it('une société à fort volume et export indispensable ne reçoit pas Abby par simple héritage', () => {
     const r = recommander(
       {
