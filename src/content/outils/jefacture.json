@@ -7,17 +7,34 @@
     "date_immatriculation": "2025-12-18",
     "source": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees"
   },
-  "offre_gratuite": null,
+  "offre_gratuite": {
+    "valeur": true,
+    "limites": "Freemium, jusqu’à 5 factures par mois, un utilisateur et un an d’archivage. ECMA recommande cette formule aux micro-entrepreneurs sans expert-comptable. Périmètre des flux PA à confirmer",
+    "couverture_pa": {
+      "offre": "Freemium",
+      "date_releve": "2026-12-12"
+    }
+  },
   "plans": [
     {
-      "nom": "Offre Entreprises (à confirmer)",
-      "montant": null,
+      "nom": "Premium (240 factures par an)",
+      "montant": 54,
+      "devise": "EUR",
+      "base": "HT",
+      "periodicite": "an",
+      "engagement": "Abonnement annuel, module de paiement en option",
+      "date_releve": "2026-12-12",
+      "url_source": "https://ecma-solutions.com/server-api/public/ressources-ecma/content/tarifs-abonnements-jefacture-entreprises"
+    },
+    {
+      "nom": "Premium (20 factures par mois)",
+      "montant": 5,
       "devise": "EUR",
       "base": "HT",
       "periodicite": "mois",
-      "engagement": null,
-      "date_releve": null,
-      "url_source": "https://ecma-solutions.com/produits-entreprise/jefacture"
+      "engagement": "Abonnement mensuel, module de paiement en option",
+      "date_releve": "2026-12-12",
+      "url_source": "https://ecma-solutions.com/server-api/public/ressources-ecma/content/tarifs-abonnements-jefacture-entreprises"
     }
   ],
   "cible": ["TPE", "PME", "entreprises suivies par un expert-comptable"],
@@ -48,10 +65,10 @@
   ],
   "points_faibles": [
     "Certaines fonctions nécessitent le rattachement au compte du cabinet",
-    "Consulter l’éditeur ou le cabinet pour le prix et les options"
+    "Le tarif Premium dépend du volume de factures. Le module de paiement est facturé séparément"
   ],
   "statut_test": "a_tester",
-  "date_maj": "2026-12-10",
+  "date_maj": "2026-12-12",
   "sources": [
     {
       "objet": "Immatriculation définitive DGFiP : jefacture.com",
@@ -62,6 +79,11 @@
       "objet": "Offre Entreprises",
       "url": "https://ecma-solutions.com/produits-entreprise/jefacture",
       "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Tarifs et limites des offres Freemium et Premium selon la brochure ECMA en vigueur au 17 novembre 2026",
+      "url": "https://ecma-solutions.com/server-api/public/ressources-ecma/content/tarifs-abonnements-jefacture-entreprises",
+      "date_releve": "2026-12-12"
     },
     {
       "objet": "Offre expert-comptable",
