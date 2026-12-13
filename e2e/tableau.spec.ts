@@ -51,3 +51,23 @@ test('sélection conservée entre recherches et transmise au comparateur', async
   await expect(page.getByLabel('Logiciel 1', { exact: true })).toHaveValue('b2brouter');
   await expect(page.getByLabel('Logiciel 2', { exact: true })).toHaveValue('dext');
 });
+
+test('mobile : retirer un logiciel masqué sans perdre la recherche', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/comparatif/classement');
+  const recherche = page.locator('#recherche');
+  for (const slug of ['b2brouter', 'dext']) {
+    await recherche.fill(slug);
+    await page.locator('.choix input[value="' + slug + '"]').check();
+  }
+  await expect(page.locator('#ouvrir')).toBeVisible();
+  await expect(page.locator('.choix input[value="b2brouter"]')).toBeHidden();
+  await page.getByRole('button', { name: /Retirer B2Brouter/i }).click();
+  await expect(recherche).toHaveValue('dext');
+  await expect(page.locator('#ouvrir')).toBeHidden();
+  const dernier = page.getByRole('button', { name: /Retirer Dext/i });
+  await expect(dernier).toBeFocused();
+  await dernier.press('Enter');
+  await expect(recherche).toBeFocused();
+  await expect(page.locator('#selection')).toBeHidden();
+});

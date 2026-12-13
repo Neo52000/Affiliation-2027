@@ -167,6 +167,7 @@ const logiciels = (await getCollection('outils'))
     </table>
   </div>
   <div id="selection" hidden>
+    <div id="liste-choix"></div>
     <span role="status" id="retenus"></span>
     <button type="button" class="btn-ghost" id="vider">
       Tout retirer
@@ -190,6 +191,25 @@ const logiciels = (await getCollection('outils'))
   .choix input {
     width: 1.2rem;
     height: 1.2rem;
+  }
+  #liste-choix {
+    display: flex;
+    gap: 0.4rem;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  #liste-choix :global(button) {
+    background: #e9f5f2;
+    border-radius: 1rem;
+    color: #15483f;
+    min-height: 44px;
+    padding: 0.3rem 0.7rem;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  #liste-choix :global(button:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
   }
   #selection:not([hidden]) {
     position: sticky;
@@ -271,11 +291,29 @@ const logiciels = (await getCollection('outils'))
     });
     document.getElementById('selection')!.hidden = n === 0;
     document.getElementById('libre')!.hidden = n > 0;
+    const liste = document.getElementById('liste-choix')!;
+    liste.replaceChildren(
+      ...choix.map((c, i) => {
+        const nom = c.closest('tr')!.dataset.nom!;
+        const bouton = document.createElement('button');
+        bouton.type = 'button';
+        bouton.textContent = nom + ' ×';
+        bouton.setAttribute('aria-label', 'Retirer ' + nom);
+        bouton.addEventListener('click', () => {
+          c.checked = false;
+          synchroniser();
+          const restants = liste.querySelectorAll('button');
+          (
+            restants[Math.min(i, restants.length - 1)] ?? document.getElementById('recherche')!
+          ).focus();
+        });
+        return bouton;
+      }),
+    );
     document.getElementById('retenus')!.textContent =
       n +
-      '/4 · ' +
-      choix.map((c) => c.closest('tr')!.dataset.nom).join(', ') +
-      (n === 1 ? ' · Choisissez encore un logiciel' : '');
+      '/4' +
+      (n === 1 ? ' · Choisissez encore un logiciel' : n === 4 ? ' · Sélection complète' : '');
     ouvrir.hidden = n < 2;
     ouvrir.href = lienComparateur(choix.map((c) => c.value));
   }
