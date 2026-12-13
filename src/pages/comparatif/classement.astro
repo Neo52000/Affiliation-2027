@@ -10,6 +10,7 @@ const euros = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR
 const logiciels = (await getCollection('outils'))
   .map(({ data }) => {
     const fonctions = Object.entries(LIBELLES_FONCTIONS_OUTIL).map(([cle, nom]) => ({
+      cle,
       nom,
       valeur: data.fonctionnalites[cle as keyof typeof data.fonctionnalites],
     }));
@@ -57,6 +58,15 @@ const logiciels = (await getCollection('outils'))
       </select>
     </label>
     <label class="catalogue-filtre">
+      Fonction confirmée
+      <select id="fonction" aria-describedby="portee">
+        <option value="">Toutes</option>
+        {Object.entries(LIBELLES_FONCTIONS_OUTIL).map(([cle, nom]) => (
+          <option value={cle}>{nom}</option>
+        ))}
+      </select>
+    </label>
+    <label class="catalogue-filtre">
       Trier par
       <select id="ordre">
         <option value="nom">Nom</option>
@@ -69,6 +79,10 @@ const logiciels = (await getCollection('outils'))
     </button>
     <p role="status" id="total"></p>
   </form>
+  <p id="portee" class="mt-3 text-sm">
+    Le filtre retient les fonctions confirmées pour le logiciel. Elles peuvent nécessiter un
+    abonnement payant, même si une offre gratuite existe.
+  </p>
   <p class="mt-3 text-sm">
     Les quatre critères PA sont la désignation, la réception, l’émission et l’e-reporting.{' '}
     <a href="/guides/logiciel-facturation-electronique-gratuit">Voir les preuves par offre</a>.
@@ -90,6 +104,10 @@ const logiciels = (await getCollection('outils'))
             data-nom={o.nom}
             data-public={o.cible.join(' ')}
             data-prix={o.prix?.base === 'HT' ? o.prix.montant : undefined}
+            data-fonctions={o.fonctions
+              .filter((f) => f.valeur === true)
+              .map((f) => f.cle)
+              .join(' ')}
             data-indice={o.connus}
             data-gratuit={
               couvertureGratuiteComplete(o) ? 'complete' : o.offre_gratuite?.valeur ? 'oui' : ''
@@ -200,6 +218,7 @@ const logiciels = (await getCollection('outils'))
   const form = document.querySelector<HTMLFormElement>('#filtres')!;
   const recherche = document.querySelector<HTMLInputElement>('#recherche')!;
   const gratuit = document.querySelector<HTMLSelectElement>('#gratuit')!;
+  const fonction = document.querySelector<HTMLSelectElement>('#fonction')!;
   const ordre = document.querySelector<HTMLSelectElement>('#ordre')!;
   const corps = document.querySelector<HTMLTableSectionElement>('#solutions')!;
   const lignes = Array.from(corps.rows);
@@ -215,6 +234,7 @@ const logiciels = (await getCollection('outils'))
       const d = ligne.dataset;
       ligne.hidden =
         !normaliser(d.nom + ' ' + d.public).includes(filtre) ||
+        (fonction.value !== '' && !d.fonctions!.split(' ').includes(fonction.value)) ||
         (gratuit.value === 'oui' && !d.gratuit) ||
         (gratuit.value === 'complete' && d.gratuit !== 'complete');
       if (!ligne.hidden) nombre++;
