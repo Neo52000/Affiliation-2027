@@ -159,6 +159,9 @@ export default function Comparateur({ outils }: { outils: FaitsComparateur[] }) 
                       {fmt.format(o.prix.montant)} <small>{o.prix.base}</small>
                     </p>
                     <p class="text-xs">{o.prix.nom}</p>
+                    {o.prix.engagement && (
+                      <p class="mt-1 text-xs text-ink-soft">{o.prix.engagement}</p>
+                    )}
                     {o.prix.source && o.prix.date && (
                       <a class="text-xs" href={o.prix.source} rel="noopener">
                         Tarif du {formatDateFr(o.prix.date)}

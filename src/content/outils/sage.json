@@ -11,23 +11,23 @@
   "plans": [
     {
       "nom": "Starter",
-      "montant": null,
+      "montant": 25,
       "devise": "EUR",
       "base": "HT",
       "periodicite": "mois",
-      "engagement": null,
-      "date_releve": null,
-      "url_source": "https://www.sage.com/fr-fr/produits/sage-active/"
+      "engagement": "Facturation mensuelle, tarif standard hors promotion",
+      "date_releve": "2026-12-13",
+      "url_source": "https://www.sage.com/fr-fr/-/media/files/sagedotcom/france/documents/terms_and_conditions/current/cgu/guide-produits-et-tarifs-sans-spc-20261016.pdf#page=7"
     },
     {
       "nom": "Essentials",
-      "montant": null,
+      "montant": 49,
       "devise": "EUR",
       "base": "HT",
       "periodicite": "mois",
-      "engagement": null,
-      "date_releve": null,
-      "url_source": "https://www.sage.com/fr-fr/produits/sage-active/"
+      "engagement": "Facturation mensuelle, tarif standard hors promotion",
+      "date_releve": "2026-12-13",
+      "url_source": "https://www.sage.com/fr-fr/-/media/files/sagedotcom/france/documents/terms_and_conditions/current/cgu/guide-produits-et-tarifs-sans-spc-20261016.pdf#page=7"
     }
   ],
   "cible": ["TPE", "PME", "artisans", "commerçants"],
@@ -58,10 +58,11 @@
   ],
   "points_faibles": [
     "Dépassements facturés à la consommation",
-    "Prix et options à confirmer ; distinct de Sage Holding France, entrée en attente"
+    "Le nombre d’utilisateurs inclus et le tarif des factures supplémentaires varient selon les documents de Sage. À confirmer sur le devis",
+    "Le registre DGFiP présente une entrée distincte pour Sage Holding France parmi les dossiers en attente"
   ],
   "statut_test": "a_tester",
-  "date_maj": "2026-12-10",
+  "date_maj": "2026-12-13",
   "sources": [
     {
       "objet": "Immatriculation définitive DGFiP : SAGE",
@@ -72,6 +73,21 @@
       "objet": "Produit Sage Active et intégration",
       "url": "https://www.sage.com/fr-fr/produits/sage-active/",
       "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Guide Sage des produits et tarifs HT du 16 octobre 2026",
+      "url": "https://www.sage.com/fr-fr/-/media/files/sagedotcom/france/documents/terms_and_conditions/current/cgu/guide-produits-et-tarifs-sans-spc-20261016.pdf#page=7",
+      "date_releve": "2026-12-13"
+    },
+    {
+      "objet": "Page Starter et FAQ tarifaire",
+      "url": "https://www.sage.com/fr-fr/produits/sage-active/starter/",
+      "date_releve": "2026-12-13"
+    },
+    {
+      "objet": "Page Essentials et FAQ tarifaire",
+      "url": "https://www.sage.com/fr-fr/produits/sage-active/essentials/",
+      "date_releve": "2026-12-13"
     },
     {
       "objet": "Plafonds PA",

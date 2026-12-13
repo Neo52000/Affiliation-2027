@@ -40,9 +40,9 @@
       "devise": "EUR",
       "base": "HT",
       "periodicite": "an",
-      "engagement": "12 mois, renouvelés automatiquement",
-      "date_releve": "2026-10-23",
-      "url_source": "https://www.tiime.fr/tarifs"
+      "engagement": "12 mois, renouvelés automatiquement. Ouverture du compte pro Tiime requise selon le centre d’aide",
+      "date_releve": "2026-12-13",
+      "url_source": "https://www.tiime.fr/tarifs?tab=independant"
     },
     {
       "nom": "Smart",
@@ -94,6 +94,7 @@
   "points_faibles": [
     "Offre Free sans rapprochement automatique des justificatifs et des transactions",
     "Archivage à valeur probante : réservé à l'offre Smart, payante",
+    "Le centre d’aide Tiime indique que l’offre Initial requiert l’ouverture du compte professionnel Tiime",
     "Le centre d’aide présente le module e-reporting comme en préparation ; vérifier son activation."
   ],
   "offre_minimale": {
@@ -115,7 +116,7 @@
     }
   },
   "statut_test": "a_tester",
-  "date_maj": "2026-12-10",
+  "date_maj": "2026-12-13",
   "sources": [
     {
       "objet": "Présence au registre DGFiP des plateformes agréées (« TIIME PDP »)",
@@ -136,6 +137,16 @@
       "objet": "Tarifs HT relevés sur la page tarifs de l'éditeur, extrait indexé (page non consultée directement)",
       "url": "https://www.tiime.fr/tarifs",
       "date_releve": "2026-10-23"
+    },
+    {
+      "objet": "Tarif annuel Initial pour les indépendants",
+      "url": "https://www.tiime.fr/tarifs?tab=independant",
+      "date_releve": "2026-12-13"
+    },
+    {
+      "objet": "Condition d’ouverture du compte professionnel sur l’offre Initial",
+      "url": "https://support.tiime.fr/fr/articles/873756-comment-faire-evoluer-son-abonnement-tiime",
+      "date_releve": "2026-12-13"
     },
     {
       "objet": "Programme d'affiliation (via Affilae)",
