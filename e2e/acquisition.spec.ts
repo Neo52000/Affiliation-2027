@@ -67,6 +67,9 @@ test('comparateur : contenu lisible sans JavaScript et sans dépassement de la p
   const t = page.getByRole('region', { name: 'Comparaison des logiciels sélectionnés' });
   await expect(t).toBeVisible();
   await expect(t).toContainText('Tiime');
+  await expect(
+    page.locator('.comparaison-apercu').getByText(/Ouverture du compte pro Tiime requise/),
+  ).toBeVisible();
   // document measured in a context with scripts disabled using browser automation.
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   await ctx.close();

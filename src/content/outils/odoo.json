@@ -17,13 +17,43 @@
   },
   "plans": [
     {
-      "nom": "Standard et Personnalisé (tarif en EUR à confirmer)",
-      "montant": null,
+      "nom": "Standard (paiement annuel)",
+      "montant": 298.8,
+      "devise": "EUR",
+      "base": "HT",
+      "periodicite": "an",
+      "engagement": "Par utilisateur, paiement annuel, hors remise initiale",
+      "date_releve": "2026-12-13",
+      "url_source": "https://www.odoo.com/fr_FR/pricing?noredirect=1"
+    },
+    {
+      "nom": "Standard (paiement mensuel)",
+      "montant": 31.1,
       "devise": "EUR",
       "base": "HT",
       "periodicite": "mois",
-      "engagement": null,
-      "date_releve": null,
+      "engagement": "Par utilisateur, paiement mensuel, hors remise initiale",
+      "date_releve": "2026-12-13",
+      "url_source": "https://www.odoo.com/fr_FR/pricing?noredirect=1"
+    },
+    {
+      "nom": "Personnalisé (paiement annuel)",
+      "montant": 538.8,
+      "devise": "EUR",
+      "base": "HT",
+      "periodicite": "an",
+      "engagement": "Par utilisateur, paiement annuel, hors remise initiale",
+      "date_releve": "2026-12-13",
+      "url_source": "https://www.odoo.com/fr_FR/pricing?noredirect=1"
+    },
+    {
+      "nom": "Personnalisé (paiement mensuel)",
+      "montant": 56.9,
+      "devise": "EUR",
+      "base": "HT",
+      "periodicite": "mois",
+      "engagement": "Par utilisateur, paiement mensuel, hors remise initiale",
+      "date_releve": "2026-12-13",
       "url_source": "https://www.odoo.com/fr_FR/pricing?noredirect=1"
     }
   ],
@@ -55,10 +85,11 @@
   ],
   "points_faibles": [
     "Activer le module français et valider la version",
-    "Coût par utilisateur et intégration selon les applications souscrites"
+    "Coût par utilisateur et intégration selon les applications souscrites",
+    "Les tarifs relevés excluent la remise de douze mois réservée aux utilisateurs de la commande initiale. Le coût de l’hébergement Odoo.sh s’ajoute à l’abonnement"
   ],
   "statut_test": "a_tester",
-  "date_maj": "2026-12-10",
+  "date_maj": "2026-12-13",
   "sources": [
     {
       "objet": "Immatriculation définitive DGFiP : ODOO",
@@ -66,9 +97,14 @@
       "date_releve": "2026-12-10"
     },
     {
-      "objet": "Offres et fonctionnalités",
+      "objet": "Tarifs de référence en euros par utilisateur et conditions de la remise initiale",
       "url": "https://www.odoo.com/fr_FR/pricing?noredirect=1",
-      "date_releve": "2026-12-10"
+      "date_releve": "2026-12-13"
+    },
+    {
+      "objet": "Base hors taxes du contrat Odoo Enterprise",
+      "url": "https://www.odoo.com/documentation/19.0/legal/terms/enterprise.html#taxes",
+      "date_releve": "2026-12-13"
     },
     {
       "objet": "Documentation 19.0 France et e-reporting",

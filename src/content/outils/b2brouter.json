@@ -35,14 +35,24 @@
   },
   "plans": [
     {
-      "nom": "Offre conforme France (à partir de)",
-      "montant": 9,
+      "nom": "Professional",
+      "montant": 110,
       "devise": "EUR",
       "base": "HT",
-      "periodicite": "mois",
-      "engagement": "Prix d’entrée annoncé ; engagement, quotas et options à confirmer",
-      "date_releve": "2026-12-10",
-      "url_source": "https://www.b2brouter.net/fr/facturation-electronique-gratuite/"
+      "periodicite": "an",
+      "engagement": "Facturation annuelle",
+      "date_releve": "2026-12-13",
+      "url_source": "https://www.b2brouter.net/fr/tarifs/"
+    },
+    {
+      "nom": "Business",
+      "montant": 300,
+      "devise": "EUR",
+      "base": "HT",
+      "periodicite": "an",
+      "engagement": "Facturation annuelle",
+      "date_releve": "2026-12-13",
+      "url_source": "https://www.b2brouter.net/fr/tarifs/"
     }
   ],
   "cible": ["indépendants", "TPE", "PME", "entreprises à l’international"],
@@ -73,10 +83,10 @@
   ],
   "points_faibles": [
     "L’offre gratuite Basic ne suffit pas aux obligations françaises de la réforme",
-    "Confirmer quotas et prix de l’offre conforme"
+    "L’archivage légal des factures est indiqué dans l’offre Business"
   ],
   "statut_test": "a_tester",
-  "date_maj": "2026-12-10",
+  "date_maj": "2026-12-13",
   "sources": [
     {
       "objet": "Immatriculation définitive DGFiP : B2BRouter",
@@ -89,9 +99,9 @@
       "date_releve": "2026-12-10"
     },
     {
-      "objet": "Plans",
+      "objet": "Grille française des tarifs annuels et fonctions de Professional et Business",
       "url": "https://www.b2brouter.net/fr/tarifs/",
-      "date_releve": "2026-12-10"
+      "date_releve": "2026-12-13"
     },
     {
       "objet": "Programme direct",
