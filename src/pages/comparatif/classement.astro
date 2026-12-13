@@ -87,6 +87,9 @@ const logiciels = (await getCollection('outils'))
     Les quatre critères PA sont la désignation, la réception, l’émission et l’e-reporting.{' '}
     <a href="/guides/logiciel-facturation-electronique-gratuit">Voir les preuves par offre</a>.
   </p>
+  <p class="mt-4" hidden id="consigne">
+    Cochez deux à quatre logiciels pour les comparer en détail.
+  </p>
   <div class="table-scroll mt-4" role="region" tabindex="0" aria-label="Tableau des logiciels">
     <table class="w-full text-sm text-left">
       <thead>
@@ -115,6 +118,9 @@ const logiciels = (await getCollection('outils'))
           >
             <th scope="row">
               <a href={'/logiciels/' + o.slug}>{o.nom}</a>
+              <label hidden class="choix">
+                <input type="checkbox" value={o.slug} aria-label={'Comparer ' + o.nom} /> Comparer
+              </label>
               <small>{o.cible.join(', ')}</small>
             </th>
             <td data-label="Abonnement sur 12 mois">
@@ -160,11 +166,50 @@ const logiciels = (await getCollection('outils'))
       </tbody>
     </table>
   </div>
-  <a class="btn-cta mt-5" href="/outils/comparateur">
+  <div id="selection" hidden>
+    <span role="status" id="retenus"></span>
+    <button type="button" class="btn-ghost" id="vider">
+      Tout retirer
+    </button>
+    <a class="btn-cta" id="ouvrir" hidden>
+      Comparer
+    </a>
+  </div>
+  <a id="libre" class="btn-cta mt-5" href="/outils/comparateur">
     Comparer deux à quatre logiciels
   </a>
 </Base>
 <style>
+  .choix:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .choix input {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+  #selection:not([hidden]) {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    background: white;
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  #ouvrir[hidden],
+  #libre[hidden] {
+    display: none;
+  }
+
   th,
   td {
     padding: 1rem 0.75rem;
@@ -215,6 +260,39 @@ const logiciels = (await getCollection('outils'))
   }
 </style>
 <script>
+  import { lienComparateur } from '../../lib/comparateur';
+  const cases = Array.from(document.querySelectorAll<HTMLInputElement>('.choix input'));
+  const ouvrir = document.querySelector<HTMLAnchorElement>('#ouvrir')!;
+  function synchroniser() {
+    const choix = cases.filter((c) => c.checked);
+    const n = choix.length;
+    cases.forEach((c) => {
+      c.disabled = !c.checked && n >= 4;
+    });
+    document.getElementById('selection')!.hidden = n === 0;
+    document.getElementById('libre')!.hidden = n > 0;
+    document.getElementById('retenus')!.textContent =
+      n +
+      '/4 · ' +
+      choix.map((c) => c.closest('tr')!.dataset.nom).join(', ') +
+      (n === 1 ? ' · Choisissez encore un logiciel' : '');
+    ouvrir.hidden = n < 2;
+    ouvrir.href = lienComparateur(choix.map((c) => c.value));
+  }
+  cases.forEach((c) => {
+    c.closest('label')!.hidden = false;
+    c.addEventListener('change', synchroniser);
+  });
+  document.getElementById('consigne')!.hidden = false;
+  document.getElementById('vider')!.addEventListener('click', () => {
+    cases.forEach((c) => {
+      c.checked = false;
+    });
+    synchroniser();
+    document.getElementById('recherche')!.focus();
+  });
+  window.addEventListener('pageshow', synchroniser);
+  synchroniser();
   const form = document.querySelector<HTMLFormElement>('#filtres')!;
   const recherche = document.querySelector<HTMLInputElement>('#recherche')!;
   const gratuit = document.querySelector<HTMLSelectElement>('#gratuit')!;

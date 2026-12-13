@@ -35,3 +35,19 @@ test('fonction confirmée, offre gratuite et remise à zéro', async ({ page }) 
   await page.getByRole('button', { name: 'Réinitialiser' }).click();
   await expect(page.locator('#solutions tr:visible')).toHaveCount(total);
 });
+
+test('sélection conservée entre recherches et transmise au comparateur', async ({ page }) => {
+  await page.goto('/comparatif/classement');
+  const cases = page.locator('.choix input');
+  for (let i = 0; i < 4; i++) await cases.nth(i).check();
+  await expect(cases.nth(4)).toBeDisabled();
+  await page.locator('#vider').click();
+  await expect(cases.nth(4)).toBeEnabled();
+  for (const slug of ['b2brouter', 'dext']) {
+    await page.locator('#recherche').fill(slug);
+    await page.locator('.choix input[value="' + slug + '"]').check();
+  }
+  await page.locator('#ouvrir').click();
+  await expect(page.getByLabel('Logiciel 1', { exact: true })).toHaveValue('b2brouter');
+  await expect(page.getByLabel('Logiciel 2', { exact: true })).toHaveValue('dext');
+});
