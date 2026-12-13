@@ -9,6 +9,7 @@ export const GET: APIRoute = async () => {
   const liens = [
     '/plateformes-agreees',
     '/logiciels',
+    '/comparatif/classement',
     '/comparatif',
     '/outils/coach',
     '/outils/flux',

@@ -160,7 +160,9 @@ const noms = outils.map((o) => o.nom).sort((a, b) => a.localeCompare(b, 'fr'));
 const nbComparatifs = toutesLesPaires().length;
 const dossierComparatifs = join(ROOT, 'dist', 'comparatif');
 if (existsSync(dossierComparatifs)) {
-  const construits = readdirSync(dossierComparatifs).filter((f) => f.endsWith('.html')).length;
+  const construits = readdirSync(dossierComparatifs).filter(
+    (f) => f.endsWith('.html') && f !== 'classement.html',
+  ).length;
   if (construits !== nbComparatifs) {
     throw new Error(
       `comparatifs : ${nbComparatifs} attendus (paires de ${outils.length} outils), ${construits} construits`,

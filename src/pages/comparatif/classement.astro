@@ -1,0 +1,378 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { faitsComparateur } from '../../lib/comparateur';
+import { LIBELLES_FONCTIONS_OUTIL } from '../../lib/fonctions';
+import { couvertureGratuiteComplete } from '../../lib/gratuite';
+import { formatDateFr } from '../../lib/dates';
+const euros = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
+const logiciels = (await getCollection('outils'))
+  .map(({ data }) => {
+    const fonctions = Object.entries(LIBELLES_FONCTIONS_OUTIL).map(([cle, nom]) => ({
+      cle,
+      nom,
+      valeur: data.fonctionnalites[cle as keyof typeof data.fonctionnalites],
+    }));
+    return {
+      ...data,
+      prix: faitsComparateur(data).prix,
+      fonctions,
+      connus: fonctions.filter((f) => f.valeur !== null).length,
+    };
+  })
+  .sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+---
+
+<Base
+  title="Comparatif des logiciels de facturation électronique"
+  description="Comparez les coûts sur douze mois, les limites des offres gratuites et les fonctions documentées. Filtrez les logiciels et consultez les sources."
+>
+  <Breadcrumb
+    items={[{ label: 'Comparatifs', href: '/comparatif' }, { label: 'Tableau général' }]}
+  />
+  <h1 class="titre-page mt-4">Comparer les {logiciels.length} logiciels de facturation</h1>
+  <p class="outil-intro mt-3">
+    Le coût sur douze mois correspond au premier abonnement payant relevé, hors options. Les offres
+    gratuites ont leurs propres limites.
+  </p>
+  <details class="mt-4">
+    <summary>Comment lire l’indice de documentation ?</summary>
+    <p class="prose-measure mt-2">
+      Chaque fonction dont la présence ou l’absence est renseignée compte pour un point. Une
+      fonction inconnue vaut zéro. L’indice mesure les informations disponibles sur la fiche. La
+      qualité du logiciel et les commissions éventuelles ne participent pas au calcul.
+    </p>
+  </details>
+  <form id="filtres" class="js-seul surface-v4 mt-5 flex flex-wrap items-end gap-3 p-4">
+    <label class="catalogue-filtre">
+      Logiciel ou public
+      <input id="recherche" type="search" placeholder="Ex. artisan" />
+    </label>
+    <label class="catalogue-filtre">
+      Offre gratuite
+      <select id="gratuit">
+        <option value="">Toutes</option>
+        <option value="oui">Disponible sous conditions</option>
+        <option value="complete">Quatre critères PA inclus</option>
+      </select>
+    </label>
+    <label class="catalogue-filtre">
+      Fonction confirmée
+      <select id="fonction" aria-describedby="portee">
+        <option value="">Toutes</option>
+        {Object.entries(LIBELLES_FONCTIONS_OUTIL).map(([cle, nom]) => (
+          <option value={cle}>{nom}</option>
+        ))}
+      </select>
+    </label>
+    <label class="catalogue-filtre">
+      Trier par
+      <select id="ordre">
+        <option value="nom">Nom</option>
+        <option value="prix">Coût HT croissant</option>
+        <option value="indice">Documentation décroissante</option>
+      </select>
+    </label>
+    <button class="btn-ghost" type="reset">
+      Réinitialiser
+    </button>
+    <p role="status" id="total"></p>
+  </form>
+  <p id="portee" class="mt-3 text-sm">
+    Le filtre retient les fonctions confirmées pour le logiciel. Elles peuvent nécessiter un
+    abonnement payant, même si une offre gratuite existe.
+  </p>
+  <p class="mt-3 text-sm">
+    Les quatre critères PA sont la désignation, la réception, l’émission et l’e-reporting.{' '}
+    <a href="/guides/logiciel-facturation-electronique-gratuit">Voir les preuves par offre</a>.
+  </p>
+  <p class="mt-4" hidden id="consigne">
+    Cochez deux à quatre logiciels pour les comparer en détail.
+  </p>
+  <div class="table-scroll mt-4" role="region" tabindex="0" aria-label="Tableau des logiciels">
+    <table class="w-full text-sm text-left">
+      <thead>
+        <tr>
+          <th>Logiciel</th>
+          <th>Abonnement sur 12 mois</th>
+          <th>Offre gratuite</th>
+          <th>Documentation</th>
+          <th>Atout et limite</th>
+        </tr>
+      </thead>
+      <tbody id="solutions">
+        {logiciels.map((o) => (
+          <tr
+            data-nom={o.nom}
+            data-public={o.cible.join(' ')}
+            data-prix={o.prix?.base === 'HT' ? o.prix.montant : undefined}
+            data-fonctions={o.fonctions
+              .filter((f) => f.valeur === true)
+              .map((f) => f.cle)
+              .join(' ')}
+            data-indice={o.connus}
+            data-gratuit={
+              couvertureGratuiteComplete(o) ? 'complete' : o.offre_gratuite?.valeur ? 'oui' : ''
+            }
+          >
+            <th scope="row">
+              <a href={'/logiciels/' + o.slug}>{o.nom}</a>
+              <label hidden class="choix">
+                <input type="checkbox" value={o.slug} aria-label={'Comparer ' + o.nom} /> Comparer
+              </label>
+              <small>{o.cible.join(', ')}</small>
+            </th>
+            <td data-label="Abonnement sur 12 mois">
+              {o.prix ? (
+                <>
+                  <strong>
+                    {euros.format(o.prix.montant)} {o.prix.base}
+                  </strong>
+                  <small>
+                    {o.prix.nom} · {o.prix.engagement}
+                  </small>
+                  <a href={o.prix.source ?? undefined}>{formatDateFr(o.prix.date ?? '')}</a>
+                </>
+              ) : (
+                'Tarif non relevé'
+              )}
+            </td>
+            <td data-label="Offre gratuite">
+              {o.offre_gratuite?.valeur
+                ? (o.offre_gratuite.limites ?? 'Oui, sous conditions')
+                : o.offre_gratuite
+                  ? 'Non'
+                  : 'À confirmer'}
+            </td>
+            <td data-label="Documentation">
+              <details>
+                <summary>
+                  {o.connus} / {o.fonctions.length}
+                </summary>
+                {o.fonctions.map((f) => (
+                  <small>
+                    {f.nom} · {f.valeur === null ? 'À confirmer' : f.valeur ? 'Oui' : 'Non'}
+                  </small>
+                ))}
+              </details>
+            </td>
+            <td data-label="Atout et limite">
+              {o.points_forts.find((p) => !/plateforme agréée/i.test(p)) ?? o.points_forts[0]}
+              <small>{o.points_faibles[0]}</small>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <div id="selection" hidden>
+    <div id="liste-choix"></div>
+    <span role="status" id="retenus"></span>
+    <button type="button" class="btn-ghost" id="vider">
+      Tout retirer
+    </button>
+    <a class="btn-cta" id="ouvrir" href="/outils/comparateur" hidden>
+      Comparer
+    </a>
+  </div>
+  <a id="libre" class="btn-cta mt-5" href="/outils/comparateur">
+    Comparer deux à quatre logiciels
+  </a>
+</Base>
+<style>
+  .choix:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .choix input {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+  #liste-choix {
+    display: flex;
+    gap: 0.4rem;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  #liste-choix :global(button) {
+    background: #e9f5f2;
+    border-radius: 1rem;
+    color: #15483f;
+    min-height: 44px;
+    padding: 0.3rem 0.7rem;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  #liste-choix :global(button:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+  }
+  #selection:not([hidden]) {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    background: white;
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  #ouvrir[hidden],
+  #libre[hidden] {
+    display: none;
+  }
+
+  th,
+  td {
+    padding: 1rem 0.75rem;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-border);
+    overflow-wrap: anywhere;
+  }
+  thead {
+    background: #edf4f2;
+    color: #163f38;
+  }
+  small {
+    display: block;
+    font-weight: 400;
+    font-size: 0.8rem;
+    margin-top: 0.4rem;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  @media (max-width: 850px) {
+    thead {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    table,
+    tbody,
+    tr:not([hidden]),
+    td,
+    th {
+      display: block;
+    }
+    tr:not([hidden]) {
+      border: 1px solid #ccdcd8;
+      border-radius: 1rem;
+      margin-bottom: 1rem;
+    }
+    td::before {
+      content: attr(data-label);
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+  }
+</style>
+<script>
+  import { lienComparateur } from '../../lib/comparateur';
+  const cases = Array.from(document.querySelectorAll<HTMLInputElement>('.choix input'));
+  const ouvrir = document.querySelector<HTMLAnchorElement>('#ouvrir')!;
+  function synchroniser() {
+    const choix = cases.filter((c) => c.checked);
+    const n = choix.length;
+    cases.forEach((c) => {
+      c.disabled = !c.checked && n >= 4;
+    });
+    document.getElementById('selection')!.hidden = n === 0;
+    document.getElementById('libre')!.hidden = n > 0;
+    const liste = document.getElementById('liste-choix')!;
+    liste.replaceChildren(
+      ...choix.map((c, i) => {
+        const nom = c.closest('tr')!.dataset.nom!;
+        const bouton = document.createElement('button');
+        bouton.type = 'button';
+        bouton.textContent = nom + ' ×';
+        bouton.setAttribute('aria-label', 'Retirer ' + nom);
+        bouton.addEventListener('click', () => {
+          c.checked = false;
+          synchroniser();
+          const restants = liste.querySelectorAll('button');
+          (
+            restants[Math.min(i, restants.length - 1)] ?? document.getElementById('recherche')!
+          ).focus();
+        });
+        return bouton;
+      }),
+    );
+    document.getElementById('retenus')!.textContent =
+      n +
+      '/4' +
+      (n === 1 ? ' · Choisissez encore un logiciel' : n === 4 ? ' · Sélection complète' : '');
+    ouvrir.hidden = n < 2;
+    ouvrir.href = lienComparateur(choix.map((c) => c.value));
+  }
+  cases.forEach((c) => {
+    c.closest('label')!.hidden = false;
+    c.addEventListener('change', synchroniser);
+  });
+  document.getElementById('consigne')!.hidden = false;
+  document.getElementById('vider')!.addEventListener('click', () => {
+    cases.forEach((c) => {
+      c.checked = false;
+    });
+    synchroniser();
+    document.getElementById('recherche')!.focus();
+  });
+  window.addEventListener('pageshow', synchroniser);
+  synchroniser();
+  const form = document.querySelector<HTMLFormElement>('#filtres')!;
+  const recherche = document.querySelector<HTMLInputElement>('#recherche')!;
+  const gratuit = document.querySelector<HTMLSelectElement>('#gratuit')!;
+  const fonction = document.querySelector<HTMLSelectElement>('#fonction')!;
+  const ordre = document.querySelector<HTMLSelectElement>('#ordre')!;
+  const corps = document.querySelector<HTMLTableSectionElement>('#solutions')!;
+  const lignes = Array.from(corps.rows);
+  const normaliser = (s: string) =>
+    s
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+  function actualiser() {
+    let nombre = 0;
+    const filtre = normaliser(recherche.value.trim());
+    for (const ligne of lignes) {
+      const d = ligne.dataset;
+      ligne.hidden =
+        !normaliser(d.nom + ' ' + d.public).includes(filtre) ||
+        (fonction.value !== '' && !d.fonctions!.split(' ').includes(fonction.value)) ||
+        (gratuit.value === 'oui' && !d.gratuit) ||
+        (gratuit.value === 'complete' && d.gratuit !== 'complete');
+      if (!ligne.hidden) nombre++;
+    }
+    lignes.sort((a, b) => {
+      const x = a.dataset,
+        y = b.dataset;
+      const ecart =
+        ordre.value === 'prix'
+          ? Number(x.prix ?? Infinity) - Number(y.prix ?? Infinity)
+          : ordre.value === 'indice'
+            ? Number(y.indice) - Number(x.indice)
+            : 0;
+      return ecart || x.nom!.localeCompare(y.nom!, 'fr');
+    });
+    corps.append(...lignes);
+    document.getElementById('total')!.textContent = nombre
+      ? nombre + ' sur ' + lignes.length
+      : 'Aucun résultat. Modifiez les filtres.';
+  }
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('input', actualiser);
+  form.addEventListener('reset', () => requestAnimationFrame(actualiser));
+  actualiser();
+</script>
