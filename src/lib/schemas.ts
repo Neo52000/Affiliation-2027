@@ -144,6 +144,7 @@ export const outilSchema = z
      */
     offre_minimale: z
       .object({
+        compte_pro: offreMinimale,
         devis: offreMinimale,
         acomptes: offreMinimale,
         app_mobile: offreMinimale,

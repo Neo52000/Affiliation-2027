@@ -30,6 +30,7 @@ export interface OutilFacts {
   plateformeAgreee: boolean | null;
   /** Faits vérifiés des fiches outil (null = non vérifié, ne compte pas) */
   comptePro: boolean | null;
+  offreComptePro?: string;
   compta: boolean | null;
   lienExpertComptable: boolean | null;
   /** Fonctions déclarables indispensables ; absente = inconnue. */
@@ -117,8 +118,14 @@ export function trouverMetier(
 
 function justifier(o: OutilFacts, r: QuizReponses, parMetier: boolean): string {
   const atouts: string[] = [];
-  if (r.besoinComptePro && o.comptePro === true)
-    atouts.push('propose aussi un compte professionnel');
+  if (r.besoinComptePro && o.comptePro === true) {
+    const offre = o.offreComptePro;
+    atouts.push(
+      offre && offre !== 'gratuite'
+        ? `propose un compte professionnel à partir de l’offre ${offre}`
+        : 'propose aussi un compte professionnel',
+    );
+  }
   if (r.expertComptable && o.lienExpertComptable === true)
     atouts.push('est pensé pour travailler avec votre expert-comptable');
   else if (o.compta === true) atouts.push('intègre la comptabilité');

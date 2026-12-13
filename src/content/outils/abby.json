@@ -39,27 +39,27 @@
       "base": "HT",
       "periodicite": "an",
       "engagement": "Facturation annuelle",
-      "date_releve": "2026-10-23",
+      "date_releve": "2026-12-12",
       "url_source": "https://abby.fr/tarifs"
     },
     {
-      "nom": "Pro",
+      "nom": "Plus",
       "montant": 180,
       "devise": "EUR",
       "base": "HT",
       "periodicite": "an",
       "engagement": "Facturation annuelle",
-      "date_releve": "2026-10-23",
+      "date_releve": "2026-12-12",
       "url_source": "https://abby.fr/tarifs"
     },
     {
-      "nom": "Business",
+      "nom": "Premium",
       "montant": 396,
       "devise": "EUR",
       "base": "HT",
       "periodicite": "an",
       "engagement": "Facturation annuelle",
-      "date_releve": "2026-10-23",
+      "date_releve": "2026-12-12",
       "url_source": "https://abby.fr/tarifs"
     },
     {
@@ -69,28 +69,28 @@
       "base": "HT",
       "periodicite": "mois",
       "engagement": "Paiement mensuel",
-      "date_releve": "2026-10-23",
-      "url_source": "https://abby.fr/tarifs"
+      "date_releve": "2026-12-12",
+      "url_source": "https://aide.abby.fr/fr/articles/14107871-comment-utiliser-un-code-promotionnel-sur-abby"
     },
     {
-      "nom": "Pro (mensuel)",
+      "nom": "Plus (mensuel)",
       "montant": 19,
       "devise": "EUR",
       "base": "HT",
       "periodicite": "mois",
       "engagement": "Paiement mensuel",
-      "date_releve": "2026-10-23",
-      "url_source": "https://abby.fr/tarifs"
+      "date_releve": "2026-12-12",
+      "url_source": "https://aide.abby.fr/fr/articles/14107871-comment-utiliser-un-code-promotionnel-sur-abby"
     },
     {
-      "nom": "Business (mensuel)",
+      "nom": "Premium (mensuel)",
       "montant": 39,
       "devise": "EUR",
       "base": "HT",
       "periodicite": "mois",
       "engagement": "Paiement mensuel",
-      "date_releve": "2026-10-23",
-      "url_source": "https://abby.fr/tarifs"
+      "date_releve": "2026-12-12",
+      "url_source": "https://aide.abby.fr/fr/articles/14107871-comment-utiliser-un-code-promotionnel-sur-abby"
     }
   ],
   "cible": ["indépendants", "micro-entrepreneurs"],
@@ -98,7 +98,7 @@
     "emission": true,
     "reception": true,
     "e_reporting": true,
-    "compte_pro": false,
+    "compte_pro": true,
     "compta": true,
     "devis": true,
     "acomptes": true,
@@ -121,9 +121,14 @@
   ],
   "points_faibles": [
     "Offre gratuite sans télédéclaration Urssaf ni connexion bancaire : ces fonctions sont réservées aux offres payantes",
-    "Plusieurs utilisateurs : seulement avec l'offre Business, la plus complète"
+    "Le compte professionnel est inclus à partir de l’offre payante Plus",
+    "La gestion multi-utilisateurs est réservée à l’offre Premium"
   ],
   "offre_minimale": {
+    "compte_pro": {
+      "offre": "Plus",
+      "source": "https://abby.fr/compte-pro"
+    },
     "devis": {
       "offre": "gratuite",
       "source": "https://abby.fr/tarifs"
@@ -138,7 +143,7 @@
     }
   },
   "statut_test": "a_tester",
-  "date_maj": "2026-12-10",
+  "date_maj": "2026-12-12",
   "sources": [
     {
       "objet": "Présence au registre DGFiP des plateformes agréées (entrée ABBY)",
@@ -151,9 +156,19 @@
       "date_releve": "2026-10-04"
     },
     {
-      "objet": "Tarifs HT relevés sur la page tarifs de l'éditeur, extrait indexé (page non consultée directement)",
+      "objet": "Tarifs annuels HT et fonctions des offres Start, Plus et Premium",
       "url": "https://abby.fr/tarifs",
-      "date_releve": "2026-10-23"
+      "date_releve": "2026-12-12"
+    },
+    {
+      "objet": "Tarifs mensuels et annuels HT hors promotion, noms des offres",
+      "url": "https://aide.abby.fr/fr/articles/14107871-comment-utiliser-un-code-promotionnel-sur-abby",
+      "date_releve": "2026-12-12"
+    },
+    {
+      "objet": "Compte professionnel inclus dans les offres Plus et Premium",
+      "url": "https://abby.fr/compte-pro",
+      "date_releve": "2026-12-12"
     },
     {
       "objet": "Programme d'affiliation (Affilae)",
