@@ -631,7 +631,7 @@ export default function Quiz({ pack, metiers, outils, recosParMetier }: Props) {
                   Compte professionnel demandé · {comptePro ? 'Oui' : 'Non'} · Expert-comptable ·{' '}
                   {expert ? 'Oui' : 'Non'}
                 </p>
-                <h4>1. Comparer les solutions</h4>
+                <h4>Comparer les solutions</h4>
                 {resultat.exAequo.length > 1 ? (
                   <p>Résultats à égalité. Aucun ordre de préférence.</p>
                 ) : !resultat.recommande ? (
@@ -653,7 +653,7 @@ export default function Quiz({ pack, metiers, outils, recosParMetier }: Props) {
                     </a>
                   </section>
                 ))}
-                <h4>2. Tester avant de souscrire</h4>
+                <h4>Tester avant de souscrire</h4>
                 <p>
                   □ Demander un devis pour votre volume mensuel, avec options, durée et conditions
                   de sortie.
@@ -674,7 +674,7 @@ export default function Quiz({ pack, metiers, outils, recosParMetier }: Props) {
                     ? 'Valider les droits d’accès et un export avec votre cabinet.'
                     : 'Tester la récupération autonome des factures et des exports.'}
                 </p>
-                <h4>3. Préparer la bascule</h4>
+                <h4>Préparer la bascule</h4>
                 <p>
                   □ Sauvegarder les données, tester une reprise et contrôler les totaux avant de
                   résilier l’ancien outil.
