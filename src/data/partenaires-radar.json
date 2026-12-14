@@ -2,10 +2,10 @@
   {
     "slug": "abby",
     "nom": "Abby",
-    "programme": "Programme éditeur / Affilae",
-    "url": "https://lp.abby.fr/partenaires/affiliation",
-    "condition": "Vérifier acceptation et conditions.",
-    "date_releve": "2026-12-10",
+    "programme": "Programme à reconfirmer",
+    "url": null,
+    "condition": "Page éditeur indisponible (HTTP 404). Vérifier le programme et ses conditions avant toute activation.",
+    "date_releve": "2026-12-14",
     "priorite": "reseau"
   },
   {
