@@ -645,9 +645,13 @@ export default function Quiz({ pack, metiers, outils, recosParMetier }: Props) {
                 ).map((r) => (
                   <section key={r.slug}>
                     <strong>{r.nom}</strong>
-                    <p>{r.justification}</p>
-                    {r.manques.length > 0 && <p>Fonctions absentes · {r.manques.join(', ')}</p>}
-                    {r.aConfirmer.length > 0 && <p>À vérifier · {r.aConfirmer.join(', ')}</p>}
+                    <p>{typographier(r.justification)}</p>
+                    {r.manques.length > 0 && (
+                      <p>Fonctions absentes · {typographier(r.manques.join(', '))}</p>
+                    )}
+                    {r.aConfirmer.length > 0 && (
+                      <p>À vérifier · {typographier(r.aConfirmer.join(', '))}</p>
+                    )}
                     <a href={'/logiciels/' + r.slug}>
                       {window.location.origin}/logiciels/{r.slug}
                     </a>
