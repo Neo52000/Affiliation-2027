@@ -131,3 +131,20 @@ test('dossier du quiz imprimable et invalidé à la modification', async ({ page
   await page.locator('#quiz-statut').selectOption('ei');
   await expect(page.locator('#dossier')).toHaveCount(0);
 });
+
+test('simulation gratuite et dossier autonome', async ({ page }) => {
+  await page.goto('/outils/quiz');
+  await attendreHydratation(page, page.locator('#quiz-statut'));
+  await page.locator('#quiz-statut').selectOption('micro');
+  await page.getByRole('button', { name: 'Voir ma recommandation' }).click();
+  await page.getByRole('button', { name: 'Préparer mon dossier' }).click();
+  const attente = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Simuler la commande et télécharger' }).click();
+  const fichier = await attente;
+  expect(fichier.suggestedFilename()).toBe('Efactureguide-2027.html');
+  const contenu = await (await import('node:fs/promises')).readFile(await fichier.path(), 'utf8');
+  expect(contenu).toContain('Micro-entreprise');
+  expect(contenu).toContain('Préparer la bascule');
+  expect(contenu).not.toMatch(/<script|<form|<button/i);
+  await expect(page.getByRole('button', { name: 'Télécharger à nouveau' })).toBeVisible();
+});
