@@ -27,6 +27,61 @@ interface Props {
   recosParMetier: Record<string, string[]>;
 }
 
+function LivraisonDemo() {
+  const [livre, setLivre] = useState(false);
+  const telecharger = () => {
+    const dossier = document.getElementById('dossier');
+    if (!dossier) return;
+    const doc = document.implementation.createHTMLDocument('Mon plan de transition 2027');
+    doc.documentElement.lang = 'fr';
+    const meta = doc.createElement('meta');
+    meta.setAttribute('charset', 'utf-8');
+    doc.head.prepend(meta);
+    const viewport = doc.createElement('meta');
+    viewport.name = 'viewport';
+    viewport.content = 'width=device-width, initial-scale=1';
+    doc.head.append(viewport);
+    const style = doc.createElement('style');
+    style.textContent =
+      'body{max-width:44rem;margin:auto;padding:5%;font:16px/1.5 system-ui;color:#172f39;overflow-wrap:anywhere}h2{border-top:2px solid #197365;padding-top:1rem;color:#176455}h1,h2,h3{break-after:avoid}a{color:#176455}p{margin:.5rem 0}@media print{body{font-size:10pt;padding:0}}';
+    doc.head.append(style);
+    for (const source of dossier.querySelectorAll('h3,h4,p,strong,a')) {
+      const tag = source.tagName.toLowerCase();
+      const element = doc.createElement(
+        ({ h3: 'h1', h4: 'h2', strong: 'h3' } as Record<string, string>)[tag] ?? tag,
+      );
+      element.textContent = source.textContent;
+      if (source instanceof HTMLAnchorElement) element.setAttribute('href', source.href);
+      doc.body.append(element);
+    }
+    const url = URL.createObjectURL(
+      new Blob(['<!doctype html>', doc.documentElement.outerHTML], {
+        type: 'text/html;charset=utf-8',
+      }),
+    );
+    const lien = document.createElement('a');
+    lien.href = url;
+    lien.download = 'Efactureguide-2027.html';
+    lien.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+    setLivre(true);
+  };
+  return (
+    <div class="mt-4">
+      <p class="font-semibold">Simulation de commande · 1 dossier · 0 € à payer</p>
+      <p>Le fichier HTML se consulte hors connexion. Aucun débit, aucun envoi par courriel.</p>
+      <button type="button" class="btn-ghost mt-3" onClick={telecharger}>
+        {livre ? 'Télécharger à nouveau' : 'Simuler la commande et télécharger'}
+      </button>
+      <p role="status">
+        {livre
+          ? 'Téléchargement demandé. Ouvrez Efactureguide-2027.html dans votre navigateur.'
+          : ''}
+      </p>
+    </div>
+  );
+}
+
 export default function Quiz({ pack, metiers, outils, recosParMetier }: Props) {
   const [metierSaisi, setMetierSaisi] = useState('');
   const [statut, setStatut] = useState<QuizReponses['statut'] | ''>('');
@@ -603,7 +658,10 @@ export default function Quiz({ pack, metiers, outils, recosParMetier }: Props) {
               <button
                 type="button"
                 class="btn-cta mt-4"
-                onClick={() => document.getElementById('dossier')?.removeAttribute('hidden')}
+                onClick={() => {
+                  document.getElementById('dossier')?.removeAttribute('hidden');
+                  document.getElementById('livraison')?.removeAttribute('hidden');
+                }}
               >
                 Préparer mon dossier
               </button>
@@ -693,6 +751,9 @@ export default function Quiz({ pack, metiers, outils, recosParMetier }: Props) {
                   Imprimer ou enregistrer en PDF
                 </button>
               </article>
+              <div id="livraison" hidden>
+                <LivraisonDemo />
+              </div>
             </aside>
           )}
         </section>
