@@ -38,7 +38,7 @@ const outils = outilsColl.map((o) => faitsQuiz(o.data));
 
   <div class="quiz-page mt-5">
     <div>
-      <Quiz client:load metiers={metiers} outils={outils} recosParMetier={recosParMetier} />
+      <Quiz pack client:load metiers={metiers} outils={outils} recosParMetier={recosParMetier} />
     </div>
 
     <aside class="quiz-notes mt-8" aria-label="Ce que vaut cette recommandation">
@@ -87,3 +87,42 @@ const outils = outilsColl.map((o) => faitsQuiz(o.data));
     </p>
   </noscript>
 </Base>
+<style is:global>
+  #dossier h4 {
+    font-weight: 700;
+    margin: 1.2rem 0 0.4rem;
+  }
+  #dossier section {
+    border-left: 3px solid #197365;
+    padding-left: 0.8rem;
+    margin: 0.75rem 0;
+    overflow-wrap: anywhere;
+    break-inside: avoid;
+  }
+  @media print {
+    body:has(#dossier:not([hidden])) :is(*:has(#dossier), #dossier) {
+      display: block !important;
+      overflow: visible !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    body:has(#dossier:not([hidden])) *:not(:has(#dossier), #dossier, #dossier *),
+    #dossier button {
+      display: none !important;
+    }
+    #dossier,
+    #dossier * {
+      font-size: 10pt !important;
+      line-height: 1.4;
+      color: black !important;
+    }
+    #dossier h3 {
+      font-size: 18pt !important;
+    }
+    #dossier h4 {
+      break-after: avoid;
+    }
+  }
+</style>

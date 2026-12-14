@@ -116,3 +116,18 @@ test.describe('fiche outil sur mobile', () => {
     await expect(page.locator('a[data-emplacement="fiche-abby"]')).toBeVisible();
   });
 });
+
+test('dossier du quiz imprimable et invalidé à la modification', async ({ page }) => {
+  await page.goto('/outils/quiz');
+  await attendreHydratation(page, page.locator('#quiz-statut'));
+  await page.locator('#quiz-statut').selectOption('micro');
+  await page.getByRole('button', { name: 'Voir ma recommandation' }).click();
+  await page.getByRole('button', { name: 'Préparer mon dossier' }).click();
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('#dossier')).toBeVisible();
+  await expect(page.locator('#dossier')).toContainText('Micro-entreprise');
+  await expect(page.locator('#quiz-statut')).toBeHidden();
+  await page.emulateMedia({ media: 'screen' });
+  await page.locator('#quiz-statut').selectOption('ei');
+  await expect(page.locator('#dossier')).toHaveCount(0);
+});

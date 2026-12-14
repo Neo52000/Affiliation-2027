@@ -21,12 +21,13 @@ interface MetierOption {
 }
 
 interface Props {
+  pack?: boolean;
   metiers: MetierOption[];
   outils: (OutilFacts & { urlOfficielle: string; libelleTest: string })[];
   recosParMetier: Record<string, string[]>;
 }
 
-export default function Quiz({ metiers, outils, recosParMetier }: Props) {
+export default function Quiz({ pack, metiers, outils, recosParMetier }: Props) {
   const [metierSaisi, setMetierSaisi] = useState('');
   const [statut, setStatut] = useState<QuizReponses['statut'] | ''>('');
   const [volume, setVolume] = useState<QuizReponses['facturesParMois']>('moins-10');
@@ -591,6 +592,105 @@ export default function Quiz({ metiers, outils, recosParMetier }: Props) {
               Comparer toutes les solutions
             </a>
           </div>
+          {pack && (
+            <aside class="surface-v4 mt-6 p-5">
+              <p class="surtitre">Prototype · Prix envisagé 19,90 € · Aucun paiement</p>
+              <h3 class="text-xl mt-2">Pack Facturation Électronique 2027</h3>
+              <p>
+                Gardez votre sélection, les questions à poser et votre plan de transition. Aperçu
+                gratuit à imprimer ou à enregistrer en PDF.
+              </p>
+              <button
+                type="button"
+                class="btn-cta mt-4"
+                onClick={() => document.getElementById('dossier')?.removeAttribute('hidden')}
+              >
+                Préparer mon dossier
+              </button>
+              <article id="dossier" hidden class="mt-5">
+                <p class="surtitre">Efactureguide · Dossier 2027 · Simulation</p>
+                <h3 class="text-xl">Mon plan de transition</h3>
+                <p>
+                  {metiers.find((m) => m.slug === trouverMetier(metierSaisi, metiers))?.nom ??
+                    'Métier non renseigné ou non reconnu'}{' '}
+                  ·{' '}
+                  {statut === 'micro'
+                    ? 'Micro-entreprise'
+                    : statut === 'ei'
+                      ? 'Entreprise individuelle'
+                      : 'Société'}{' '}
+                  ·{' '}
+                  {
+                    { 'moins-10': 'Moins de 10', '10-50': '10 à 50', 'plus-50': 'Plus de 50' }[
+                      volume
+                    ]
+                  }{' '}
+                  factures par mois
+                </p>
+                <p>
+                  Compte professionnel demandé · {comptePro ? 'Oui' : 'Non'} · Expert-comptable ·{' '}
+                  {expert ? 'Oui' : 'Non'}
+                </p>
+                <h4>1. Comparer les solutions</h4>
+                {resultat.exAequo.length > 1 ? (
+                  <p>Résultats à égalité. Aucun ordre de préférence.</p>
+                ) : !resultat.recommande ? (
+                  <p>Aucune solution confirmée. Revoyez vos critères avant de choisir.</p>
+                ) : null}
+                {(resultat.exAequo.length > 1
+                  ? resultat.exAequo
+                  : resultat.recommande
+                    ? [resultat.recommande, ...resultat.alternatives]
+                    : []
+                ).map((r) => (
+                  <section key={r.slug}>
+                    <strong>{r.nom}</strong>
+                    <p>{r.justification}</p>
+                    {r.manques.length > 0 && <p>Fonctions absentes · {r.manques.join(', ')}</p>}
+                    {r.aConfirmer.length > 0 && <p>À vérifier · {r.aConfirmer.join(', ')}</p>}
+                    <a href={'/logiciels/' + r.slug}>
+                      {window.location.origin}/logiciels/{r.slug}
+                    </a>
+                  </section>
+                ))}
+                <h4>2. Tester avant de souscrire</h4>
+                <p>
+                  □ Demander un devis pour votre volume mensuel, avec options, durée et conditions
+                  de sortie.
+                </p>
+                <p>□ Tester la réception, l’émission et la correction avec des données fictives.</p>
+                {indispensables.map((f) => (
+                  <p key={f}>
+                    □ Vérifier que le forfait inclut {LIBELLES_FONCTIONS[f]} et tester cette
+                    fonction.
+                  </p>
+                ))}
+                {comptePro && (
+                  <p>□ Chiffrer les frais bancaires et tester le rapprochement des règlements.</p>
+                )}
+                <p>
+                  □{' '}
+                  {expert
+                    ? 'Valider les droits d’accès et un export avec votre cabinet.'
+                    : 'Tester la récupération autonome des factures et des exports.'}
+                </p>
+                <h4>3. Préparer la bascule</h4>
+                <p>
+                  □ Sauvegarder les données, tester une reprise et contrôler les totaux avant de
+                  résilier l’ancien outil.
+                </p>
+                <p>Solution retenue __________________ Coût annuel __________</p>
+                <p>Responsable ______________________ Date du test __________</p>
+                <p class="text-sm">
+                  Aide au choix fondée sur les réponses du quiz, y compris les valeurs par défaut.
+                  Confirmez les conditions auprès de chaque éditeur.
+                </p>
+                <button class="btn-cta mt-4" type="button" onClick={() => window.print()}>
+                  Imprimer ou enregistrer en PDF
+                </button>
+              </article>
+            </aside>
+          )}
         </section>
       )}
     </div>
