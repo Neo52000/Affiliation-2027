@@ -6,10 +6,10 @@
   "protocole": [
     "Créer un compte et paramétrer une entreprise de test (SIRET, TVA, mentions)",
     "Émettre une première facture conforme et mesurer le temps écoulé depuis l'inscription",
-    "Vérifier la réception d'une facture électronique entrante",
+    "Importer une facture Factur-X de test et vérifier la lecture automatique des montants, de la TVA et des parties",
     "Tester l'export comptable et, le cas échéant, l'accès expert-comptable",
     "Poser une question type au support et mesurer le délai et la qualité de réponse",
-    "Relever les prix réellement facturés sur 12 mois, promotions comprises"
+    "Relever le prix affiché et le montant du premier prélèvement, promotions comprises ; le prix payé sur 12 mois est publié en mise à jour datée"
   ],
   "resultats": null
 }
