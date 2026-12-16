@@ -26,12 +26,12 @@
     "reception": true,
     "e_reporting": true,
     "compte_pro": null,
-    "compta": null,
+    "compta": true,
     "devis": null,
     "acomptes": null,
     "app_mobile": null,
     "export_comptable": null,
-    "lien_expert_comptable": null
+    "lien_expert_comptable": true
   },
   "notes": {
     "conformite": null,
@@ -51,7 +51,7 @@
     "Pour les autres versions la PA est incluse mais la transmission reste non automatisée ; vérifier logiciel et prix"
   ],
   "statut_test": "a_tester",
-  "date_maj": "2026-12-10",
+  "date_maj": "2026-12-16",
   "sources": [
     {
       "objet": "Immatriculation définitive DGFiP : CEGID",
@@ -67,6 +67,16 @@
       "objet": "Plateforme Cegid",
       "url": "https://www.cegid.com/fr/facture-electronique-obligatoire/pdp/",
       "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Fonction « comptabilité » (oui) : PA intégrée aux logiciels Cegid et EBP de facturation, gestion commerciale et comptabilité, page officielle consultée directement",
+      "url": "https://www.cegid.com/fr/facture-electronique-obligatoire/experts-comptables/",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « accès expert-comptable » (oui) : PA reliée aux outils comptables des cabinets via Cegid Business, page officielle consultée directement",
+      "url": "https://www.cegid.com/fr/facture-electronique-obligatoire/pdp/experts-comptables/",
+      "date_releve": "2026-12-16"
     }
   ]
 }

@@ -65,9 +65,9 @@
     "compte_pro": null,
     "compta": true,
     "devis": true,
-    "acomptes": null,
-    "app_mobile": null,
-    "export_comptable": null,
+    "acomptes": true,
+    "app_mobile": true,
+    "export_comptable": true,
     "lien_expert_comptable": null
   },
   "notes": {
@@ -89,7 +89,7 @@
     "Les tarifs relevés excluent la remise de douze mois réservée aux utilisateurs de la commande initiale. Le coût de l’hébergement Odoo.sh s’ajoute à l’abonnement"
   ],
   "statut_test": "a_tester",
-  "date_maj": "2026-12-13",
+  "date_maj": "2026-12-16",
   "sources": [
     {
       "objet": "Immatriculation définitive DGFiP : ODOO",
@@ -120,6 +120,21 @@
       "url": "https://www.odoo.com/fr_FR/electronic-invoicing/france",
       "objet": "Émission et réception annoncées gratuites via la PA France ; conditions Une App Gratuite à confirmer",
       "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Fonction « factures d’acompte » (oui) : Acomptes dans l’application Ventes, page officielle consultée directement",
+      "url": "https://www.odoo.com/documentation/19.0/fr/applications/sales/sales/invoicing/down_payment.html",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « application mobile » (oui) : Applications mobiles Android et iOS, page officielle consultée directement",
+      "url": "https://www.odoo.com/documentation/19.0/fr/administration/mobile.html",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « export comptable » (oui) : Génération du FEC, page officielle consultée directement",
+      "url": "https://www.odoo.com/documentation/19.0/fr/applications/finance/fiscal_localizations/france.html",
+      "date_releve": "2026-12-16"
     }
   ]
 }

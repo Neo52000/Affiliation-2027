@@ -58,8 +58,8 @@
     "reception": true,
     "e_reporting": true,
     "compte_pro": null,
-    "compta": null,
-    "devis": null,
+    "compta": true,
+    "devis": true,
     "acomptes": null,
     "app_mobile": true,
     "export_comptable": true,
@@ -83,7 +83,7 @@
     "Vérifier le périmètre des devis et de la signature"
   ],
   "statut_test": "a_tester",
-  "date_maj": "2026-12-10",
+  "date_maj": "2026-12-16",
   "sources": [
     {
       "objet": "Immatriculation définitive DGFiP : KOLECTO PA",
@@ -104,6 +104,16 @@
       "url": "https://www.kolecto.fr/lcl/simulateur-facturation-electronique",
       "objet": "Accès PA et facturation électronique inclus dans les forfaits",
       "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Fonction « comptabilité » (oui) : Comptabilité et fiscalité automatisées pour les SCI et LMNP, page officielle consultée directement",
+      "url": "https://www.kolecto.fr/",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « devis » (oui) : Transformation des devis en factures, signature électronique des devis, page officielle consultée directement",
+      "url": "https://www.kolecto.fr/tarifs",
+      "date_releve": "2026-12-16"
     }
   ]
 }

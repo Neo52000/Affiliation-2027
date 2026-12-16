@@ -7,7 +7,10 @@
     "date_immatriculation": "2025-12-11",
     "source": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees"
   },
-  "offre_gratuite": null,
+  "offre_gratuite": {
+    "valeur": false,
+    "limites": "Essai gratuit de 15 jours, pas d’offre gratuite permanente sur la grille tarifaire"
+  },
   "plans": [
     {
       "nom": "Starter",
@@ -16,7 +19,7 @@
       "base": "HT",
       "periodicite": "mois",
       "engagement": "Sans engagement ; ouverture du Compte Pro Pennylane sous 30 jours, sinon passage au plan Basique",
-      "date_releve": "2026-10-23",
+      "date_releve": "2026-12-16",
       "url_source": "https://www.pennylane.com/fr/tarifs"
     },
     {
@@ -26,7 +29,7 @@
       "base": "HT",
       "periodicite": "mois",
       "engagement": "Sans engagement",
-      "date_releve": "2026-10-23",
+      "date_releve": "2026-12-16",
       "url_source": "https://www.pennylane.com/fr/tarifs"
     },
     {
@@ -36,7 +39,7 @@
       "base": "HT",
       "periodicite": "mois",
       "engagement": "Sans engagement",
-      "date_releve": "2026-10-23",
+      "date_releve": "2026-12-16",
       "url_source": "https://www.pennylane.com/fr/tarifs"
     },
     {
@@ -46,7 +49,7 @@
       "base": "HT",
       "periodicite": "mois",
       "engagement": "Sans engagement",
-      "date_releve": "2026-10-23",
+      "date_releve": "2026-12-16",
       "url_source": "https://www.pennylane.com/fr/tarifs"
     }
   ],
@@ -59,7 +62,7 @@
     "compta": true,
     "devis": true,
     "acomptes": true,
-    "app_mobile": null,
+    "app_mobile": true,
     "export_comptable": true,
     "lien_expert_comptable": true
   },
@@ -87,7 +90,7 @@
     }
   },
   "statut_test": "a_tester",
-  "date_maj": "2026-12-10",
+  "date_maj": "2026-12-16",
   "sources": [
     {
       "objet": "Présence au registre DGFiP des plateformes agréées",
@@ -163,6 +166,21 @@
       "objet": "Offre Free et Starter affichées sur la page tarifaire",
       "url": "https://www.pennylane.com/fr/tarifs/solo",
       "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Fonction « application mobile » (oui) : Application mobile Pennylane (App Store, Google Play), page officielle consultée directement",
+      "url": "https://www.pennylane.com/fr/application-mobile",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Tarifs vérifiés sur la page officielle consultée directement (Starter 7 €, Basique 14 €, Essentiel 24 €, Premium 79 € HT/mois)",
+      "url": "https://www.pennylane.com/fr/tarifs",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Absence d’offre gratuite permanente sur la grille tarifaire consultée directement",
+      "url": "https://www.pennylane.com/fr/tarifs",
+      "date_releve": "2026-12-16"
     }
   ]
 }

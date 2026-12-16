@@ -35,14 +35,14 @@
   "fonctionnalites": {
     "emission": true,
     "reception": true,
-    "e_reporting": null,
+    "e_reporting": true,
     "compte_pro": null,
-    "compta": null,
-    "devis": null,
+    "compta": true,
+    "devis": true,
     "acomptes": null,
-    "app_mobile": null,
-    "export_comptable": null,
-    "lien_expert_comptable": null
+    "app_mobile": true,
+    "export_comptable": true,
+    "lien_expert_comptable": true
   },
   "notes": {
     "conformite": null,
@@ -62,7 +62,7 @@
     "Assistance automatisée dans l’offre gratuite ; périmètre effectif de l’e-reporting et prix des offres supérieures à confirmer."
   ],
   "statut_test": "a_tester",
-  "date_maj": "2026-12-10",
+  "date_maj": "2026-12-16",
   "sources": [
     {
       "objet": "Immatriculation définitive de DEXT",
@@ -83,6 +83,36 @@
       "url": "https://help.dext.com/fr/articles/713039-comment-envoyer-des-factures-electroniques-depuis-dext",
       "objet": "Désignation de la PA et émission électronique",
       "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Fonction « e-reporting » (oui) : Envoi, réception et gestion du e-reporting annoncés, page officielle consultée directement",
+      "url": "https://dext.com/fr/produits/logiciel-facturation-entreprise",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « devis » (oui) : Création de devis et factures, page officielle consultée directement",
+      "url": "https://dext.com/fr/produits/application-devis-et-factures",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « application mobile » (oui) : Devis et factures depuis l’application mobile Dext, page officielle consultée directement",
+      "url": "https://dext.com/fr/produits/logiciel-facturation-entreprise",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « export comptable » (oui) : Exports FEC, Quadra ASCII, Cegid TRA, CSV ou API, page officielle consultée directement",
+      "url": "https://dext.com/fr/ressources/export-comptable-et-integration",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « accès expert-comptable » (oui) : Offre cabinet : l’expert-comptable équipe ses clients et suit leurs devis et factures, page officielle consultée directement",
+      "url": "https://dext.com/fr/cabinet/produits/logiciel-facturation",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « comptabilité » (oui) : Offre « logiciel de comptabilité » pour TPE et PME, page officielle consultée directement",
+      "url": "https://dext.com/fr/offres/logiciel-comptabilite-entreprise",
+      "date_releve": "2026-12-16"
     }
   ]
 }

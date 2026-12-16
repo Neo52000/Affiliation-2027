@@ -9,7 +9,7 @@
   },
   "offre_gratuite": {
     "valeur": true,
-    "limites": "Basic : 24 transactions/an, 1 utilisateur, 10 contacts ; sans désignation comme PA ni e-reporting France",
+    "limites": "Basic : 24 transactions/an, 1 utilisateur, 10 contacts, réservée aux activités exonérées de TVA ; sans désignation comme PA ni e-reporting France",
     "couverture_pa": {
       "offre": "Basic",
       "date_releve": "2026-12-10",
@@ -41,7 +41,7 @@
       "base": "HT",
       "periodicite": "an",
       "engagement": "Facturation annuelle",
-      "date_releve": "2026-12-13",
+      "date_releve": "2026-12-16",
       "url_source": "https://www.b2brouter.net/fr/tarifs/"
     },
     {
@@ -51,7 +51,7 @@
       "base": "HT",
       "periodicite": "an",
       "engagement": "Facturation annuelle",
-      "date_releve": "2026-12-13",
+      "date_releve": "2026-12-16",
       "url_source": "https://www.b2brouter.net/fr/tarifs/"
     }
   ],
@@ -62,7 +62,7 @@
     "e_reporting": true,
     "compte_pro": null,
     "compta": null,
-    "devis": null,
+    "devis": true,
     "acomptes": null,
     "app_mobile": null,
     "export_comptable": null,
@@ -86,7 +86,7 @@
     "L’archivage légal des factures est indiqué dans l’offre Business"
   ],
   "statut_test": "a_tester",
-  "date_maj": "2026-12-13",
+  "date_maj": "2026-12-16",
   "sources": [
     {
       "objet": "Immatriculation définitive DGFiP : B2BRouter",
@@ -107,6 +107,21 @@
       "objet": "Programme direct",
       "url": "https://www.b2brouter.net/fr/programme-affiliates/",
       "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Fonction « devis » (oui) : Création et gestion de devis dans le comparatif des plans, page officielle consultée directement",
+      "url": "https://www.b2brouter.net/fr/tarifs/",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Tarifs vérifiés sur la page officielle consultée directement (Professional 110 €, Business 300 € HT/an)",
+      "url": "https://www.b2brouter.net/fr/tarifs/",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Limites de l’offre gratuite sur la page tarifs consultée directement",
+      "url": "https://www.b2brouter.net/fr/tarifs/",
+      "date_releve": "2026-12-16"
     }
   ]
 }

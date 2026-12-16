@@ -40,7 +40,7 @@
       "base": "HT",
       "periodicite": "an",
       "engagement": "Paiement annuel",
-      "date_releve": "2026-12-10",
+      "date_releve": "2026-12-16",
       "url_source": "https://www.indy.fr/prix/"
     },
     {
@@ -50,7 +50,7 @@
       "base": "HT",
       "periodicite": "mois",
       "engagement": "Paiement mensuel",
-      "date_releve": "2026-12-10",
+      "date_releve": "2026-12-16",
       "url_source": "https://www.indy.fr/prix/"
     },
     {
@@ -60,7 +60,7 @@
       "base": "HT",
       "periodicite": "an",
       "engagement": "Facturation annuelle",
-      "date_releve": "2026-10-23",
+      "date_releve": "2026-12-16",
       "url_source": "https://www.indy.fr/prix/"
     },
     {
@@ -70,7 +70,7 @@
       "base": "HT",
       "periodicite": "an",
       "engagement": "Facturation annuelle",
-      "date_releve": "2026-10-23",
+      "date_releve": "2026-12-16",
       "url_source": "https://www.indy.fr/prix/"
     },
     {
@@ -80,7 +80,7 @@
       "base": "HT",
       "periodicite": "an",
       "engagement": "Facturation annuelle",
-      "date_releve": "2026-10-23",
+      "date_releve": "2026-12-16",
       "url_source": "https://www.indy.fr/prix/"
     }
   ],
@@ -88,14 +88,14 @@
   "fonctionnalites": {
     "emission": true,
     "reception": true,
-    "e_reporting": null,
+    "e_reporting": true,
     "compte_pro": true,
     "compta": true,
     "devis": true,
     "acomptes": true,
     "app_mobile": true,
     "export_comptable": true,
-    "lien_expert_comptable": null
+    "lien_expert_comptable": true
   },
   "notes": {
     "conformite": null,
@@ -121,7 +121,7 @@
     }
   },
   "statut_test": "a_tester",
-  "date_maj": "2026-12-10",
+  "date_maj": "2026-12-16",
   "sources": [
     {
       "objet": "Présence au registre DGFiP des plateformes agréées (entrée INDY)",
@@ -172,6 +172,21 @@
       "objet": "Périmètre de l’offre Essentiel",
       "url": "https://wikicompta.indy.fr/fr/articles/16760305-combien-coute-la-facturation-electronique-sur-indy",
       "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Fonction « e-reporting » (oui) : Émission, réception et e-reporting annoncés comme inclus, page officielle consultée directement",
+      "url": "https://www.indy.fr/facturation-electronique/",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « accès expert-comptable » (oui) : L’expert-comptable travaille directement dans l’espace Indy, page officielle consultée directement",
+      "url": "https://www.indy.fr/expert-comptable/",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Tarifs vérifiés sur la page officielle consultée directement (Plus 108 €/an ou 12 €/mois, Premium 180 €, 264 €, 588 € HT/an selon le statut)",
+      "url": "https://www.indy.fr/prix/",
+      "date_releve": "2026-12-16"
     }
   ]
 }

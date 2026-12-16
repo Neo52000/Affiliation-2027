@@ -38,13 +38,13 @@
     "emission": true,
     "reception": true,
     "e_reporting": true,
-    "compte_pro": null,
-    "compta": null,
+    "compte_pro": true,
+    "compta": true,
     "devis": true,
     "acomptes": null,
     "app_mobile": true,
     "export_comptable": null,
-    "lien_expert_comptable": null
+    "lien_expert_comptable": true
   },
   "notes": {
     "conformite": null,
@@ -64,7 +64,7 @@
     "Confirmer les stocks, acomptes et exports selon vos besoins"
   ],
   "statut_test": "a_tester",
-  "date_maj": "2026-12-10",
+  "date_maj": "2026-12-16",
   "sources": [
     {
       "objet": "Immatriculation définitive DGFiP : Dougs Facturation gratuite",
@@ -75,6 +75,21 @@
       "objet": "Offre gratuite, application et fonctions",
       "url": "https://www.dougs.fr/logiciel-facturation-gratuit/",
       "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Fonction « compte pro » (oui) : Compte pro Dougs géré dans l’appli web et mobile, page officielle consultée directement",
+      "url": "https://www.dougs.fr/",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « comptabilité » (oui) : Comptabilité gérée dans l’appli avec l’expertise comptable Dougs (mission distincte), page officielle consultée directement",
+      "url": "https://www.dougs.fr/",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « accès expert-comptable » (oui) : Facturation reliée à la comptabilité tenue par l’expert-comptable Dougs, page officielle consultée directement",
+      "url": "https://www.dougs.fr/logiciel-facturation-gratuit/",
+      "date_releve": "2026-12-16"
     }
   ],
   "offre_minimale": {

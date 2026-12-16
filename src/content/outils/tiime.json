@@ -51,7 +51,7 @@
       "base": "HT",
       "periodicite": "an",
       "engagement": "12 mois, renouvelés automatiquement",
-      "date_releve": "2026-10-23",
+      "date_releve": "2026-12-16",
       "url_source": "https://www.tiime.fr/tarifs"
     },
     {
@@ -61,7 +61,7 @@
       "base": "HT",
       "periodicite": "an",
       "engagement": "12 mois, renouvelés automatiquement",
-      "date_releve": "2026-10-23",
+      "date_releve": "2026-12-16",
       "url_source": "https://www.tiime.fr/tarifs"
     }
   ],
@@ -69,7 +69,7 @@
   "fonctionnalites": {
     "emission": true,
     "reception": true,
-    "e_reporting": null,
+    "e_reporting": true,
     "compte_pro": true,
     "compta": true,
     "devis": true,
@@ -116,7 +116,7 @@
     }
   },
   "statut_test": "a_tester",
-  "date_maj": "2026-12-13",
+  "date_maj": "2026-12-16",
   "sources": [
     {
       "objet": "Présence au registre DGFiP des plateformes agréées (« TIIME PDP »)",
@@ -192,6 +192,16 @@
       "url": "https://support.tiime.fr/fr/articles/310007-tiime-sera-t-il-pret-pour-assurer-le-e-reporting-demande-dans-le-cadre-de-la-reforme",
       "objet": "État du module e-reporting",
       "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Fonction « e-reporting » (oui) : E-reporting intégré pour les clients étrangers et particuliers, page officielle consultée directement",
+      "url": "https://www.tiime.fr/facturation-electronique",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Tarifs vérifiés sur la page officielle consultée directement (Initial 119,88 €, Smart 215,88 €, Business 299,88 € HT/an)",
+      "url": "https://www.tiime.fr/tarifs",
+      "date_releve": "2026-12-16"
     }
   ]
 }

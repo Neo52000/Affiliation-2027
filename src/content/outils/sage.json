@@ -7,7 +7,10 @@
     "date_immatriculation": "2025-12-22",
     "source": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees"
   },
-  "offre_gratuite": null,
+  "offre_gratuite": {
+    "valeur": false,
+    "limites": "Essai gratuit d’un mois, pas d’offre gratuite permanente"
+  },
   "plans": [
     {
       "nom": "Starter",
@@ -16,8 +19,8 @@
       "base": "HT",
       "periodicite": "mois",
       "engagement": "Facturation mensuelle, tarif standard hors promotion",
-      "date_releve": "2026-12-13",
-      "url_source": "https://www.sage.com/fr-fr/-/media/files/sagedotcom/france/documents/terms_and_conditions/current/cgu/guide-produits-et-tarifs-sans-spc-20261016.pdf#page=7"
+      "date_releve": "2026-12-16",
+      "url_source": "https://www.sage.com/fr-fr/produits/sage-active/"
     },
     {
       "nom": "Essentials",
@@ -26,8 +29,8 @@
       "base": "HT",
       "periodicite": "mois",
       "engagement": "Facturation mensuelle, tarif standard hors promotion",
-      "date_releve": "2026-12-13",
-      "url_source": "https://www.sage.com/fr-fr/-/media/files/sagedotcom/france/documents/terms_and_conditions/current/cgu/guide-produits-et-tarifs-sans-spc-20261016.pdf#page=7"
+      "date_releve": "2026-12-16",
+      "url_source": "https://www.sage.com/fr-fr/produits/sage-active/"
     }
   ],
   "cible": ["TPE", "PME", "artisans", "commerçants"],
@@ -39,9 +42,9 @@
     "compta": true,
     "devis": true,
     "acomptes": null,
-    "app_mobile": null,
+    "app_mobile": true,
     "export_comptable": null,
-    "lien_expert_comptable": null
+    "lien_expert_comptable": true
   },
   "notes": {
     "conformite": null,
@@ -62,7 +65,7 @@
     "Le registre DGFiP présente une entrée distincte pour Sage Holding France parmi les dossiers en attente"
   ],
   "statut_test": "a_tester",
-  "date_maj": "2026-12-13",
+  "date_maj": "2026-12-16",
   "sources": [
     {
       "objet": "Immatriculation définitive DGFiP : SAGE",
@@ -93,6 +96,26 @@
       "objet": "Plafonds PA",
       "url": "https://www.sage.com/fr-fr/dematerialisation/facture-electronique/",
       "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Fonction « application mobile » (oui) : Facturation depuis l’application mobile, page officielle consultée directement",
+      "url": "https://www.sage.com/fr-fr/produits/sage-active/",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « accès expert-comptable » (oui) : Collaboration avec les experts-comptables, page officielle consultée directement",
+      "url": "https://www.sage.com/fr-fr/produits/sage-active/starter/",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Tarifs vérifiés sur la page officielle consultée directement (Starter 25 €, Essentials 49 € HT/mois hors promotion)",
+      "url": "https://www.sage.com/fr-fr/produits/sage-active/",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Absence d’offre gratuite permanente sur la grille tarifaire consultée directement",
+      "url": "https://www.sage.com/fr-fr/produits/sage-active/",
+      "date_releve": "2026-12-16"
     }
   ]
 }

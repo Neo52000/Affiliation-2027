@@ -42,11 +42,11 @@
     "emission": true,
     "reception": true,
     "e_reporting": true,
-    "compte_pro": null,
+    "compte_pro": true,
     "compta": null,
-    "devis": null,
+    "devis": true,
     "acomptes": null,
-    "app_mobile": null,
+    "app_mobile": true,
     "export_comptable": null,
     "lien_expert_comptable": true
   },
@@ -68,7 +68,7 @@
     "Le tarif Premium dépend du volume de factures. Le module de paiement est facturé séparément"
   ],
   "statut_test": "a_tester",
-  "date_maj": "2026-12-12",
+  "date_maj": "2026-12-16",
   "sources": [
     {
       "objet": "Immatriculation définitive DGFiP : jefacture.com",
@@ -94,6 +94,21 @@
       "objet": "Fiche produit",
       "url": "https://ecma-solutions.com/server-api/public/ressources-ecma/content/fiche-produit-jefacture-com-entreprises",
       "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Fonction « compte pro » (oui) : Service à valeur ajoutée « Compte Pro » : règlement et encaissement des factures, page officielle consultée directement",
+      "url": "https://ecma-solutions.com/produits-entreprise/jefacture",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « devis » (oui) : Création de factures, avoirs et devis, page officielle consultée directement",
+      "url": "https://ecma-solutions.com/produits-entreprise/jefacture",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « application mobile » (oui) : Application mobile jefacture One, page officielle consultée directement",
+      "url": "https://ecma-solutions.com/produits-entreprise/jefacture",
+      "date_releve": "2026-12-16"
     }
   ]
 }
