@@ -32,7 +32,7 @@
     "compta": false,
     "devis": true,
     "acomptes": true,
-    "app_mobile": null,
+    "app_mobile": true,
     "export_comptable": true,
     "lien_expert_comptable": true
   },
@@ -99,6 +99,11 @@
     {
       "objet": "Absence d’offre gratuite permanente sur la grille tarifaire consultée directement",
       "url": "https://go.sellsy.com/offres",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « application mobile » (oui) : Application mobile gratuite sur iOS et Android, page officielle consultée directement",
+      "url": "https://go.sellsy.com/produits/application-mobile",
       "date_releve": "2026-12-16"
     }
   ]

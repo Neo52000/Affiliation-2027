@@ -37,7 +37,7 @@
     "reception": true,
     "e_reporting": true,
     "compte_pro": null,
-    "compta": null,
+    "compta": true,
     "devis": true,
     "acomptes": null,
     "app_mobile": true,
@@ -107,6 +107,11 @@
     {
       "objet": "Fonction « accès expert-comptable » (oui) : Offre cabinet : l’expert-comptable équipe ses clients et suit leurs devis et factures, page officielle consultée directement",
       "url": "https://dext.com/fr/cabinet/produits/logiciel-facturation",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « comptabilité » (oui) : Offre « logiciel de comptabilité » pour TPE et PME, page officielle consultée directement",
+      "url": "https://dext.com/fr/offres/logiciel-comptabilite-entreprise",
       "date_releve": "2026-12-16"
     }
   ]
