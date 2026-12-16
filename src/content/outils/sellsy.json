@@ -7,7 +7,10 @@
     "date_immatriculation": "2025-12-24",
     "source": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees"
   },
-  "offre_gratuite": null,
+  "offre_gratuite": {
+    "valeur": false,
+    "limites": "Offres payantes avec engagement de 12 mois, démonstration sur demande"
+  },
   "plans": [
     {
       "nom": "Facturation Standard (2 licences minimum, hors promotion)",
@@ -16,7 +19,7 @@
       "base": "HT",
       "periodicite": "mois",
       "engagement": "47 € HT par utilisateur, 2 licences minimum, engagement 12 mois",
-      "date_releve": "2026-12-10",
+      "date_releve": "2026-12-16",
       "url_source": "https://go.sellsy.com/offres"
     }
   ],
@@ -26,11 +29,11 @@
     "reception": true,
     "e_reporting": true,
     "compte_pro": null,
-    "compta": null,
+    "compta": false,
     "devis": true,
-    "acomptes": null,
+    "acomptes": true,
     "app_mobile": null,
-    "export_comptable": null,
+    "export_comptable": true,
     "lien_expert_comptable": true
   },
   "notes": {
@@ -51,7 +54,7 @@
     "Modules complémentaires et accompagnement susceptibles d’augmenter le budget"
   ],
   "statut_test": "a_tester",
-  "date_maj": "2026-12-10",
+  "date_maj": "2026-12-16",
   "sources": [
     {
       "objet": "Immatriculation définitive DGFiP : TeamSystem Sellsy",
@@ -72,6 +75,31 @@
       "objet": "Deux licences minimum",
       "url": "https://go.sellsy.com/informations-legales/conditions-generales",
       "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Fonction « factures d’acompte » (oui) : Factures d’acompte et gestion des acomptes, page officielle consultée directement",
+      "url": "https://go.sellsy.com/offres",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « export comptable » (oui) : Écritures et codes analytiques exportés par journaux comptables, page officielle consultée directement",
+      "url": "https://go.sellsy.com/offres",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « comptabilité » (non) : Codes tiers transmis à la comptabilité, « sans grand livre auxiliaire dans Sellsy », page officielle consultée directement",
+      "url": "https://go.sellsy.com/offres",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Tarifs vérifiés sur la page officielle consultée directement (Facturation Standard 47 € HT/utilisateur/mois hors promotion, engagement 12 mois)",
+      "url": "https://go.sellsy.com/offres",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Absence d’offre gratuite permanente sur la grille tarifaire consultée directement",
+      "url": "https://go.sellsy.com/offres",
+      "date_releve": "2026-12-16"
     }
   ]
 }

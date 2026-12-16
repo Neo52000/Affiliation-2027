@@ -36,7 +36,7 @@
       "base": "HT",
       "periodicite": "an",
       "engagement": "Facturation annuelle",
-      "date_releve": "2026-10-23",
+      "date_releve": "2026-12-16",
       "url_source": "https://www.shine.fr/tarifs/"
     },
     {
@@ -46,7 +46,7 @@
       "base": "HT",
       "periodicite": "an",
       "engagement": "Facturation annuelle",
-      "date_releve": "2026-10-23",
+      "date_releve": "2026-12-16",
       "url_source": "https://www.shine.fr/tarifs/"
     },
     {
@@ -56,7 +56,7 @@
       "base": "HT",
       "periodicite": "an",
       "engagement": "Facturation annuelle",
-      "date_releve": "2026-10-23",
+      "date_releve": "2026-12-16",
       "url_source": "https://www.shine.fr/tarifs/"
     },
     {
@@ -66,7 +66,7 @@
       "base": "HT",
       "periodicite": "mois",
       "engagement": "Paiement mensuel",
-      "date_releve": "2026-10-23",
+      "date_releve": "2026-12-16",
       "url_source": "https://www.shine.fr/tarifs/"
     },
     {
@@ -76,8 +76,18 @@
       "base": "HT",
       "periodicite": "mois",
       "engagement": "Paiement mensuel",
-      "date_releve": "2026-10-23",
+      "date_releve": "2026-12-16",
       "url_source": "https://www.shine.fr/tarifs/"
+    },
+    {
+      "nom": "Business (mensuel)",
+      "montant": 60,
+      "devise": "EUR",
+      "base": "HT",
+      "periodicite": "mois",
+      "engagement": "Paiement mensuel",
+      "url_source": "https://www.shine.fr/tarifs/",
+      "date_releve": "2026-12-16"
     }
   ],
   "cible": ["indépendants", "freelances", "TPE"],
@@ -89,7 +99,7 @@
     "compta": null,
     "devis": true,
     "acomptes": true,
-    "app_mobile": null,
+    "app_mobile": true,
     "export_comptable": true,
     "lien_expert_comptable": true
   },
@@ -111,7 +121,7 @@
     "Relances automatiques et factures récurrentes : à partir de l'offre Plus"
   ],
   "statut_test": "a_tester",
-  "date_maj": "2026-12-10",
+  "date_maj": "2026-12-16",
   "sources": [
     {
       "objet": "Présence au registre DGFiP des plateformes agréées (entrée Shine)",
@@ -167,6 +177,16 @@
       "objet": "Périmètre de l’offre Shine Facture Free",
       "url": "https://www.shine.fr/blog/shine-facture-plateforme-agreee/",
       "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Fonction « application mobile » (oui) : Reçus photographiés depuis l’appli mobile, page officielle consultée directement",
+      "url": "https://www.shine.fr/comptabilite/",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Tarifs vérifiés sur la page officielle consultée directement (Start 11 €, Plus 25 €, Business 60 € HT/mois ; 108 €, 240 €, 540 € HT/an)",
+      "url": "https://www.shine.fr/tarifs/",
+      "date_releve": "2026-12-16"
     }
   ]
 }

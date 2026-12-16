@@ -40,7 +40,7 @@
       "base": "HT",
       "periodicite": "an",
       "engagement": "Facturation annuelle",
-      "date_releve": "2026-10-23",
+      "date_releve": "2026-12-16",
       "url_source": "https://qonto.com/fr/pricing"
     },
     {
@@ -50,7 +50,7 @@
       "base": "HT",
       "periodicite": "an",
       "engagement": "Facturation annuelle",
-      "date_releve": "2026-10-23",
+      "date_releve": "2026-12-16",
       "url_source": "https://qonto.com/fr/pricing"
     },
     {
@@ -60,7 +60,7 @@
       "base": "HT",
       "periodicite": "an",
       "engagement": "Facturation annuelle",
-      "date_releve": "2026-10-23",
+      "date_releve": "2026-12-16",
       "url_source": "https://qonto.com/fr/pricing"
     }
   ],
@@ -110,7 +110,7 @@
     }
   },
   "statut_test": "a_tester",
-  "date_maj": "2026-12-10",
+  "date_maj": "2026-12-16",
   "sources": [
     {
       "objet": "Présence au registre DGFiP des plateformes agréées",
@@ -176,6 +176,11 @@
       "objet": "Conditions d’accès au compte Qonto Facturation",
       "url": "https://support-fr.qonto.com/hc/fr/articles/33228571902865-Qu-est-ce-que-le-compte-gratuit-Qonto-Facturation",
       "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Tarifs vérifiés sur la page officielle consultée directement (Basic 108 €, Smart 228 €, Premium 468 € HT/an)",
+      "url": "https://qonto.com/fr/pricing",
+      "date_releve": "2026-12-16"
     }
   ]
 }

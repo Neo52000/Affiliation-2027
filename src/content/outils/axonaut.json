@@ -19,7 +19,7 @@
       "base": "HT",
       "periodicite": "mois",
       "engagement": "Prix par utilisateur, paiement mensuel",
-      "date_releve": "2026-12-10",
+      "date_releve": "2026-12-16",
       "url_source": "https://axonaut.com/content/prix"
     },
     {
@@ -29,7 +29,7 @@
       "base": "HT",
       "periodicite": "an",
       "engagement": "Paiement annuel, remise annoncée de 20 %",
-      "date_releve": "2026-12-10",
+      "date_releve": "2026-12-16",
       "url_source": "https://axonaut.com/content/prix"
     }
   ],
@@ -39,10 +39,10 @@
     "reception": true,
     "e_reporting": true,
     "compte_pro": true,
-    "compta": null,
+    "compta": true,
     "devis": true,
     "acomptes": true,
-    "app_mobile": null,
+    "app_mobile": true,
     "export_comptable": true,
     "lien_expert_comptable": true
   },
@@ -64,7 +64,7 @@
     "Pré-comptabilité distincte d’une prestation d’expertise comptable : vérifier exports et clôture"
   ],
   "statut_test": "a_tester",
-  "date_maj": "2026-12-10",
+  "date_maj": "2026-12-16",
   "sources": [
     {
       "objet": "Immatriculation définitive DGFiP : AXONAUT",
@@ -85,6 +85,21 @@
       "objet": "Programme partenaire",
       "url": "https://axonaut.com/affiliation/conditions",
       "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Fonction « comptabilité » (oui) : Module Comptabilité inclus dans l’abonnement TPE, page officielle consultée directement",
+      "url": "https://axonaut.com/content/prix",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « application mobile » (oui) : Application Android et iOS (notes de frais, indemnités kilométriques), page officielle consultée directement",
+      "url": "https://axonaut.com/",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Tarifs vérifiés sur la page officielle consultée directement (97 € HT/mois en mensuel, 77,60 € HT/mois sur 1 an)",
+      "url": "https://axonaut.com/content/prix",
+      "date_releve": "2026-12-16"
     }
   ]
 }

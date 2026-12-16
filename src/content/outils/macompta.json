@@ -36,7 +36,7 @@
       "base": "HT",
       "periodicite": "an",
       "engagement": "À partir de 7,74 € HT/mois en paiement annuel",
-      "date_releve": "2026-12-10",
+      "date_releve": "2026-12-16",
       "url_source": "https://www.macompta.fr/tarifs/"
     }
   ],
@@ -49,16 +49,16 @@
     "associations"
   ],
   "fonctionnalites": {
-    "emission": null,
+    "emission": false,
     "reception": true,
     "e_reporting": null,
     "compte_pro": null,
     "compta": true,
     "devis": true,
     "acomptes": null,
-    "app_mobile": null,
-    "export_comptable": null,
-    "lien_expert_comptable": null
+    "app_mobile": true,
+    "export_comptable": true,
+    "lien_expert_comptable": true
   },
   "notes": {
     "conformite": null,
@@ -79,7 +79,7 @@
     "La page actuelle de la PA annonce encore l’émission à venir ; e-reporting à confirmer."
   ],
   "statut_test": "a_tester",
-  "date_maj": "2026-12-10",
+  "date_maj": "2026-12-16",
   "sources": [
     {
       "objet": "Immatriculation définitive DGFiP : MACOMPTA.FR",
@@ -105,6 +105,31 @@
       "objet": "FAQ sur les conditions tarifaires de la PA",
       "url": "https://help.macompta.fr/fr/articles/715896-reponses-a-vos-questions-sur-la-plateforme-agreee-macompta-fr",
       "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Fonction « émission » (non) : Réception active ; émission annoncée « bientôt disponible », page officielle consultée directement",
+      "url": "https://www.macompta.fr/plateforme-agreee/",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « application mobile » (oui) : Application mobile du logiciel de facturation, page officielle consultée directement",
+      "url": "https://www.macompta.fr/logiciel-facturation/",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « export comptable » (oui) : Bilan, balance, grand livre, journaux et FEC exportables, page officielle consultée directement",
+      "url": "https://www.macompta.fr/logiciel-comptabilite/",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « accès expert-comptable » (oui) : Offre cabinets : dossiers clients gérés depuis la plateforme, page officielle consultée directement",
+      "url": "https://www.macompta.fr/expert-comptable/",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Tarifs vérifiés sur la page officielle consultée directement (Facturation 7,74 € HT/mois ; PA gratuite jusqu’à 20 factures/mois, 250 avec abonnement)",
+      "url": "https://www.macompta.fr/tarifs/",
+      "date_releve": "2026-12-16"
     }
   ]
 }

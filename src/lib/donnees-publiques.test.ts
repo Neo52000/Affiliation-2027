@@ -24,7 +24,7 @@ describe('données éditoriales publiques', () => {
     const d = data.logiciels.find((o) => o.slug === 'b2brouter')!;
     expect(d.preuves.designation?.etat).toBe('non_inclus');
     expect(d.preuves.designation?.source).toMatch(/^https:/);
-    const p = data.logiciels.find((o) => o.slug === 'pennylane')!;
+    const p = data.logiciels.find((o) => o.slug === 'cegid')!;
     expect(p.offre_gratuite).toBeNull();
     expect(p.preuves.designation).toBeNull();
     const x = data.logiciels.find((o) => o.slug === 'axonaut')!;

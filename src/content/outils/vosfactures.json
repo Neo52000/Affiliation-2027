@@ -23,7 +23,7 @@
       "base": "HT",
       "periodicite": "mois",
       "engagement": "Documents illimités selon le tarif affiché",
-      "date_releve": "2026-12-10",
+      "date_releve": "2026-12-16",
       "url_source": "https://vosfactures.fr/tarifs"
     },
     {
@@ -33,7 +33,7 @@
       "base": "HT",
       "periodicite": "mois",
       "engagement": null,
-      "date_releve": "2026-12-10",
+      "date_releve": "2026-12-16",
       "url_source": "https://vosfactures.fr/tarifs"
     }
   ],
@@ -44,10 +44,10 @@
     "e_reporting": true,
     "compte_pro": null,
     "compta": null,
-    "devis": null,
-    "acomptes": null,
-    "app_mobile": null,
-    "export_comptable": null,
+    "devis": true,
+    "acomptes": true,
+    "app_mobile": true,
+    "export_comptable": true,
     "lien_expert_comptable": true
   },
   "notes": {
@@ -68,7 +68,7 @@
     "Confirmer les fonctions avancées et modalités de paiement"
   ],
   "statut_test": "a_tester",
-  "date_maj": "2026-12-10",
+  "date_maj": "2026-12-16",
   "sources": [
     {
       "objet": "Immatriculation définitive DGFiP : VosFactures",
@@ -79,6 +79,31 @@
       "objet": "Tarifs, quotas, accès comptable et facturation électronique",
       "url": "https://vosfactures.fr/tarifs",
       "date_releve": "2026-12-10"
+    },
+    {
+      "objet": "Fonction « devis » (oui) : Gestion des devis et des acomptes, page officielle consultée directement",
+      "url": "https://vosfactures.fr/tarifs",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « factures d’acompte » (oui) : Acompte et facture de solde, devis vers acomptes vers facture, page officielle consultée directement",
+      "url": "https://vosfactures.fr/creation-rapide-de-factures",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « application mobile » (oui) : Application mobile, page officielle consultée directement",
+      "url": "https://vosfactures.fr/application-mobile",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Fonction « export comptable » (oui) : Rapports et exports comptables pour le cabinet, page officielle consultée directement",
+      "url": "https://vosfactures.fr/comptables",
+      "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Tarifs vérifiés sur la page officielle consultée directement (Basique 5 €, Standard 15 € HT/mois)",
+      "url": "https://vosfactures.fr/tarifs",
+      "date_releve": "2026-12-16"
     }
   ]
 }
