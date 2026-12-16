@@ -74,7 +74,7 @@ test('données publiques cohérentes : JSON, CSV et page de téléchargement', a
   expect(d.logiciels.length).toBeGreaterThanOrEqual(19);
   expect(d.logiciels.some((o: { slug: string }) => o.slug === 'dext')).toBe(true);
   expect(
-    d.logiciels.find((o: { slug: string }) => o.slug === 'pennylane').offre_gratuite,
+    d.logiciels.find((o: { slug: string }) => o.slug === 'cegid').offre_gratuite,
   ).toBeNull();
   const c = await request.get('/donnees/offres-pa.csv');
   expect(c.ok()).toBe(true);
