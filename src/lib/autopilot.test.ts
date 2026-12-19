@@ -1,3 +1,4 @@
+import registre from '../data/plateformes-agreees.json';
 import { describe, it, expect, vi } from 'vitest';
 import {
   controlerSource,
@@ -88,7 +89,8 @@ describe('veille', () => {
     expect(dateRegistre('modifié le 31/02/2026')).toBeNull();
   });
   it('fonctionne sans identifiants', async () => {
-    const f = vi.fn(async () => html('modifié le 10/12/2026'));
+    const date = registre.provenance.date_registre.split('-').reverse().join('/');
+    const f = vi.fn(async () => html(`modifié le ${date}`));
     const r = await genererRapport(null, env, now, f);
     expect(r.sources).toHaveLength(6);
     expect(r.registre.etat).toBe('stable');
