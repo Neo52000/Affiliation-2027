@@ -65,6 +65,17 @@ def write(p,o):
     temp.write_text(json.dumps(o,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     temp.replace(p)
 
+def published_files(page, date):
+    links = re.findall(r"""href=["']([^"']+)["']""", page, re.I)
+    sheets = {urllib.parse.urljoin(PAGE, link) for link in links if ".xlsx" in link.lower()}
+    if sheets == {BASE+n for n in FILES}:
+        return FILES
+    if (sheets == {BASE+FILES[0]} and date >= "2026-12-18"
+            and "Liste des opérateurs satisfaisant à l'ensemble des conditions" in page
+            and "en attente" not in page.lower()):
+        return FILES[:1]
+    raise ValueError("Liens DGFiP inattendus")
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--write",action="store_true")
@@ -80,17 +91,19 @@ def main():
         if a.date_registre: raise ValueError("Date réservée à --local")
         page=fetch(PAGE).decode("utf-8")
         m=re.search(r"modifié le\s+(\d{2}/\d{2}/\d{4})",page,re.I)
-        if not m or not all(n in page for n in FILES): raise ValueError("Sources ou date modifiées")
+        if not m: raise ValueError("Sources ou date modifiées")
         date=dt.datetime.strptime(m[1],"%d/%m/%Y").date().isoformat()
-        raw=[fetch(BASE+n) for n in FILES]
+        raw=[fetch(BASE+n) for n in published_files(page, date)]
     if date>today: raise ValueError("Date future")
-    defis,attente=parse_sheet(raw[0],True),parse_sheet(raw[1],False)
+    defis,attente=parse_sheet(raw[0],True),parse_sheet(raw[1],False) if len(raw)==2 else []
     rows=defis+attente
     actual={r["nom"].casefold():r for r in rows}
     if not (100<=len(defis)<=500 and len(attente)<=200 and len(actual)==len(rows)): raise ValueError("Taille/doublons inattendus")
     path=ROOT/"src/data/plateformes-agreees.json"
     old=read(path)
     if date<old["provenance"]["date_registre"] or abs(len(rows)-len(old["plateformes"]))>max(20,len(old["plateformes"])//5): raise ValueError("Registre plus ancien ou écart de taille important")
+    if len(raw)==1 and any(r["statut"]=="dossier_en_attente" for r in old["plateformes"]) and date!="2026-12-18":
+        raise ValueError("Disparition de la liste d’attente à examiner")
     prev={r["nom"].casefold():r for r in old["plateformes"]}
     alerts=[];updates=[]
     for slug,nom in read(ROOT/"src/data/registre-outils.json").items():
@@ -104,13 +117,13 @@ def main():
             x["est_plateforme_agreee"]=status;x["date_maj"]=today
             x["sources"].append({"objet":"Date d’immatriculation au registre DGFiP ("+nom+")","url":PAGE,"date_releve":today})
             updates.append((f,x))
-    report={"date_releve":today,"date_registre":date,"definitives":len(defis),"attente":len(attente),"nouvelles_ou_modifiees":[r["nom"] for k,r in actual.items() if prev.get(k)!=r],"entrees_disparues":[r["nom"] for k,r in prev.items() if k not in actual],"alertes":alerts,"fiches_a_actualiser":[f.stem for f,_ in updates],"publication_possible":not alerts,"source":PAGE}
+    report={"date_releve":today,"date_registre":date,"definitives":len(defis),"attente":len(attente) if len(raw)==2 else None,"nouvelles_ou_modifiees":[r["nom"] for k,r in actual.items() if prev.get(k)!=r],"entrees_disparues":[r["nom"] for k,r in prev.items() if k not in actual],"alertes":alerts,"fiches_a_actualiser":[f.stem for f,_ in updates],"publication_possible":not alerts,"source":PAGE}
     if a.report: a.report.parent.mkdir(parents=True,exist_ok=True);write(a.report,report)
     print(json.dumps(report,ensure_ascii=False))
     if a.write:
         if alerts: raise ValueError("Immatriculation à contrôler ; aucune écriture")
         if rows!=old["plateformes"] or old["provenance"]["date_registre"]!=date:
-            write(path,{"provenance":{"source_officielle":PAGE,"copie_consultee":BASE+FILES[0],"date_registre":date,"date_releve":today,"avertissement":"Deux listes officielles DGFiP. Les dossiers en attente ne sont pas définitivement immatriculés."},"plateformes":rows})
+            write(path,{"provenance":{"source_officielle":PAGE,"copie_consultee":BASE+FILES[0],"date_registre":date,"date_releve":today,"avertissement":"Deux listes officielles DGFiP. Les dossiers en attente ne sont pas définitivement immatriculés." if len(raw)==2 else "Seules les immatriculations définitives sont publiées sur la page source."},"plateformes":rows})
         for f,x in updates: write(f,x)
 
 if __name__=="__main__": main()
