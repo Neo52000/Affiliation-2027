@@ -6,6 +6,7 @@ import Base from '../../layouts/Base.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import EspacePublicitaire from '../../components/EspacePublicitaire.astro';
 import InscriptionNewsletter from '../../components/InscriptionNewsletter.astro';
+import TableauGuide from '../../components/TableauGuide.astro';
 import { SITE } from '../../config';
 import { formatDateFr } from '../../lib/dates';
 import { insecables } from '../../lib/presentation';
@@ -77,7 +78,7 @@ const articleJsonLd = {
       <div
         class:list={['guide-corps mt-8', comparatifLarge ? 'guide-corps-large' : 'prose-measure']}
       >
-        <Content />
+        <Content components={{ table: TableauGuide }} />
       </div>
 
       <section aria-labelledby="sources-guide" class="prose-measure mt-10">
@@ -197,12 +198,9 @@ const articleJsonLd = {
   .guide-corps :global(li::marker) {
     color: var(--color-accent);
   }
-  /* Un tableau markdown dépasse la largeur de lecture : il défile seul plutôt
-     que de pousser toute la page sous 400 px. */
+  /* Un tableau markdown dépasse la largeur de lecture : son conteneur
+     (TableauGuide, .table-scroll) défile seul plutôt que de pousser la page. */
   .guide-corps :global(table) {
-    display: block;
-    overflow-x: auto;
-    margin-top: 0.75rem;
     width: 100%;
     border-collapse: collapse;
     font-size: 0.875rem;

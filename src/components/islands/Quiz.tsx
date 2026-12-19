@@ -311,9 +311,9 @@ export default function Quiz({ pack, metiers, outils, recosParMetier }: Props) {
           aria-labelledby="quiz-profil-titre"
         >
           <p class="surtitre">Étape 1 / 3</p>
-          <h3 class="text-xl mt-1" id="quiz-profil-titre" tabIndex={-1}>
+          <h2 class="text-xl mt-1" id="quiz-profil-titre" tabIndex={-1}>
             Votre activité
-          </h3>
+          </h2>
           <p class="text-xs text-ink-soft mt-2">
             Renseignez votre métier et votre statut. Vérifiez le volume proposé.
           </p>
@@ -387,9 +387,9 @@ export default function Quiz({ pack, metiers, outils, recosParMetier }: Props) {
           aria-labelledby="quiz-besoins-titre"
         >
           <p class="surtitre">Étape 2 / 3</p>
-          <h3 class="text-xl mt-1" id="quiz-besoins-titre" tabIndex={-1}>
+          <h2 class="text-xl mt-1" id="quiz-besoins-titre" tabIndex={-1}>
             Vos besoins de gestion
-          </h3>
+          </h2>
           <div class="assistant-besoins mt-3">
             <fieldset>
               <legend class="font-bold">
@@ -462,9 +462,9 @@ export default function Quiz({ pack, metiers, outils, recosParMetier }: Props) {
           aria-labelledby="quiz-fonctions-titre"
         >
           <p class="surtitre">Étape 3 / 3</p>
-          <h3 id="quiz-fonctions-titre" tabIndex={-1} class="text-xl mt-1">
+          <h2 id="quiz-fonctions-titre" tabIndex={-1} class="text-xl mt-1">
             Vos critères de choix
-          </h3>
+          </h2>
           <fieldset class="mt-3">
             <legend class="font-bold">6. Fonctions indispensables (facultatif)</legend>
             <p class="text-sm text-ink-soft">

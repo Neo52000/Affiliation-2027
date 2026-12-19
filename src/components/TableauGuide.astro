@@ -1,0 +1,10 @@
+---
+// Tableau markdown d'un guide : il dépasse la largeur de lecture sous 400 px et
+// défile seul. La zone défilante doit être atteignable au clavier (WCAG 2.1.1).
+---
+
+<div class="table-scroll mt-3" role="group" aria-label="Tableau défilant" tabindex="0">
+  <table {...Astro.props}>
+    <slot />
+  </table>
+</div>

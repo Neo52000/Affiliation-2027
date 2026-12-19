@@ -18,7 +18,7 @@ export default tseslint.config(
     rules: {
       'astro/jsx-a11y/no-noninteractive-tabindex': [
         'error',
-        { tags: [], roles: ['tabpanel', 'region'], allowExpressionValues: true },
+        { tags: [], roles: ['tabpanel', 'region', 'group'], allowExpressionValues: true },
       ],
     },
   },
