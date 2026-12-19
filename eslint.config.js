@@ -5,7 +5,8 @@ import astro from 'eslint-plugin-astro';
 
 export default tseslint.config(
   {
-    ignores: ['dist/', '.astro/', 'node_modules/', '.netlify/'],
+    // `.semgrep/` : fixture Semgrep volontairement vulnérable, testée par `semgrep --test`.
+    ignores: ['dist/', '.astro/', 'node_modules/', '.netlify/', '.semgrep/'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
