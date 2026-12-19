@@ -2,3 +2,6 @@ dist/
 .astro/
 node_modules/
 pnpm-lock.yaml
+
+# Règles et fixtures Semgrep : annotations ruleid/ok à garder ligne pour ligne (docs/AUDIT-PATH-TRAVERSAL-2026-12-19.md).
+.semgrep
