@@ -1,6 +1,6 @@
 // Adaptateur serveur uniquement. Aucune route publique et aucune clé de production.
 import { z } from 'astro/zod';
-const commande = z.string().uuid();
+const commande = z.uuid();
 const session = z.string().regex(/^cs_test_[a-zA-Z0-9]+$/);
 const produit = 'pack-2027';
 const montant = 1990;
@@ -38,7 +38,7 @@ export function packTest(cle: string, transport: typeof fetch) {
         'line_items[0][quantity]': '1',
       });
       const s = z
-        .object({ id: session, livemode: z.literal(false), url: z.string().url() })
+        .object({ id: session, livemode: z.literal(false), url: z.url() })
         .parse(await appel('', body, id));
       if (new URL(s.url).origin !== 'https://checkout.stripe.com')
         throw new Error('Destination inattendue');
