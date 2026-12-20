@@ -132,7 +132,7 @@ export default function AutopilotPanel({ jeton, mesure, actifs }: Props) {
               <p class="text-xs">Plateformes définitives</p>
               <p class="text-2xl font-bold">{rapport?.registre.definitives ?? '—'}</p>
               <p class="text-xs">
-                {rapport ? rapport.registre.attente + ' en attente' : 'Premier contrôle attendu'}
+                {rapport ? (rapport.registre.attente || '—') + ' en attente' : 'Contrôle attendu'}
               </p>
             </div>
             <div class="rounded border border-border p-3">

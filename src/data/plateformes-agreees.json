@@ -2,9 +2,9 @@
   "provenance": {
     "source_officielle": "https://www.impots.gouv.fr/je-consulte-la-liste-des-plateformes-agreees",
     "copie_consultee": "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/listes_plateformes_agreees/liste_pa_attente_rapport_audit.xlsx",
-    "date_registre": "2026-12-10",
-    "date_releve": "2026-12-10",
-    "avertissement": "Deux listes officielles DGFiP. Les dossiers en attente ne sont pas définitivement immatriculés."
+    "date_registre": "2026-12-18",
+    "date_releve": "2026-12-19",
+    "avertissement": "Seules les immatriculations définitives sont publiées sur la page source."
   },
   "plateformes": [
     {
@@ -435,11 +435,11 @@
       "site": "https://www.facnote.com/"
     },
     {
-      "nom": "FACTUREAPP",
+      "nom": "FACTURESAPP",
       "statut": "immatriculation_definitive",
       "date_immatriculation": "2026-10-09",
       "localisation": "Lyon",
-      "site": "https://www.factureapp.com/"
+      "site": "https://www.facturesapp.com/"
     },
     {
       "nom": "FIDUCIAL CLOUD",
@@ -1119,41 +1119,6 @@
       "date_immatriculation": "2026-11-02",
       "localisation": "Paris",
       "site": "https://www.zefyr.net/"
-    },
-    {
-      "nom": "CENSE",
-      "statut": "dossier_en_attente",
-      "date_immatriculation": null,
-      "localisation": "Marseille",
-      "site": "https://www.cpem.fr/o"
-    },
-    {
-      "nom": "EAGLESSOFT",
-      "statut": "dossier_en_attente",
-      "date_immatriculation": null,
-      "localisation": "Belgique",
-      "site": "https://eaglessoft.com/"
-    },
-    {
-      "nom": "Sage Holding France",
-      "statut": "dossier_en_attente",
-      "date_immatriculation": null,
-      "localisation": "Puteaux",
-      "site": "https://www.sage.com/fr-fr/"
-    },
-    {
-      "nom": "Taxilla Europe BV",
-      "statut": "dossier_en_attente",
-      "date_immatriculation": null,
-      "localisation": "Belgique",
-      "site": "https://www.taxilla.com/"
-    },
-    {
-      "nom": "YUMAN",
-      "statut": "dossier_en_attente",
-      "date_immatriculation": null,
-      "localisation": "Belgique",
-      "site": "https://www.yuman.io/"
     }
   ]
 }

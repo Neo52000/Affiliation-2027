@@ -15,3 +15,11 @@ class TestRegistre(unittest.TestCase):
     def test_invalid(self):
         for raw in [workbook(url="javascript:alert(1)"),workbook(header="Inattendu"),workbook(date="invalid")]:
             with self.assertRaises(ValueError):sync.parse_sheet(raw,True)
+
+    def test_publication(self):
+        one = "Liste des opérateurs satisfaisant à l'ensemble des conditions" + f'<a href="{sync.BASE}{sync.FILES[0]}">'
+        both = one + f'<a href="{sync.BASE}{sync.FILES[1]}">'
+        self.assertEqual(sync.published_files(both,"2026-12-10"),sync.FILES)
+        self.assertEqual(sync.published_files(one,"2026-12-18"),sync.FILES[:1])
+        for page in [one+" en attente",one+'<a href="autre.xlsx">',one.replace(sync.BASE,"https://example.org/"),""]:
+            with self.assertRaises(ValueError):sync.published_files(page,"2026-12-18")
