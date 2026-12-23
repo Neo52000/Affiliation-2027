@@ -118,6 +118,14 @@
     "devis": {
       "offre": "gratuite",
       "source": "https://www.indy.fr/prix/"
+    },
+    "acomptes": {
+      "offre": "gratuite",
+      "source": "https://www.indy.fr/facturation/"
+    },
+    "export_comptable": {
+      "offre": "Plus",
+      "source": "https://www.indy.fr/guide/comptabilite-en-ligne/logiciel/comparatif/indy-vs-sellsy/"
     }
   },
   "statut_test": "a_tester",
@@ -187,6 +195,16 @@
       "objet": "Tarifs vérifiés sur la page officielle consultée directement (Plus 108 €/an ou 12 €/mois, Premium 180 €, 264 €, 588 € HT/an selon le statut)",
       "url": "https://www.indy.fr/prix/",
       "date_releve": "2026-12-16"
+    },
+    {
+      "objet": "Offre minimale « factures d’acompte » : module de facturation gratuit et sans limite dans l’offre Essentiel, extrait indexé (page non consultée directement)",
+      "url": "https://www.indy.fr/facturation/",
+      "date_releve": "2026-12-23"
+    },
+    {
+      "objet": "Offre minimale « export comptable » : la formule Plus ajoute l’export comptable, extrait indexé (page non consultée directement)",
+      "url": "https://www.indy.fr/guide/comptabilite-en-ligne/logiciel/comparatif/indy-vs-sellsy/",
+      "date_releve": "2026-12-23"
     }
   ]
 }
