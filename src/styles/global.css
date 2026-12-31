@@ -1,4 +1,7 @@
 @import 'tailwindcss';
+/* Fichiers pour Claude Code : hors du CSS livré. */
+@source not '../../.claude';
+@source not '../../CLAUDE.md';
 
 /*
  * Design system éditorial, expérience V4.
