@@ -23,3 +23,13 @@ class TestRegistre(unittest.TestCase):
         self.assertEqual(sync.published_files(one,"2026-12-18"),sync.FILES[:1])
         for page in [one+" en attente",one+'<a href="autre.xlsx">',one.replace(sync.BASE,"https://example.org/"),""]:
             with self.assertRaises(ValueError):sync.published_files(page,"2026-12-18")
+
+    def test_maintenance(self):
+        ferme = "<html><head><title>Impôts.gouv.fr – site en maintenance</title></head></html>"
+        self.assertTrue(sync.en_maintenance(ferme))
+        for page in ["","<title>Liste des plateformes agréées</title>","<title>Plateformes</title> site en maintenance",ferme+f'<a href="{sync.BASE}{sync.FILES[0]}">']:
+            self.assertFalse(sync.en_maintenance(page))
+        prov = {"date_registre":"2026-12-18","date_releve":"2026-12-19"}
+        constat = sync.constat_maintenance(prov,"2027-01-18")
+        self.assertTrue(constat["maintenance"]);self.assertFalse(constat["publication_possible"])
+        with self.assertRaises(ValueError):sync.constat_maintenance(prov,"2027-01-19")

@@ -9,6 +9,7 @@ BASE = "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professi
 FILES = ("liste_pa_attente_rapport_audit.xlsx", "liste_pa_attente_test_interop.xlsx")
 N = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 LIMIT = 12 * 1024 * 1024
+MAINTENANCE_MAX_JOURS = 30
 
 def fetch(url):
     class SameHost(urllib.request.HTTPRedirectHandler):
@@ -76,6 +77,17 @@ def published_files(page, date):
         return FILES[:1]
     raise ValueError("Liens DGFiP inattendus")
 
+def en_maintenance(page):
+    """Page de fermeture du portail, servie en HTTP 200 à la place de toutes les autres."""
+    titre = re.search(r"<title>([^<]*)</title>", page, re.I)
+    return bool(titre and "site en maintenance" in titre[1].lower() and ".xlsx" not in page.lower())
+
+def constat_maintenance(provenance, today):
+    """Rien n'est lu ni écrit. Au-delà du délai, l'échec redevient visible."""
+    age = (dt.date.fromisoformat(today) - dt.date.fromisoformat(provenance["date_releve"])).days
+    if age > MAINTENANCE_MAX_JOURS: raise ValueError(f"Portail DGFiP en maintenance et dernier relevé vieux de {age} jours")
+    return {"date_releve":today,"date_registre":provenance["date_registre"],"maintenance":True,"publication_possible":False,"source":PAGE}
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--write",action="store_true")
@@ -90,6 +102,12 @@ def main():
     else:
         if a.date_registre: raise ValueError("Date réservée à --local")
         page=fetch(PAGE).decode("utf-8")
+        if en_maintenance(page):
+            report=constat_maintenance(read(ROOT/"src/data/plateformes-agreees.json")["provenance"],today)
+            if a.report: a.report.parent.mkdir(parents=True,exist_ok=True);write(a.report,report)
+            print("::warning::Portail DGFiP en maintenance : registre non contrôlé, aucune écriture")
+            print(json.dumps(report,ensure_ascii=False))
+            return
         m=re.search(r"modifié le\s+(\d{2}/\d{2}/\d{4})",page,re.I)
         if not m: raise ValueError("Sources ou date modifiées")
         date=dt.datetime.strptime(m[1],"%d/%m/%Y").date().isoformat()
